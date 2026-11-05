@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Customers\Pages;
 
 use App\Domain\Customer\Models\Customer;
+use App\Filament\Concerns\RefreshesRecordAfterActions;
 use App\Filament\Resources\Bookings\BookingResource;
 use App\Filament\Resources\Customers\CustomerResource;
 use Filament\Actions\Action;
@@ -15,11 +16,13 @@ use Filament\Support\Icons\Heroicon;
 
 class ViewCustomer extends ViewRecord
 {
+    use RefreshesRecordAfterActions;
+
     protected static string $resource = CustomerResource::class;
 
     protected function getHeaderActions(): array
     {
-        return [
+        return $this->refreshingRecord([
             Action::make('newBooking')
                 ->label('New booking')
                 ->icon(Heroicon::OutlinedPlus)
@@ -30,6 +33,6 @@ class ViewCustomer extends ViewRecord
                 CustomerResource::mergeAction(),
                 CustomerResource::blockAction(),
             ]),
-        ];
+        ]);
     }
 }

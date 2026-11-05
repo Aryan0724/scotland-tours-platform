@@ -198,6 +198,14 @@ class AppServiceProvider extends ServiceProvider
                 return null;
             }
 
+            // A question about a particular record ("assign a driver to this booking") also depends
+            // on the record's state: no driver for a cancelled booking, no refund when nothing was
+            // paid. Let the policy answer; its permission checks pass for a Super Admin anyway.
+            $subject = $arguments[0] ?? null;
+            if ($subject instanceof Model && method_exists(Gate::getPolicyFor($subject) ?? new \stdClass, $ability)) {
+                return null;
+            }
+
             return true;
         });
 

@@ -31,7 +31,7 @@ final readonly class AssignDriver
     /** Run the dispatch checks without assigning, for the dispatch screen. */
     public function check(Booking $booking, Driver $driver, ?Vehicle $vehicle = null): DispatchResult
     {
-        $driver->loadMissing(['documents', 'shifts', 'vehicle.documents']);
+        $driver->loadMissing(['documents', 'shifts', 'unavailabilities', 'vehicle.documents']);
         $vehicle ??= $driver->vehicle;
         $vehicle?->loadMissing('documents');
 

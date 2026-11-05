@@ -32,3 +32,21 @@ PHP 8.4 (with intl, redis, gd, bcmath, pdo_mysql), Composer, MySQL 8, Redis, ngi
 `.env` from `.env.example`, then `composer install`, `php artisan key:generate`,
 `php artisan migrate --seed`. Add the deploy key's public half to the server user's
 `~/.ssh/authorized_keys` and give the server read access to the repo (a GitHub deploy key).
+
+Supervisor must run Horizon as the web server user, so the deploy's `horizon:terminate` can
+restart it and queued jobs write files with the right owner:
+
+```ini
+[program:horizon]
+command=php /var/www/scotland-tours/artisan horizon
+user=www-data
+autostart=true
+autorestart=true
+stopwaitsecs=3600
+stdout_logfile=/var/log/horizon.log
+```
+
+Horizon only starts workers for environments listed in `config/horizon.php`
+(production, staging, local). A new `APP_ENV` needs an entry there, or jobs queue up unsent.
+Run the test suite only with `php artisan config:clear` first: with cached config the tests
+would ignore `phpunit.xml` (the TestCase refuses to run in that case).

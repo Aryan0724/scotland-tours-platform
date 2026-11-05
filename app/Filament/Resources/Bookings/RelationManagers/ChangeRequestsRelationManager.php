@@ -24,9 +24,16 @@ class ChangeRequestsRelationManager extends RelationManager
 
     protected static ?string $title = 'Change requests';
 
+    /** Shown on the record's view page, where Filament makes relation tabs read-only by default. */
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
+
     public function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with(['booking']))
             ->columns([
                 TextColumn::make('created_at')->label('Requested')->since(),
                 TextColumn::make('requested_by')->label('By'),

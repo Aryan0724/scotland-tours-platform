@@ -48,7 +48,7 @@ final class BookingActions
             ->schema([
                 Select::make('driver_id')
                     ->label('Driver')
-                    ->options(fn (): array => Driver::query()->active()->orderBy('first_name')->get()->mapWithKeys(fn (Driver $d): array => [$d->id => $d->name.($d->vehicle ? " · {$d->vehicle->registration}" : '')])->all())
+                    ->options(fn (): array => Driver::query()->active()->with('vehicle')->orderBy('first_name')->get()->mapWithKeys(fn (Driver $d): array => [$d->id => $d->name.($d->vehicle ? " · {$d->vehicle->registration}" : '')])->all())
                     ->searchable()
                     ->required()
                     ->live(),
@@ -211,6 +211,7 @@ final class BookingActions
             ->icon(Heroicon::OutlinedReceiptRefund)
             ->color('warning')
             ->authorize(fn (Booking $record): bool => auth()->user()->can('refund', $record))
+            ->visible(fn (Booking $record): bool => $record->refundablePence() > 0) // nothing paid, nothing to refund
             ->fillForm(fn (Booking $record): array => ['amount' => number_format($record->refundablePence() / 100, 2, '.', '')])
             ->schema(fn (Booking $record): array => [
                 TextInput::make('amount')

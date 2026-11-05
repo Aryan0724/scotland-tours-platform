@@ -82,7 +82,7 @@ return [
          * so you'll need to add the suffix manually if you want that. If set to null, we'll determine the title
          * just like the other pages.
          */
-        'homepage_title' => null,
+        'homepage_title' => env('SEO_HOMEPAGE_TITLE', env('APP_NAME', 'Scotland Tours').' | Airport transfers, chauffeurs and private tours'),
     ],
 
     'description' => [

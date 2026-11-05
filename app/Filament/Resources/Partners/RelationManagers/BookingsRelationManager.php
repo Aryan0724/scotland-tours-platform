@@ -26,6 +26,7 @@ class BookingsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with(['customer']))
             ->defaultSort('pickup_at', 'desc')
             ->columns([
                 TextColumn::make('reference'),

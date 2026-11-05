@@ -33,6 +33,12 @@ class CommissionRulesRelationManager extends RelationManager
 
     protected static ?string $title = 'Commission';
 
+    /** Shown on the record's view page, where Filament makes relation tabs read-only by default. */
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
+
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {
         return PartnerResource::canManageTerms();

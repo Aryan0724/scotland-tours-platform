@@ -11,6 +11,7 @@ use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\VehicleType;
 use App\Domain\Pricing\Engine\Exceptions\UnquotableJourney;
 use App\Domain\Pricing\Engine\Money;
+use App\Filament\Concerns\RefreshesRecordAfterActions;
 use App\Filament\Resources\Bookings\BookingActions;
 use App\Filament\Resources\Bookings\BookingResource;
 use App\Models\User;
@@ -26,6 +27,8 @@ use Filament\Support\Icons\Heroicon;
 
 class ViewBooking extends ViewRecord
 {
+    use RefreshesRecordAfterActions;
+
     protected static string $resource = BookingResource::class;
 
     public function getTitle(): string
@@ -38,7 +41,7 @@ class ViewBooking extends ViewRecord
 
     protected function getHeaderActions(): array
     {
-        return [
+        return $this->refreshingRecord([
             BookingActions::assignDriver(),
             BookingActions::confirm(),
             $this->changeJourney(),
@@ -51,7 +54,7 @@ class ViewBooking extends ViewRecord
                 BookingActions::refund(),
                 BookingActions::cancel(),
             ])->label('More')->button(),
-        ];
+        ]);
     }
 
     /** Staff change time, passengers or car; the fare is recalculated and shown before saving. */

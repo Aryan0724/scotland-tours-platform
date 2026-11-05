@@ -26,6 +26,7 @@ class StatusChangesRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with(['actor']))
             ->columns([
                 TextColumn::make('created_at')->label('When')->dateTime('j M Y, H:i'),
                 TextColumn::make('from_status')->label('From')->badge()->placeholder('New'),

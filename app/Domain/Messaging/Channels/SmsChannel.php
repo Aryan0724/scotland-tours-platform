@@ -31,7 +31,7 @@ final readonly class SmsChannel
 
         try {
             $reference = $this->sms->send((string) $to, $message);
-            $this->log($key, (string) $to, $subject, 'sent', $reference);
+            $this->log($key, SmsManager::normalise((string) $to), $subject, 'sent', $reference);
         } catch (SmsFailed $e) {
             $this->log($key, (string) $to, $subject, 'failed', null, $e->getMessage());
 

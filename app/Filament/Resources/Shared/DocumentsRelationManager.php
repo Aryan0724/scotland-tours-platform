@@ -34,6 +34,12 @@ class DocumentsRelationManager extends RelationManager
 
     protected static ?string $title = 'Documents';
 
+    /** Shown on the record's view page, where Filament makes relation tabs read-only by default. */
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
+
     public static function getBadge(Model $ownerRecord, string $pageClass): ?string
     {
         $expired = $ownerRecord->documents()->expired()->count();

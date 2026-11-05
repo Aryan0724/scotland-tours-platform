@@ -21,6 +21,7 @@ class PaymentsRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with(['processor']))
             ->columns([
                 TextColumn::make('created_at')->label('Date')->dateTime('j M Y, H:i'),
                 TextColumn::make('kind')->badge(),

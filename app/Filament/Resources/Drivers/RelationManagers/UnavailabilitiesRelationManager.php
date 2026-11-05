@@ -20,6 +20,12 @@ class UnavailabilitiesRelationManager extends RelationManager
 
     protected static ?string $title = 'Time off';
 
+    /** Shown on the record's view page, where Filament makes relation tabs read-only by default. */
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
+
     public function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([

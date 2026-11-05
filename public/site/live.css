@@ -63,3 +63,4 @@ dl.kv dt{color:var(--ink-soft)}
 .extra .xr{display:flex;align-items:center;gap:16px;flex:none}
 @media (max-width:560px){.extra{flex-wrap:wrap}.extra .xr{width:100%;justify-content:space-between}}
 .lines:empty{display:none}
+.tabs{overflow-y:hidden}

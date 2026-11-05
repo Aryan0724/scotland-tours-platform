@@ -21,6 +21,12 @@ class ShiftsRelationManager extends RelationManager
 
     private const DAYS = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'];
 
+    /** Shown on the record's view page, where Filament makes relation tabs read-only by default. */
+    public function isReadOnly(): bool
+    {
+        return false;
+    }
+
     public function form(Schema $schema): Schema
     {
         return $schema->columns(3)->components([

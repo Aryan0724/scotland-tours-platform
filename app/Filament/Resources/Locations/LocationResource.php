@@ -62,6 +62,7 @@ class LocationResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn ($query) => $query->with(['zone']))
             ->defaultSort('name')
             ->columns([
                 TextColumn::make('name')->searchable()->weight('semibold')->description(fn (Location $r): ?string => $r->code),
