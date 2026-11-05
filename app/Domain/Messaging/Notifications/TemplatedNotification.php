@@ -13,8 +13,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use NotificationChannels\Twilio\TwilioChannel;
-use NotificationChannels\Twilio\TwilioSmsMessage;
+use App\Domain\Messaging\Channels\SmsChannel;
 
 /**
  * A customer, driver or partner message whose wording comes from the editable
@@ -44,8 +43,8 @@ final class TemplatedNotification extends Notification implements ShouldQueue
         }
 
         $smsOn = app(NotificationSettings::class)->sms_enabled;
-        if ($smsOn && isset($templates[MessageChannel::Sms->value]) && $notifiable->routeNotificationFor('twilio', $this) !== null) {
-            $channels[] = TwilioChannel::class;
+        if ($smsOn && isset($templates[MessageChannel::Sms->value]) && filled($notifiable->routeNotificationFor('sms', $this))) {
+            $channels[] = SmsChannel::class;
         }
 
         return $channels;
@@ -71,12 +70,12 @@ final class TemplatedNotification extends Notification implements ShouldQueue
         return $message;
     }
 
-    public function toTwilio(object $notifiable): TwilioSmsMessage
+    public function toSms(object $notifiable): string
     {
         $template = $this->templates()[MessageChannel::Sms->value];
         $renderer = app(TemplateRenderer::class);
 
-        return (new TwilioSmsMessage())->content($renderer->render($template->body, $renderer->contextFor($this->subject, $this->extra)));
+        return $renderer->render($template->body, $renderer->contextFor($this->subject, $this->extra));
     }
 
     /** @return array<string, MessageTemplate> */

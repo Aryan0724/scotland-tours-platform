@@ -36,10 +36,13 @@ final class BookingController extends Controller
 {
     public function store(StoreBookingRequest $request, CreateBooking $create, PaymentGateway $gateway): JsonResponse
     {
-        $source = $request->user() !== null ? BookingSource::App : BookingSource::Website;
+        // Bearer token = the app; a signed-in session (or a guest) = the website.
+        $source = $request->bearerToken() !== null ? BookingSource::App : BookingSource::Website;
+        $user = $request->user();
+        $customerId = $user !== null && $user->email_verified_at !== null ? $user->customer?->id : null;
 
         try {
-            $booking = $create->handle($request->toBookingData($source));
+            $booking = $create->handle($request->toBookingData($source, $customerId));
         } catch (BookingRuleViolation|UnquotableJourney $e) {
             return response()->json(['message' => $e->getMessage()], 422);
         }

@@ -4,7 +4,15 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Domain\Content\Models\Page;
 use App\Filament\Support\NavigationGroup;
+use Datlechin\FilamentMenuBuilder\FilamentMenuBuilderPlugin;
+use Datlechin\FilamentMenuBuilder\ItemTypes\LinkItemType;
+use Datlechin\FilamentMenuBuilder\ItemTypes\ModelItemType;
+use Datlechin\FilamentMenuBuilder\ItemTypes\RouteItemType;
+use Datlechin\FilamentMenuBuilder\ItemTypes\TextItemType;
+use Illuminate\Database\Eloquent\Builder;
+use Z3d0X\FilamentFabricator\FilamentFabricatorPlugin;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -76,6 +84,34 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
+            ->plugins([
+                // Website pages built from blocks, with preview (z3d0x/filament-fabricator).
+                FilamentFabricatorPlugin::make(),
+                // Header and footer menus (datlechin/filament-menu-builder).
+                FilamentMenuBuilderPlugin::make()
+                    ->navigationGroup(NavigationGroup::Website->getLabel())
+                    ->navigationLabel('Menus')
+                    ->navigationSort(4)
+                    ->addLocations([
+                        'header' => 'Header',
+                        'footer_services' => 'Footer: services',
+                        'footer_company' => 'Footer: company',
+                        'footer_legal' => 'Footer: legal',
+                    ])
+                    ->maxDepth(2)
+                    ->itemTypes([
+                        ModelItemType::make(Page::class)->titleAttribute('title')
+                            ->modifyQueryUsing(fn (Builder $query) => $query->where('is_published', true)),
+                        RouteItemType::make()->routes([
+                            'site.book' => 'Book a car',
+                            'site.manage' => 'Manage my booking',
+                            'site.enquiry' => 'Get a quote',
+                            'site.account' => 'My account',
+                        ]),
+                        LinkItemType::make(),
+                        TextItemType::make(),
+                    ]),
+            ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

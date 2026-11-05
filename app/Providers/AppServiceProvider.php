@@ -26,6 +26,8 @@ use App\Domain\Partner\Models\Partner;
 use App\Domain\Partner\Models\PartnerCommissionRule;
 use App\Domain\Partner\Models\PartnerRouteFare;
 use App\Domain\Partner\Models\PartnerStatement;
+use App\Domain\Messaging\Sms\SmsManager;
+use App\Domain\Messaging\Support\MailConfigurator;
 use App\Domain\Payments\Contracts\PaymentGateway;
 use App\Domain\Payments\Gateways\FakeGateway;
 use App\Domain\Payments\Gateways\StripeGateway;
@@ -69,6 +71,7 @@ use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
@@ -81,6 +84,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(PricingCache::class);
+        $this->app->singleton(SmsManager::class); // provider is read from settings on each send
         $this->app->scoped(RateBook::class, EloquentRateBook::class);
         $this->app->singleton(DistanceCalculator::class, fn ($app): DistanceCalculator => new GoogleRoutesDistanceCalculator(
             $app->make(HttpFactory::class),
@@ -110,6 +114,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Email provider and keys come from Settings › Email and SMS providers.
+        if (! $this->app->runningUnitTests()) {
+            $this->app->make(MailConfigurator::class)->apply();
+            Queue::before(fn () => $this->app->make(MailConfigurator::class)->apply(refresh: true));
+        }
+
         // Development safety nets: catch N+1 queries, silently discarded attributes and typos.
         Model::shouldBeStrict(! $this->app->isProduction());
 
@@ -222,6 +232,10 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('quotes', static fn (Request $request) => Limit::perMinute(config('scotland.api.quote_rate_limit_per_minute'))->by($request->ip()));
         RateLimiter::for('bookings', static fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+        RateLimiter::for('auth', static fn (Request $request) => [
+            Limit::perMinute(10)->by('ip:'.$request->ip()),
+            Limit::perMinute(10)->by('email:'.strtolower((string) $request->input('email'))),
+        ]);
         RateLimiter::for('lookups', static fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
         RateLimiter::for('driver', static fn (Request $request) => Limit::perMinute(120)->by((string) $request->user()?->id));
     }

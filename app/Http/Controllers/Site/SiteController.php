@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Site;
+
+use App\Domain\Catalog\Models\TransferRoute;
+use App\Domain\Partner\Enums\PartnerStatus;
+use App\Domain\Partner\Models\Partner;
+use App\Http\Controllers\Controller;
+use App\Settings\BookingSettings;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+/** Fixed website pages. The booking and manage pages run in the browser against the API. */
+final class SiteController extends Controller
+{
+    public function book(Request $request, BookingSettings $settings): View
+    {
+        $prefill = array_filter([
+            'mode' => in_array($request->query('mode'), ['transfer', 'p2p', 'hourly', 'tour'], true) ? $request->query('mode') : null,
+            'from' => $request->string('from')->limit(160)->toString() ?: null,
+            'to' => $request->string('to')->limit(160)->toString() ?: null,
+            'when' => $request->string('when')->limit(20)->toString() ?: null,
+            'flight' => $request->string('flight')->limit(12)->toString() ?: null,
+            'pax' => $request->integer('pax') ?: null,
+            'bags' => $request->has('bags') ? $request->integer('bags') : null,
+            'return' => $request->boolean('return') ?: null,
+            'hours' => $request->integer('hours') ?: null,
+        ], fn ($v) => $v !== null);
+
+        // "Book this route" links pass the route; fill both ends from it.
+        if ($route = TransferRoute::query()->with(['pickupLocation', 'dropoffLocation', 'pickupZone', 'dropoffZone'])->find($request->integer('route'))) {
+            $prefill['from'] ??= $route->pickupLabel();
+            $prefill['to'] ??= $route->dropoffLabel();
+            $prefill['from_location_id'] = $route->pickup_location_id;
+            $prefill['to_location_id'] = $route->dropoff_location_id;
+        }
+
+        $partner = $request->filled('partner')
+            ? Partner::query()->where('booking_slug', $request->string('partner'))->where('status', PartnerStatus::Active)->with('pickupLocation')->first()
+            : null;
+        if ($partner?->pickupLocation) {
+            $prefill['from'] ??= $partner->pickupLocation->name;
+            $prefill['from_location_id'] ??= $partner->pickup_location_id;
+        }
+
+        return view('site.book', [
+            'prefill' => $prefill,
+            'partner' => $partner ? ['slug' => $partner->booking_slug, 'name' => $partner->company_name] : null,
+            'maxPassengers' => $settings->maximum_passengers,
+            'customer' => $request->user()?->only(['name', 'email', 'phone']),
+        ]);
+    }
+
+    /** Stripe sends the customer back here; the page polls until the webhook has confirmed. */
+    public function confirmed(Request $request): View
+    {
+        return view('site.confirmed', ['reference' => $request->string('ref')->limit(20)->toString()]);
+    }
+
+    public function manage(Request $request): View
+    {
+        return view('site.manage', ['reference' => $request->string('ref')->limit(20)->toString()]);
+    }
+
+    public function enquiry(Request $request): View
+    {
+        return view('site.enquiry', [
+            'service' => $request->string('service')->limit(20)->toString() ?: null,
+            'subject' => $request->string('subject')->limit(120)->toString() ?: null,
+        ]);
+    }
+}

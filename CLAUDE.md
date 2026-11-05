@@ -22,4 +22,10 @@ Load the relevant one before larger changes.
 - Models are strict outside production (no lazy loading, no silently discarded attributes):
   eager-load relations in tables and resources.
 - `declare(strict_types=1);` in every PHP file. Pint (laravel preset) and Larastan level 6 must pass.
+- Website pages are page-builder content: a new page type = a Fabricator layout class plus its
+  view in `components/site/layouts`; a new section type = a PageBlock class plus its view in
+  `components/site/blocks`. Follow `docs/DESIGN.md` (no gradients, no icon-card grids, light only).
+- Never seed or show invented reviews, prices or ratings on the website.
+- Email/SMS provider keys live in IntegrationSettings (encrypted); send SMS via the `SmsChannel`
+  or `SmsManager`, never a provider SDK directly.
 - Plain British English in the UI: short labels, no jargon, sentence case.

@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Support\Auth\Role;
 use Database\Seeders\CatalogueSeeder;
+use Database\Seeders\ContentSeeder;
 use Database\Seeders\MessageTemplateSeeder;
 use Database\Seeders\PricingSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -15,6 +16,13 @@ use Database\Seeders\RolesAndPermissionsSeeder;
 function seedPlatform(): void
 {
     test()->seed([RolesAndPermissionsSeeder::class, CatalogueSeeder::class, PricingSeeder::class, MessageTemplateSeeder::class]);
+}
+
+/** The starter website pages and menus on top of the platform data. */
+function seedWebsite(): void
+{
+    seedPlatform();
+    test()->seed(ContentSeeder::class);
 }
 
 function staff(Role $role = Role::SuperAdmin): User

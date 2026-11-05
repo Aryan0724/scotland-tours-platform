@@ -35,23 +35,29 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
         });
 
+        // Website pages, edited with the Filament Fabricator page builder. The layout is the
+        // page type (home, airport, route, tour...); blocks hold the content sections; a page's
+        // parent decides its section and URL (e.g. /airports/edinburgh-airport).
         Schema::create('pages', function (Blueprint $table): void {
             $table->id();
-            $table->string('template', 16); // airport | city | route | service | partner
-            $table->string('slug')->unique();
-            $table->string('title');
-            $table->string('meta_title')->nullable();
-            $table->string('meta_description', 320)->nullable();
-            $table->string('heading');
-            $table->longText('body')->nullable();
+            $table->string('title')->index();
+            $table->string('slug');
+            $table->string('layout', 32)->index();
+            $table->json('blocks');
+            $table->foreignId('parent_id')->nullable()->constrained('pages')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->string('excerpt', 300)->nullable(); // used on section listings and cards
+            $table->string('hero_image')->nullable();
             $table->foreignId('route_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('location_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('partner_id')->nullable()->constrained()->nullOnDelete();
-            $table->json('faqs')->nullable();
             $table->boolean('is_published')->default(false)->index();
             $table->timestamp('published_at')->nullable();
+            $table->boolean('show_in_listings')->default(true);
+            $table->unsignedSmallInteger('sort_order')->default(0);
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
-            $table->softDeletes();
+
+            $table->unique(['parent_id', 'slug']);
         });
 
         Schema::create('reviews', function (Blueprint $table): void {

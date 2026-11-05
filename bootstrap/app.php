@@ -15,6 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // The website calls the API from the same domain with the visitor's session (Sanctum's
+        // first-party mode, CSRF-protected); the apps use bearer tokens instead.
+        $middleware->statefulApi();
+
+        // Website account pages (the admin panel has its own sign-in).
+        $middleware->redirectGuestsTo(fn () => route('site.login'));
+        $middleware->redirectUsersTo(fn () => route('site.account'));
+
         $middleware->alias([
             'abilities' => CheckAbilities::class,
             'ability' => CheckForAnyAbility::class,

@@ -44,7 +44,7 @@ final class StoreBookingRequest extends FormRequest
         return $slug ? Partner::query()->where('booking_slug', $slug)->where('status', PartnerStatus::Active)->value('id') : null;
     }
 
-    public function toBookingData(BookingSource $source): BookingData
+    public function toBookingData(BookingSource $source, ?int $existingCustomerId = null): BookingData
     {
         $v = $this->validated();
         $partnerId = $this->partnerId();
@@ -58,6 +58,7 @@ final class StoreBookingRequest extends FormRequest
             leadPassengerPhone: $v['lead_passenger_phone'] ?? null,
             customerNotes: $v['notes'] ?? null,
             tracking: array_filter($v['tracking'] ?? []),
+            existingCustomerId: $existingCustomerId,
         );
     }
 }

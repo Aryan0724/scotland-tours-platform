@@ -64,6 +64,48 @@ drivers are limited further by `driverMayMoveTo()`. Every move goes through
   small, driver suspended) and warnings (clash within the buffer, outside shift, documents
   expiring within 30 days).
 
+## Website and content
+
+The public website lives in this app. Fixed pages (`/book`, `/manage`, `/enquiry`,
+`/account`) are Blade views whose scripts (`public/site/site.js`) call the API. Every other
+page, the home page included, is made in **Admin › Website › Pages** with the Filament
+Fabricator page builder:
+
+- **Page type** = a Fabricator layout (`app/Filament/Fabricator/Layouts`, views in
+  `resources/views/components/site/layouts`): home, section, airport, city, route, tour,
+  service, hotel partner, article, standard. The design of each type is fixed.
+- **Blocks** = content sections staff add and reorder (`app/Filament/Fabricator/PageBlocks`,
+  views in `resources/views/components/site/blocks`): hero with booking form, promises,
+  popular routes, tours, occasions, fleet, reviews, picture and text, steps, FAQs, call to
+  action, text, fares table, key facts, enquiry form, tour facts.
+- **Sections** = parent pages. A page's parent decides its URL (`/airports/edinburgh-airport`)
+  and section pages list their children automatically.
+- Linked records fill content: a route page shows live fares, an airport page its meeting
+  point and fares, a partner page a booking form credited to the partner.
+- **Drafts** are visible only to staff with "manage website content" (`EnsurePageIsPublished`).
+- **SEO**: per-page title, description and robots (ralphjsmit/laravel-seo and its Filament
+  fields), with fallbacks to the page title and summary, Open Graph tags, FAQ and breadcrumb
+  structured data, `sitemap.xml` (spatie/laravel-sitemap, rebuilt on every change) and `robots.txt`.
+- **Menus**: header and three footer menus in Admin › Website › Menus (datlechin/filament-menu-builder).
+- Design tokens and rules: `docs/DESIGN.md`. CSS: `public/site/site.css` (the agreed design)
+  plus `public/site/live.css` (additions). Pictures fall back to drawn landscapes (`scenes.js`)
+  until real photos are uploaded.
+
+## Accounts and verification
+
+Customers sign up with email and an optional mobile number (country picker plus number,
+validated with propaganistas/laravel-phone, stored as E.164). A one-time code goes by email,
+and by SMS if a number was given (`app/Domain/Auth`). Bookings made earlier with the same
+email are linked only after the email is verified. The website uses sessions; the apps use
+Sanctum tokens. Staff never sign in on the website and customers never reach `/admin`.
+
+**Providers are chosen in the admin panel** (Settings › Email and SMS providers): SMTP,
+Postmark or Mailgun for email; Twilio or Vonage for SMS; or "log" for testing. Keys are
+stored encrypted (spatie/laravel-settings), never shown again, and applied at runtime
+(`MailConfigurator`, `SmsManager`), including in queue workers, so switching provider needs
+no deploy. There are test buttons for both. All automatic SMS go through the same
+`SmsChannel`, which records each send in the message log.
+
 ## Messages
 
 Events (`BookingConfirmed`, `DriverAssigned`, ...) are handled by `BookingMessages`, which
@@ -97,5 +139,5 @@ after the database commit. `MessageCatalogue` lists every message key.
 ## Not in Phase 1
 
 Automatic dispatch, live GPS tracking, driver payouts, the partner self-service portal,
-customer self sign-up in the app (needs email verification), and deposits (settings exist;
+and deposits (settings exist;
 online bookings are paid in full today).

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\CustomerBookingController;
 use App\Http\Controllers\Api\V1\DriverJobController;
 use App\Http\Controllers\Api\V1\LeadController;
+use App\Http\Controllers\Api\V1\PlaceController;
 use App\Http\Controllers\Api\V1\QuoteController;
 use App\Http\Controllers\Api\V1\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
@@ -26,7 +27,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::get('catalogue', CatalogueController::class)->name('catalogue');
         Route::post('quotes', QuoteController::class)->name('quotes');
         Route::get('pages', [ContentController::class, 'pages'])->name('pages.index');
-        Route::get('pages/{slug}', [ContentController::class, 'page'])->name('pages.show');
+        Route::get('pages/{path}', [ContentController::class, 'page'])->where('path', '.*')->name('pages.show');
         Route::get('reviews', [ContentController::class, 'reviews'])->name('reviews');
         Route::get('legal/{document}', [ContentController::class, 'legal'])->name('legal');
     });
@@ -34,7 +35,18 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::middleware('throttle:bookings')->group(function (): void {
         Route::post('bookings', [BookingController::class, 'store'])->name('bookings.store');
         Route::post('leads', LeadController::class)->name('leads.store');
-        Route::post('auth/token', [AuthController::class, 'token'])->name('auth.token');
+    });
+
+    Route::get('places', PlaceController::class)->middleware('throttle:quotes')->name('places');
+
+    // Accounts: sign-up with a code by email (and SMS), sign-in, forgotten password.
+    Route::middleware('throttle:auth')->prefix('auth')->name('auth.')->group(function (): void {
+        Route::post('register', [AuthController::class, 'register'])->name('register');
+        Route::post('verify', [AuthController::class, 'verify'])->name('verify');
+        Route::post('resend', [AuthController::class, 'resend'])->name('resend');
+        Route::post('token', [AuthController::class, 'token'])->name('token');
+        Route::post('password/forgot', [AuthController::class, 'forgot'])->name('password.forgot');
+        Route::post('password/reset', [AuthController::class, 'reset'])->name('password.reset');
     });
 
     // Manage my booking: needs the X-Manage-Token from lookup, or the owner's app token.
@@ -49,6 +61,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     // Signed-in app users.
     Route::middleware(['auth:sanctum'])->group(function (): void {
         Route::delete('auth/token', [AuthController::class, 'logout'])->name('auth.logout');
+        Route::get('me', [AuthController::class, 'me'])->name('me');
+        Route::patch('me', [AuthController::class, 'updateMe'])->middleware('throttle:auth')->name('me.update');
 
         Route::middleware(['abilities:customer', 'throttle:lookups'])->group(function (): void {
             Route::get('me/bookings', CustomerBookingController::class)->name('me.bookings');

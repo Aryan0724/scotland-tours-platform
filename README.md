@@ -8,6 +8,9 @@ hire and private tours. One Laravel application provides:
 - **Public API** at `/api/v1` for the website and the customer app: quotes, booking, card
   payment, manage my booking, enquiries and page content.
 - **Driver API** at `/api/v1/driver` for the driver app: jobs, accept or decline, trip status.
+- **Public website** in the same app, built from the agreed design (`docs/DESIGN.md`). Pages are
+  made in Admin › Website › Pages from blocks; booking, manage-my-booking and customer accounts
+  (sign-up with email or SMS codes) run on the API.
 
 Scope is **Phase 1 of the admin guide**. Automatic dispatch, live GPS tracking, driver
 payouts and the partner self-service portal are later phases (see `docs/ARCHITECTURE.md`).
@@ -25,7 +28,11 @@ payouts and the partner self-service portal are later phases (see `docs/ARCHITEC
 | Statement PDFs | spatie/laravel-pdf with DomPDF |
 | API auth | Laravel Sanctum tokens (apps); manage tokens (guests) |
 | Payments | Stripe PaymentIntents and Checkout links |
-| SMS | Twilio |
+| Website pages | z3d0x/filament-fabricator (page builder with preview) |
+| SEO | ralphjsmit/laravel-seo + laravel-filament-seo, spatie/laravel-sitemap |
+| Menus | datlechin/filament-menu-builder |
+| Phone numbers | propaganistas/laravel-phone (libphonenumber) |
+| Email and SMS | SMTP, Postmark, Mailgun / Twilio, Vonage, chosen and keyed in the admin panel |
 | Queues | Redis plus Laravel Horizon |
 | Tests | Pest; Larastan; Pint |
 
@@ -37,7 +44,8 @@ composer install
 php artisan key:generate
 php artisan migrate --seed      # roles, owner account, catalogue, templates (+ demo data outside production)
 php artisan filament:assets
-php artisan serve               # http://localhost:8000/admin
+php artisan storage:link        # uploaded page photos
+php artisan serve               # website at http://localhost:8000, admin at /admin
 php artisan horizon             # queue workers (emails, SMS, PDFs)
 php artisan schedule:work       # reminders, statements, clean-up
 ```
@@ -67,10 +75,13 @@ GitHub Actions runs all four on every pull request (`.github/workflows/ci.yml`).
 3. `PAYMENT_GATEWAY=stripe` with live keys. Add the webhook `https://<admin-domain>/api/v1/webhooks/stripe`
    for `payment_intent.succeeded`, `payment_intent.payment_failed` and `charge.refunded`.
 4. `API_ALLOWED_ORIGINS` set to the website's domain only; `TRUSTED_PROXIES` set if behind a load balancer.
-5. Mail (Postmark, SES or similar) and Twilio credentials; review every template in Admin › Messages.
-6. Business details, VAT, PHV operator licence and legal pages in Admin › Settings.
+5. Email and SMS providers and keys in Admin › Settings › Email and SMS providers (use the test
+   buttons); review every template in Admin › Messages.
+6. Business details, VAT and PHV operator licence in Admin › Settings; replace the starter
+   wording, photos and legal pages in Admin › Website › Pages; publish only real reviews.
 7. Run Horizon under Supervisor and one cron entry: `* * * * * php artisan schedule:run`.
 8. Every staff member sets up two-step sign-in from their profile.
+   PHP needs the `intl` extension (country names in the phone picker).
 9. Back up the database daily and test a restore.
 
 More: `docs/ARCHITECTURE.md` (how it fits together) and `docs/API.md` (endpoints for the

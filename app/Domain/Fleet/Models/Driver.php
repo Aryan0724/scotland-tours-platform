@@ -150,7 +150,7 @@ class Driver extends Model implements HasMedia
             ->all();
     }
 
-    public function routeNotificationForTwilio(): string
+    public function routeNotificationForSms(): string
     {
         return $this->phone;
     }

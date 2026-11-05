@@ -78,4 +78,8 @@ it('renders the main admin screens for the owner', function (string $path): void
     '/admin/activity-log',
     '/admin/reports',
     '/admin/settings/manage-business',
+    '/admin/settings/manage-integrations',
+    '/admin/pages',
+    '/admin/pages/create',
+    '/admin/menus',
 ]);

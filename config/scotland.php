@@ -19,6 +19,7 @@ return [
     'payments' => [
         // stripe | fake (fake is refused in production)
         'gateway' => env('PAYMENT_GATEWAY', 'fake'),
+        'stripe_key' => env('STRIPE_KEY'), // publishable key, used by Stripe.js on the website
         'stripe_secret' => env('STRIPE_SECRET'),
         'stripe_webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
         'success_url' => env('PAYMENT_SUCCESS_URL', env('WEBSITE_URL', env('APP_URL')).'/booking-confirmed'),

@@ -9,7 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table): void {
-            $table->string('phone', 32)->nullable()->after('email');
+            $table->string('phone', 32)->nullable()->after('email'); // E.164, e.g. +447700900201
+            $table->string('phone_country', 2)->nullable()->after('phone'); // ISO code the number was entered with
+            $table->timestamp('phone_verified_at')->nullable()->after('phone_country');
             $table->boolean('is_active')->default(true)->after('password')->index();
             $table->timestamp('deactivated_at')->nullable()->after('is_active');
             $table->timestamp('last_login_at')->nullable()->after('deactivated_at');
@@ -25,7 +27,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table): void {
             $table->dropColumn([
-                'phone', 'is_active', 'deactivated_at', 'last_login_at', 'last_login_ip',
+                'phone', 'phone_country', 'phone_verified_at', 'is_active', 'deactivated_at', 'last_login_at', 'last_login_ip',
                 'app_authentication_secret', 'app_authentication_recovery_codes', 'receives_alerts', 'deleted_at',
             ]);
         });

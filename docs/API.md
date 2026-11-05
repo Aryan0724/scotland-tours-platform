@@ -57,16 +57,37 @@ thank-you page. The price is recalculated on the server; never send a price.
 
 Driver name, phone and car appear on the booking once the driver has accepted.
 
+### Places
+`GET /places?q=balmoral`: suggestions for pick-up and drop-off. Known places come first
+(airports, stations, hotels), then addresses (Google Geocoding if a key is set, otherwise UK
+postcodes via postcodes.io). Send a suggestion back as `{"location_id": 3}` or
+`{"address": ..., "postcode": ..., "latitude": ..., "longitude": ...}`.
+
 ### Content and enquiries
-`GET /pages`, `GET /pages/{slug}` (landing pages with FAQs and "fares from"),
+`GET /pages`, `GET /pages/{path}` (e.g. `airports/edinburgh-airport`: page blocks, FAQs and fares),
 `GET /reviews?limit=12`, `GET /legal/{terms|privacy|cookies}`.
 `POST /leads` `{name, email|phone, service?, travel_date?, passengers?, message, campaign?, tracking?}`.
 Include an empty hidden field named `website`; bots that fill it are rejected.
 
-## Signed-in app users
+## Accounts
 
-`POST /auth/token` `{email, password, device_name}` → `{token, abilities}`. Send
-`Authorization: Bearer <token>`. Tokens last 90 days; `DELETE /auth/token` signs out.
+The website uses the visitor's session for these (same domain, CSRF-protected). The apps use
+bearer tokens. All are rate limited per IP and per email address.
+
+| Call | Notes |
+| --- | --- |
+| `POST /auth/register` `{name, email, password, password_confirmation, phone_country?, phone?, accept_terms}` | `phone_country` is the ISO code (GB, US...); the number is stored as E.164. Sends a code by email, and by SMS if a phone is given. |
+| `POST /auth/verify` `{email, channel: email\|phone, code, device_name?}` | Verifying the email links earlier bookings made with that email, and returns a token when `device_name` is sent. |
+| `POST /auth/resend` `{email, channel}` | `429` with `retry_after` if asked again too soon. |
+| `POST /auth/token` `{email, password, device_name}` | Customers must have verified their email (`403` with `verification_required: "email"` otherwise). Drivers sign in with accounts made by the office. |
+| `POST /auth/password/forgot` `{email}` then `POST /auth/password/reset` `{email, code, password, password_confirmation}` | Same answer whether or not the email has an account. Resetting signs out every device. |
+| `GET /me`, `PATCH /me` `{name?, phone_country?, phone?}` | A new number is sent a new code. |
+| `DELETE /auth/token` | Sign out this device. |
+
+Codes: 6 digits, valid 10 minutes, 5 wrong tries, 60 seconds between new codes (all changeable
+in Admin › Settings › Email and SMS providers). Only a hash of each code is stored.
+
+Send `Authorization: Bearer <token>`. Tokens last 90 days.
 
 **Customer** (`customer` ability): `GET /me/bookings?when=upcoming|past`.
 

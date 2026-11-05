@@ -1,0 +1,53 @@
+/* Additions for the live site: photos in frames, CMS listings, account pages, consent bar.
+   Same tokens as site.css; keep the design rules in DESIGN.md. */
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.hero.inner .frame{height:clamp(360px,52vh,500px)}
+.hero-copy-inner{bottom:clamp(48px,8vh,80px)}
+.crumbs.light,.crumbs.light a{color:#E3E8E5}
+.crumbs.light{margin-bottom:12px}
+@media (min-width:900px){.drivers{grid-template-columns:1fr 1fr}.drivers.flip .frame{order:2}}
+.site-banner{background:var(--pine);color:var(--paper);font-size:.9rem}
+.site-banner .wrap{padding-block:9px;text-align:center}
+.site-banner a{color:var(--paper)}
+.account-link{font-size:.92rem;color:var(--ink-soft);text-decoration:none;white-space:nowrap}
+.account-link:hover{color:var(--ink)}
+.top .phone{text-decoration:none}
+@media (max-width:980px){.account-link{display:none}}
+.section-title{font-size:var(--step-3);margin:40px 0 0}
+.th-sub{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-soft);font-size:.8rem}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.ticks{list-style:none;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{width:20px;height:20px;color:var(--pine);flex:none}
+.linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.listing{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.listing-item{display:grid;gap:12px;text-decoration:none;color:inherit}
+.listing-item .frame{aspect-ratio:3/2}
+.listing-text{display:grid;gap:4px}
+.listing-text b{font-family:var(--serif);font-weight:400;font-size:var(--step-2);color:var(--ink)}
+.listing-item:hover b{color:var(--pine)}
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--paper);border-top:1px solid var(--stone);box-shadow:0 -8px 24px -18px rgba(0,0,0,.35)}
+.cookie-bar .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.cookie-bar p{max-width:60ch;font-size:.92rem;color:var(--ink-soft)}
+.cookie-bar .acts{display:flex;gap:10px}
+.auth{max-width:30rem;margin-inline:auto}
+.auth .card{display:grid;gap:18px}
+.phone-row{display:grid;grid-template-columns:minmax(0,9rem) 1fr;gap:8px}
+.code-input{font-size:1.6rem;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums}
+.trips{display:grid;gap:14px}
+.trip{display:grid;gap:6px;grid-template-columns:1fr auto;align-items:center}
+.trip .ref{font-family:var(--serif);font-size:var(--step-2)}
+.status{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:3px;background:var(--mist);color:var(--ink-soft)}
+.status.confirmed,.status.assigned,.status.accepted{background:var(--pine-tint);color:var(--pine-deep)}
+.status.cancelled,.status.refunded{background:#F7E6E3;color:#8A2A1D}
+.status.pending{background:#F6EFE0;color:#6B521F}
+.flash{margin-block:16px}
+#stripe-element{padding:14px;border:1px solid var(--stone);border-radius:6px;background:var(--paper)}
+.sum dl>div{display:contents}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}
+dl.kv>div{display:contents}
+dl.kv dt{color:var(--ink-soft)}
+.msg{font-size:.85rem}
+.msg.ok{color:var(--pine)}
+.msg.err{color:#8A2A1D}

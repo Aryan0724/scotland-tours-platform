@@ -90,7 +90,7 @@ class Customer extends Model
         $query->whereNull('merged_into_id');
     }
 
-    public function routeNotificationForTwilio(): ?string
+    public function routeNotificationForSms(): ?string
     {
         return $this->phone;
     }

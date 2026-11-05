@@ -16,10 +16,7 @@ use App\Domain\Booking\Enums\PaymentMethod;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
-use App\Domain\Catalog\Models\TransferRoute;
 use App\Domain\Catalog\Models\VehicleType;
-use App\Domain\Content\Enums\PageTemplate;
-use App\Domain\Content\Models\Page;
 use App\Domain\Crm\Actions\CaptureLead;
 use App\Domain\Crm\Enums\LeadService;
 use App\Domain\Crm\Enums\LeadSource;
@@ -69,7 +66,6 @@ final class DemoSeeder extends Seeder
         $partners = $this->partners();
         $this->bookings($staff['booking_agent'], $drivers, $partners);
         $this->leads();
-        $this->content();
 
         $this->command?->info('Demo data ready. Staff sign in at /admin with e.g. ops@example.com / password.');
     }
@@ -290,27 +286,6 @@ final class DemoSeeder extends Seeder
             'travel_date' => now()->addWeeks(6)->toDateString(), 'passengers' => 4,
             'message' => 'Private full-day tour to Loch Ness and Glencoe for four adults, starting from our Edinburgh hotel.',
             'estimated_value_pence' => 65000,
-        ]);
-    }
-
-    private function content(): void
-    {
-        $route = TransferRoute::query()->where('slug', 'edinburgh-airport-to-edinburgh-city-centre')->first();
-
-        Page::query()->firstOrCreate(['slug' => 'edinburgh-airport-transfers'], [
-            'template' => PageTemplate::Airport,
-            'title' => 'Edinburgh Airport transfers',
-            'heading' => 'Edinburgh Airport transfers with a local driver',
-            'meta_title' => 'Edinburgh Airport Transfers | Fixed Prices | Scotland Tours',
-            'meta_description' => 'Pre-booked Edinburgh Airport taxis and chauffeur cars at fixed prices. Flight tracking, 60 minutes free waiting and meet and greet.',
-            'body' => '<p>Your driver tracks your flight and meets you in the arrivals hall. Prices are fixed when you book, with no extra charge for flight delays.</p>',
-            'route_id' => $route?->id,
-            'location_id' => Location::query()->where('slug', 'edinburgh-airport')->value('id'),
-            'faqs' => [
-                ['question' => 'Where will my driver meet me?', 'answer' => 'In the arrivals hall, holding a name board, opposite the exit from baggage reclaim.'],
-                ['question' => 'What if my flight is late?', 'answer' => 'We track your flight and adjust the pick-up time at no extra cost.'],
-            ],
-            'is_published' => true,
         ]);
     }
 }

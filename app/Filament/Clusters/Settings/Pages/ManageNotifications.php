@@ -40,7 +40,7 @@ class ManageNotifications extends BaseSettingsPage
                     ->columns(2)->columnSpanFull(),
             ]),
             Section::make('Channels')->columns(2)->columnSpanFull()->schema([
-                Toggle::make('sms_enabled')->label('Send SMS')->helperText('Needs Twilio keys on the server.'),
+                Toggle::make('sms_enabled')->label('Send SMS')->helperText('Uses the SMS provider set in Email and SMS providers.'),
                 Toggle::make('whatsapp_enabled')->label('Send WhatsApp')->helperText('Needs an approved WhatsApp sender.'),
             ]),
         ]);

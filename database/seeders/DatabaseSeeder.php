@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * `php artisan db:seed` sets up everything a fresh install needs: roles, the owner's
- * account, the catalogue and message templates. Demo data (drivers, bookings, leads...)
+ * account, the catalogue, message templates and the starter website. Demo data (drivers, bookings, leads...)
  * is added only outside production, or with `--class=DemoSeeder`.
  */
 final class DatabaseSeeder extends Seeder
@@ -21,6 +21,7 @@ final class DatabaseSeeder extends Seeder
             CatalogueSeeder::class,
             PricingSeeder::class,
             MessageTemplateSeeder::class,
+            ContentSeeder::class,
         ]);
 
         if (! app()->isProduction()) {

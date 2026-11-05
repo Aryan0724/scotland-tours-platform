@@ -58,7 +58,19 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
             'receives_alerts' => 'boolean',
             'deactivated_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'phone_verified_at' => 'datetime',
         ];
+    }
+
+    /** Text messages go only to a verified number. */
+    public function routeNotificationForSms(): ?string
+    {
+        return $this->phone_verified_at !== null ? $this->phone : null;
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->hasRole(Role::Customer->value);
     }
 
     public function canAccessPanel(Panel $panel): bool
