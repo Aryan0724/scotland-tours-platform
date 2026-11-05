@@ -41,10 +41,10 @@ final class CmsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Fabricator builds page URLs by walking up parent pages; those lookups are cached
-        // forever, so they are allowed to lazy-load even though models are strict.
+        // Fabricator builds page URLs by walking up parent pages (cached forever) and laravel-seo
+        // reads each page's seo record; both may lazy-load even though models are strict.
         Model::handleLazyLoadingViolationUsing(static function (Model $model, string $relation): void {
-            if ($model instanceof Page && $relation === 'parent') {
+            if ($model instanceof Page && in_array($relation, ['parent', 'seo'], true)) {
                 return;
             }
 

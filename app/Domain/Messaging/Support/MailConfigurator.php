@@ -19,16 +19,19 @@ final readonly class MailConfigurator
 
     public function apply(bool $refresh = false): void
     {
+        // Settings load lazily on first property read, so the read itself must be guarded:
+        // before migrations (fresh install, package discovery) the settings table doesn't exist.
         try {
             $s = app(IntegrationSettings::class);
             if ($refresh) {
                 $s->refresh();
             }
+            $provider = $s->mail_provider;
         } catch (Throwable) {
             return;
         }
 
-        $mailer = match ($s->mail_provider) {
+        $mailer = match ($provider) {
             'smtp' => ['transport' => 'smtp', 'host' => $s->smtp_host, 'port' => $s->smtp_port ?? 587, 'username' => $s->smtp_username,
                 'password' => $s->smtp_password, 'scheme' => $s->smtp_encryption === 'ssl' ? 'smtps' : 'smtp', 'timeout' => 15],
             'postmark' => ['transport' => 'postmark', 'token' => $s->postmark_token],

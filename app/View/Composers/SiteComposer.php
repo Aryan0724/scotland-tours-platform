@@ -42,10 +42,12 @@ final class SiteComposer
             }
         };
 
+        // Cached as an array: Laravel 13's cache won't unserialize model objects.
         $banner = Cache::remember('site:banner', 60, fn () => Banner::query()->where('is_active', true)
             ->where(fn ($q) => $q->whereNull('starts_at')->orWhere('starts_at', '<=', now()))
             ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))
-            ->latest()->first(['message', 'link_url']));
+            ->latest()->first(['message', 'link_url'])?->only(['message', 'link_url']));
+        $banner = $banner ? (object) $banner : null;
 
         return [
             'site' => [

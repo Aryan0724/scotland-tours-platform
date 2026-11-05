@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Pricing\Infrastructure;
 
+use App\Domain\Pricing\Engine\Rules\AdjustmentKind;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\TransferRoute;
 use App\Domain\Catalog\Models\VehicleRate;
@@ -90,7 +91,7 @@ final class EloquentRateBook implements RateBook
 
         foreach ($this->catalogue()['surcharges'] as $s) {
             $window = new SurchargeWindow(
-                new SurchargeRule($s['id'], $s['name'], $s['kind'], $s['value'], $s['stackable']),
+                new SurchargeRule($s['id'], $s['name'], AdjustmentKind::from($s['kind']), $s['value'], $s['stackable']),
                 $s['start_time'], $s['end_time'], $s['days_of_week'], $s['start_date'], $s['end_date'], $s['dates'], $s['vehicle_type_ids'],
             );
 
@@ -182,7 +183,7 @@ final class EloquentRateBook implements RateBook
             'surcharges' => Surcharge::query()->where('is_active', true)->get()->map(fn (Surcharge $s): array => [
                 'id' => $s->id,
                 'name' => $s->name,
-                'kind' => $s->kind,
+                'kind' => $s->kind->value, // scalars only: the cache won't unserialize objects or enums
                 'value' => $s->value,
                 'stackable' => $s->stackable,
                 'start_time' => $s->start_time,

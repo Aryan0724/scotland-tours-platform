@@ -7,6 +7,14 @@
 @php
     use RalphJSmit\Laravel\SEO\Support\SEOData;
     $seoSource = $page ?? new SEOData(title: $title, description: $description, robots: $noindex ? 'noindex, nofollow' : null);
+    // Built here: Blade's @json can't parse a multi-line array literal.
+    $stConfig = [
+        'api' => url('/api/v1'),
+        'stripeKey' => config('scotland.payments.gateway') === 'stripe' ? config('scotland.payments.stripe_key') : null,
+        'phone' => $site['phone'] ?? null,
+        'user' => auth()->user()?->only(['name', 'email']),
+        'tracking' => array_filter($tracking ?? []),
+    ];
     $navFallback = [
         ['Airports', url('/airports')], ['Tours', url('/tours')], ['Weddings & events', route('site.enquiry')],
         ['Partners', url('/partners')], ['Manage booking', route('site.manage')],
@@ -26,13 +34,7 @@
     <link rel="stylesheet" href="{{ asset('site/site.css') }}?v={{ filemtime(public_path('site/site.css')) }}">
     <link rel="stylesheet" href="{{ asset('site/live.css') }}?v={{ filemtime(public_path('site/live.css')) }}">
     <script>
-        window.ST_CONFIG = @json([
-            'api' => url('/api/v1'),
-            'stripeKey' => config('scotland.payments.gateway') === 'stripe' ? config('scotland.payments.stripe_key') : null,
-            'phone' => $site['phone'] ?? null,
-            'user' => auth()->user()?->only(['name', 'email']),
-            'tracking' => array_filter($tracking ?? []),
-        ]);
+        window.ST_CONFIG = @json($stConfig);
     </script>
     @stack('head')
 </head>

@@ -15,14 +15,16 @@ use Illuminate\Support\Facades\Cache;
 
 /**
  * Read-only data the website's blocks need: fares, routes, reviews and page links.
- * Cached briefly; pricing changes bump the pricing version, which is part of the key.
+ * Scalar results are cached briefly (keyed on the pricing and content versions); anything
+ * holding model objects is not, because Laravel 13's cache won't unserialize objects.
  */
 final class SiteData
 {
     /** @return Collection<int, VehicleType> */
     public static function vehicleTypes(): Collection
     {
-        return Cache::remember(self::key('vehicles'), 600, fn () => VehicleType::query()->where('is_bookable', true)->orderBy('sort_order')->get());
+        // Not cached: Laravel 13's cache refuses to unserialize model objects (cache.serializable_classes).
+        return VehicleType::query()->where('is_bookable', true)->orderBy('sort_order')->get();
     }
 
     /**
@@ -37,7 +39,8 @@ final class SiteData
             return [];
         }
 
-        return Cache::remember(self::key('fares:'.implode(',', $routeIds)), 600, function () use ($routeIds): array {
+        // Not cached: rows hold model objects, which Laravel 13's cache won't unserialize.
+        return (function () use ($routeIds): array {
             $routes = TransferRoute::query()->whereIn('id', $routeIds)->where('is_active', true)
                 ->with(['fares', 'pickupLocation', 'pickupZone', 'dropoffLocation', 'dropoffZone'])->get()
                 ->sortBy(fn (TransferRoute $r): int => array_search($r->id, $routeIds, true));
@@ -50,7 +53,7 @@ final class SiteData
                 'fares' => $r->fares->mapWithKeys(fn (RouteFare $f): array => [$f->vehicle_type_id => Money::pence($f->one_way_pence)->format()])->all(),
                 'page_url' => $pages[$r->id] ?? null,
             ])->values()->all();
-        });
+        })();
     }
 
     /** Lowest fixed fare on a route, as "£35". */
