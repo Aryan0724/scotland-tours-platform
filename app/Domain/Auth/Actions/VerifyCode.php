@@ -18,24 +18,34 @@ final readonly class VerifyCode
 
     public function handle(string $destination, VerificationPurpose $purpose, string $code): VerificationCode
     {
-        return DB::transaction(function () use ($destination, $purpose, $code): VerificationCode {
+        $max = $this->settings->code_max_attempts;
+
+        // The transaction returns an outcome instead of throwing: an exception inside it would roll
+        // back the attempt counter, and wrong guesses would never use up the code.
+        [$outcome, $record] = DB::transaction(function () use ($destination, $purpose, $code, $max): array {
             /** @var VerificationCode|null $record */
             $record = VerificationCode::query()->active()->where('destination', $destination)->where('purpose', $purpose)
                 ->latest('id')->lockForUpdate()->first();
 
-            if ($record === null || $record->attempts >= $this->settings->code_max_attempts) {
-                throw VerificationFailed::expired();
+            if ($record === null || $record->attempts >= $max) {
+                return ['expired', $record];
             }
 
             if (! Hash::check(preg_replace('/\D/', '', $code) ?? '', $record->code_hash)) {
                 $record->increment('attempts');
 
-                throw VerificationFailed::wrongCode($this->settings->code_max_attempts - $record->attempts);
+                return ['wrong', $record];
             }
 
             $record->forceFill(['consumed_at' => now()])->save();
 
-            return $record;
+            return ['ok', $record];
         });
+
+        return match ($outcome) {
+            'expired' => throw VerificationFailed::expired(),
+            'wrong' => throw VerificationFailed::wrongCode(max(0, $max - $record->attempts)),
+            default => $record,
+        };
     }
 }

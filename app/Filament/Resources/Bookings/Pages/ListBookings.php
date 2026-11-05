@@ -29,21 +29,21 @@ class ListBookings extends ListRecords
 
         return [
             'upcoming' => Tab::make('Upcoming')
-                ->modifyQueryUsing(fn (Builder $q) => $q->where('pickup_at', '>=', now()->startOfDay())->whereNotIn('status', $active)),
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('pickup_at', '>=', now()->startOfDay())->whereNotIn('status', $active)),
             'new' => Tab::make('New')
-                ->modifyQueryUsing(fn (Builder $q) => $q->where('created_at', '>=', now()->subDay()))
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('created_at', '>=', now()->subDay()))
                 ->badge(static fn (): int => Booking::query()->where('created_at', '>=', now()->subDay())->count()),
             'unassigned' => Tab::make('Unassigned')
-                ->modifyQueryUsing(fn (Builder $q) => $q->needsDriver()->where('pickup_at', '>=', now()->subHours(2)))
+                ->modifyQueryUsing(fn (Builder $query) => $query->needsDriver()->where('pickup_at', '>=', now()->subHours(2)))
                 ->badge(static fn (): int => Booking::query()->needsDriver()->where('pickup_at', '>=', now()->subHours(2))->count())
                 ->badgeColor('danger'),
             'pending' => Tab::make('Pending payment')
-                ->modifyQueryUsing(fn (Builder $q) => $q->where('status', BookingStatus::Pending)),
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('status', BookingStatus::Pending)),
             'completed' => Tab::make('Completed')
-                ->modifyQueryUsing(fn (Builder $q) => $q->where('status', BookingStatus::Completed)->reorder('pickup_at', 'desc')),
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('status', BookingStatus::Completed)->reorder('pickup_at', 'desc')),
             'cancelled' => Tab::make('Cancelled')
-                ->modifyQueryUsing(fn (Builder $q) => $q->whereIn('status', [BookingStatus::Cancelled, BookingStatus::Refunded])->reorder('pickup_at', 'desc')),
-            'all' => Tab::make('All')->modifyQueryUsing(fn (Builder $q) => $q->reorder('pickup_at', 'desc')),
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereIn('status', [BookingStatus::Cancelled, BookingStatus::Refunded])->reorder('pickup_at', 'desc')),
+            'all' => Tab::make('All')->modifyQueryUsing(fn (Builder $query) => $query->reorder('pickup_at', 'desc')),
         ];
     }
 

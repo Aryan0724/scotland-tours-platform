@@ -68,7 +68,7 @@ class ActivityResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('causer'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('causer'))
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('created_at')->label('When')->dateTime('j M Y, H:i')->sortable(),
@@ -82,11 +82,11 @@ class ActivityResource extends Resource
                 SelectFilter::make('subject_type')->label('Record type')->options(fn (): array => Activity::query()->distinct()->whereNotNull('subject_type')->pluck('subject_type')->mapWithKeys(fn (string $t): array => [$t => Str::headline($t)])->all()),
                 SelectFilter::make('causer_id')->label('Staff member')->searchable()
                     ->options(fn (): array => User::query()->orderBy('name')->pluck('name', 'id')->all())
-                    ->query(fn (Builder $q, array $data) => filled($data['value']) ? $q->where('causer_type', (new User)->getMorphClass())->where('causer_id', $data['value']) : $q),
+                    ->query(fn (Builder $query, array $data) => filled($data['value']) ? $query->where('causer_type', (new User)->getMorphClass())->where('causer_id', $data['value']) : $query),
                 Filter::make('date')->schema([DatePicker::make('from'), DatePicker::make('until')])
-                    ->query(fn (Builder $q, array $data) => $q
-                        ->when($data['from'] ?? null, fn (Builder $q, $d) => $q->whereDate('created_at', '>=', $d))
-                        ->when($data['until'] ?? null, fn (Builder $q, $d) => $q->whereDate('created_at', '<=', $d))),
+                    ->query(fn (Builder $query, array $data) => $query
+                        ->when($data['from'] ?? null, fn (Builder $query, $d) => $query->whereDate('created_at', '>=', $d))
+                        ->when($data['until'] ?? null, fn (Builder $query, $d) => $query->whereDate('created_at', '<=', $d))),
             ])
             ->recordActions([ViewAction::make()]);
     }

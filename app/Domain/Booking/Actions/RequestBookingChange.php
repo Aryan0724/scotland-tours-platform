@@ -63,7 +63,7 @@ final readonly class RequestBookingChange
             vehicleTypeId: (int) ($changes['vehicle_type_id'] ?? $booking->vehicle_type_id),
             pickup: $changes['pickup'] ?? ['location_id' => $booking->pickup_location_id, 'address' => $booking->pickup_address, 'latitude' => $booking->pickup_latitude, 'longitude' => $booking->pickup_longitude],
             dropoff: $booking->service_type === ServiceType::Hourly ? null : ($changes['dropoff'] ?? ['location_id' => $booking->dropoff_location_id, 'address' => $booking->dropoff_address, 'latitude' => $booking->dropoff_latitude, 'longitude' => $booking->dropoff_longitude]),
-            pickupAt: isset($changes['pickup_at']) ? CarbonImmutable::parse($changes['pickup_at'], config('app.timezone')) : CarbonImmutable::instance($booking->pickup_at),
+            pickupAt: isset($changes['pickup_at']) ? CarbonImmutable::parse($changes['pickup_at'], config('app.timezone'))->setTimezone(config('app.timezone')) : CarbonImmutable::instance($booking->pickup_at),
             passengers: (int) ($changes['passengers'] ?? $booking->passengers),
             luggage: (int) ($changes['luggage'] ?? $booking->luggage),
             hours: (int) ($booking->hours ?? 0),

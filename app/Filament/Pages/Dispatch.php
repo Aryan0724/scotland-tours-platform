@@ -94,16 +94,16 @@ class Dispatch extends Page implements HasTable
             ])
             ->filters([
                 SelectFilter::make('day')->options(['today' => 'Today', 'tomorrow' => 'Tomorrow'])
-                    ->query(fn (Builder $q, array $data) => match ($data['value'] ?? null) {
-                        'today' => $q->onDay(Carbon::today()),
-                        'tomorrow' => $q->onDay(Carbon::tomorrow()),
-                        default => $q,
+                    ->query(fn (Builder $query, array $data) => match ($data['value'] ?? null) {
+                        'today' => $query->onDay(Carbon::today()),
+                        'tomorrow' => $query->onDay(Carbon::tomorrow()),
+                        default => $query,
                     }),
                 SelectFilter::make('assigned')->label('Driver')->options(['no' => 'Needs a driver', 'yes' => 'Has a driver'])
-                    ->query(fn (Builder $q, array $data) => match ($data['value'] ?? null) {
-                        'no' => $q->whereNull('driver_id'),
-                        'yes' => $q->whereNotNull('driver_id'),
-                        default => $q,
+                    ->query(fn (Builder $query, array $data) => match ($data['value'] ?? null) {
+                        'no' => $query->whereNull('driver_id'),
+                        'yes' => $query->whereNotNull('driver_id'),
+                        default => $query,
                     }),
             ])
             ->recordActions([

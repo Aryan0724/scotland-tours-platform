@@ -91,7 +91,7 @@ final class BookingsTable
                 SelectFilter::make('vehicle_type')->label('Car')->relationship('vehicleType', 'name'),
                 SelectFilter::make('airport')
                     ->label('Airport')
-                    ->relationship('pickupLocation', 'name', fn (Builder $q) => $q->where('type', 'airport')),
+                    ->relationship('pickupLocation', 'name', fn (Builder $query) => $query->where('type', 'airport')),
                 SelectFilter::make('source')->options(BookingSource::options())->multiple(),
                 SelectFilter::make('partner')->relationship('partner', 'company_name')->searchable()->preload(),
                 TernaryFilter::make('has_driver')

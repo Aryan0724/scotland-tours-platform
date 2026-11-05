@@ -26,7 +26,7 @@ class ActivitiesRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with('user'))
+            ->modifyQueryUsing(fn ($query) => $query->with('user'))
             ->defaultSort('occurred_at', 'desc')
             ->columns([
                 TextColumn::make('occurred_at')->label('When')->dateTime('D j M, H:i')->description(fn (LeadActivity $r): string => $r->occurred_at->diffForHumans()),

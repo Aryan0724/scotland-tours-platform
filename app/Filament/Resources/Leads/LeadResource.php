@@ -154,7 +154,7 @@ class LeadResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('assignee'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('assignee'))
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('name')->searchable(['name', 'email', 'phone', 'company'])->weight('semibold')
@@ -175,7 +175,7 @@ class LeadResource extends Resource
                 SelectFilter::make('source')->options(LeadSource::options()),
                 SelectFilter::make('assigned_to')->label('Owner')->options(fn (): array => self::salesTeam())
                     ->visible(fn (): bool => auth()->user()->can('crm.view_all')),
-                Filter::make('overdue')->label('Follow-up overdue')->query(fn (Builder $q) => $q->overdueFollowUp()),
+                Filter::make('overdue')->label('Follow-up overdue')->query(fn (Builder $query) => $query->overdueFollowUp()),
             ])
             ->recordActions([ViewAction::make(), EditAction::make()]);
     }

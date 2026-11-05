@@ -90,7 +90,7 @@ class StaffResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('roles'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('roles'))
             ->defaultSort('name')
             ->columns([
                 TextColumn::make('name')->searchable()->weight('semibold')->description(fn (User $r): string => $r->email),
@@ -103,7 +103,7 @@ class StaffResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('role')->label('Role')->options(fn (): array => self::assignableRoles())
-                    ->query(fn (Builder $q, array $data) => filled($data['value']) ? $q->role($data['value']) : $q),
+                    ->query(fn (Builder $query, array $data) => filled($data['value']) ? $query->role($data['value']) : $query),
                 TernaryFilter::make('is_active')->label('Active')->default(true),
             ])
             ->recordActions([

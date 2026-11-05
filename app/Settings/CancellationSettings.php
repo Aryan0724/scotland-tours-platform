@@ -9,7 +9,12 @@ use Spatie\LaravelSettings\Settings;
 /** Time-based cancellation rules and refund percentages. */
 class CancellationSettings extends Settings
 {
-    /** @var list<array{hours_before: int, refund_bps: int}> */
+    /**
+     * Refund tiers. Typed for PHPStan only: spatie/laravel-settings reads the var tag and cannot cast
+     * an array of arrays, so the native array type is what it sees.
+     *
+     * @phpstan-var list<array{hours_before: int, refund_bps: int}>
+     */
     public array $rules;
 
     public bool $refunds_need_approval;

@@ -43,7 +43,7 @@ function registerCustomer(array $overrides = []): Illuminate\Testing\TestRespons
     return test()->postJson('/api/v1/auth/register', array_merge([
         'name' => 'Sarah Mitchell', 'email' => 'sarah@example.com',
         'password' => 'correct-horse-42', 'password_confirmation' => 'correct-horse-42',
-        'phone_country' => 'GB', 'phone' => '07700 900201', 'accept_terms' => true,
+        'phone_country' => 'GB', 'phone' => '07400 123456', 'accept_terms' => true,
     ], $overrides));
 }
 
@@ -51,10 +51,10 @@ it('signs up, sends codes by email and SMS, and stores the phone in E.164', func
     registerCustomer()->assertCreated()->assertJsonPath('codes_sent_to', ['email', 'phone']);
 
     $user = User::query()->where('email', 'sarah@example.com')->firstOrFail();
-    expect($user->phone)->toBe('+447700900201')
+    expect($user->phone)->toBe('+447400123456')
         ->and($user->phone_country)->toBe('GB')
         ->and($user->email_verified_at)->toBeNull()
-        ->and($this->sms->sent[0]['to'])->toBe('+447700900201')
+        ->and($this->sms->sent[0]['to'])->toBe('+447400123456')
         ->and(VerificationCode::query()->count())->toBe(2);
 });
 

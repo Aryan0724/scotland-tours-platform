@@ -146,7 +146,7 @@ class PartnerResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->with('accountManager')->withCount([
+            ->modifyQueryUsing(fn (Builder $query) => $query->with('accountManager')->withCount([
                 'bookings as month_bookings_count' => fn (Builder $b) => $b->where('created_at', '>=', now()->startOfMonth()),
             ]))
             ->defaultSort('company_name')

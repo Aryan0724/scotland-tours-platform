@@ -116,7 +116,7 @@ class CustomerResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn (Builder $q) => $q->withCount('bookings')->withMax('bookings', 'pickup_at'))
+            ->modifyQueryUsing(fn (Builder $query) => $query->withCount('bookings')->withMax('bookings', 'pickup_at'))
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('name')->searchable()->sortable()->weight('semibold')
@@ -132,10 +132,10 @@ class CustomerResource extends Resource
             ->filters([
                 SelectFilter::make('tag')
                     ->options(CustomerTag::options())
-                    ->query(fn (Builder $q, array $data) => filled($data['value']) ? $q->whereJsonContains('tags', $data['value']) : $q),
+                    ->query(fn (Builder $query, array $data) => filled($data['value']) ? $query->whereJsonContains('tags', $data['value']) : $query),
                 TernaryFilter::make('blocked')->nullable()->attribute('blocked_at'),
                 TernaryFilter::make('marketing_opt_in')->label('Marketing opt-in'),
-                Filter::make('repeat')->label('Two or more bookings')->query(fn (Builder $q) => $q->has('bookings', '>=', 2)),
+                Filter::make('repeat')->label('Two or more bookings')->query(fn (Builder $query) => $query->has('bookings', '>=', 2)),
             ])
             ->recordActions([ViewAction::make(), EditAction::make()])
             ->toolbarActions([

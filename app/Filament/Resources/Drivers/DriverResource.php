@@ -104,7 +104,7 @@ class DriverResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with(['vehicle', 'documents', 'media']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['vehicle', 'documents', 'media']))
             ->defaultSort('first_name')
             ->columns([
                 SpatieMediaLibraryImageColumn::make('photo')->collection('photo')->circular()->label(''),

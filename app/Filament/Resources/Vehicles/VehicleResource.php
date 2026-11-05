@@ -79,7 +79,7 @@ class VehicleResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with(['vehicleType', 'driver', 'documents', 'media']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['vehicleType', 'driver', 'documents', 'media']))
             ->defaultSort('registration')
             ->columns([
                 SpatieMediaLibraryImageColumn::make('photos')->collection('photos')->limit(1)->label(''),

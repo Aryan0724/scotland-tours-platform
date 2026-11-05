@@ -53,7 +53,7 @@ class RouteFaresRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with(['route.pickupLocation', 'route.pickupZone', 'route.dropoffLocation', 'route.dropoffZone', 'vehicleType']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['route.pickupLocation', 'route.pickupZone', 'route.dropoffLocation', 'route.dropoffZone', 'vehicleType']))
             ->description(fn (): ?string => $this->getOwnerRecord() instanceof Partner && $this->getOwnerRecord()->rate_type !== PartnerRateType::FixedFares
                 ? 'These fares only apply when the partner\'s customer pricing is set to "Fixed fares".'
                 : null)

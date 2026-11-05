@@ -137,7 +137,7 @@ class ManageIntegrations extends BaseSettingsPage
                 ->label('Send test SMS')
                 ->icon(Heroicon::OutlinedDevicePhoneMobile)
                 ->color('gray')
-                ->schema([TextInput::make('to')->label('Mobile number')->tel()->required()->placeholder('+447700900000')])
+                ->schema([TextInput::make('to')->label('Mobile number')->tel()->required()->placeholder('+447400123456')])
                 ->action(function (array $data): void {
                     app(IntegrationSettings::class)->refresh();
                     try {

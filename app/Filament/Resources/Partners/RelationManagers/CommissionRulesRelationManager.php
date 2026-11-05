@@ -60,7 +60,7 @@ class CommissionRulesRelationManager extends RelationManager
     public function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with(['route.pickupLocation', 'route.pickupZone', 'route.dropoffLocation', 'route.dropoffZone']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['route.pickupLocation', 'route.pickupZone', 'route.dropoffLocation', 'route.dropoffZone']))
             ->columns([
                 TextColumn::make('route')->state(fn (PartnerCommissionRule $r): string => $r->route ? $r->route->pickupLabel().' → '.$r->route->dropoffLabel() : 'Any route'),
                 TextColumn::make('service_type')->label('Service')->formatStateUsing(fn (?string $state): string => $state ? ucfirst($state) : 'Any')->placeholder('Any'),

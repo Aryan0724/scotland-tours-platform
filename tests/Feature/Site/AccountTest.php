@@ -22,12 +22,12 @@ beforeEach(function (): void {
 
 it('signs up on the website, verifies the email and shows My trips', function (): void {
     $this->post('/account/register', [
-        'name' => 'James Carter', 'email' => 'james@example.com', 'phone_country' => 'GB', 'phone' => '07700 900123',
+        'name' => 'James Carter', 'email' => 'james@example.com', 'phone_country' => 'GB', 'phone' => '07400 123123',
         'password' => 'correct-horse-42', 'password_confirmation' => 'correct-horse-42', 'accept_terms' => '1',
     ])->assertRedirect('/account/verify');
 
     $this->assertAuthenticated();
-    expect(User::query()->where('email', 'james@example.com')->value('phone'))->toBe('+447700900123');
+    expect(User::query()->where('email', 'james@example.com')->value('phone'))->toBe('+447400123123');
 
     $code = null;
     Notification::assertSentTo(new AnonymousNotifiable, VerificationCodeMail::class, function ($n, $c, $to) use (&$code): bool {

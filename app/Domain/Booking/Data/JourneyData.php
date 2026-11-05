@@ -46,12 +46,12 @@ final readonly class JourneyData
             vehicleTypeId: (int) $input['vehicle_type_id'],
             pickup: $input['pickup'],
             dropoff: $input['dropoff'] ?? null,
-            pickupAt: CarbonImmutable::parse($input['pickup_at'], config('app.timezone')),
+            pickupAt: self::ukTime($input['pickup_at']),
             passengers: (int) ($input['passengers'] ?? 1),
             luggage: (int) ($input['luggage'] ?? 0),
             hours: (int) ($input['hours'] ?? 0),
             returnJourney: (bool) ($input['return_journey'] ?? false),
-            returnAt: isset($input['return_at']) ? CarbonImmutable::parse($input['return_at'], config('app.timezone')) : null,
+            returnAt: isset($input['return_at']) ? self::ukTime($input['return_at']) : null,
             extras: array_map('intval', $input['extras'] ?? []),
             extraStops: (int) ($input['extra_stops'] ?? 0),
             promoCode: $input['promo_code'] ?? null,
@@ -59,5 +59,17 @@ final readonly class JourneyData
             flightNumber: isset($input['flight_number']) ? strtoupper(str_replace(' ', '', (string) $input['flight_number'])) : null,
             returnFlightNumber: isset($input['return_flight_number']) ? strtoupper(str_replace(' ', '', (string) $input['return_flight_number'])) : null,
         );
+    }
+
+    /**
+     * Pick-up times are business (UK) time. A time without an offset is read as UK time; a time
+     * with an offset (an app in another zone) is converted, so surcharges such as night rates
+     * always use the UK clock.
+     */
+    private static function ukTime(mixed $value): CarbonImmutable
+    {
+        $tz = (string) config('app.timezone');
+
+        return CarbonImmutable::parse((string) $value, $tz)->setTimezone($tz);
     }
 }

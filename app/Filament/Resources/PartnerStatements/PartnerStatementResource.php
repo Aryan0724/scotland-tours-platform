@@ -53,7 +53,7 @@ class PartnerStatementResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with('partner'))
+            ->modifyQueryUsing(fn ($query) => $query->with('partner'))
             ->defaultSort('period_start', 'desc')
             ->columns([
                 TextColumn::make('number')->searchable()->weight('semibold'),

@@ -47,7 +47,7 @@ class PageResource extends FabricatorPageResource
     public static function table(Table $table): Table
     {
         return parent::table($table)
-            ->modifyQueryUsing(fn (Builder $q) => $q->with(['parent', 'editor']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['parent', 'editor']))
             ->defaultSort('updated_at', 'desc')
             ->pushColumns([
                 ToggleColumn::make('is_published')->label('Live'),

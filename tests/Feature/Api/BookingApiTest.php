@@ -27,7 +27,7 @@ function bookingPayload(array $overrides = []): array
         'luggage' => 2,
         'vehicle_type_id' => VehicleType::query()->where('code', 'saloon')->value('id'),
         'flight_number' => 'BA1442',
-        'customer' => ['name' => 'Sarah Mitchell', 'email' => 'Sarah@Example.com', 'phone' => '+44 7700 900201'],
+        'customer' => ['name' => 'Sarah Mitchell', 'email' => 'Sarah@Example.com', 'phone' => '+44 7400 123456'],
         'payment_method' => 'card',
         'accept_terms' => true,
     ], $overrides);

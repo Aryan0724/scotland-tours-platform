@@ -12,7 +12,7 @@
                 <div class="field"><label data-label-from>Pick up</label><input name="from" list="qb-places" autocomplete="off" placeholder="Airport, hotel, address or postcode" required></div>
                 <div class="field" data-to-field><label>Destination</label><input name="to" list="qb-places" autocomplete="off" placeholder="Hotel, address or postcode"></div>
                 <datalist id="qb-places"></datalist>
-                <div class="field"><label>Pick-up date and time</label><input name="when" type="datetime-local" required></div>
+                <div class="field"><label>Pick-up date and time (UK time)</label><input name="when" type="datetime-local" required></div>
                 <div class="field" data-hours-field hidden><label>Hours</label><select name="hours"><option>3</option><option selected>4</option><option>5</option><option>6</option><option value="8">Full day (8 hours)</option></select></div>
                 <div class="field" data-flight-field><label>Flight number</label><input name="flight" placeholder="e.g. BA1442" autocomplete="off"></div>
                 <div class="field go"><button class="btn lg" type="submit"><span class="label">Choose your car</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>

@@ -9,10 +9,10 @@ use Locale;
 use Propaganistas\LaravelPhone\PhoneNumber;
 use Throwable;
 
-/** Phone numbers are stored in E.164 (+447700900201); the form asks for a country and a number. */
+/** Phone numbers are stored in E.164 (+447400123456); the form asks for a country and a number. */
 final class Phone
 {
-    /** "GB" + "07700 900201" → "+447700900201", or null if it isn't a valid number. */
+    /** "GB" + "07400 123456" → "+447400123456", or null if it isn't a valid number. */
     public static function toE164(?string $number, ?string $country): ?string
     {
         if (blank($number)) {

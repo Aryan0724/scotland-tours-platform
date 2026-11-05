@@ -7,7 +7,7 @@
                 <option value="{{ $c['code'] }}" @selected(old('phone_country', $country) === $c['code'])>{{ $c['name'] }} ({{ $c['dial'] }})</option>
             @endforeach
         </select>
-        <input id="f-phone" name="phone" type="tel" autocomplete="tel-national" value="{{ old('phone', $number) }}" placeholder="7700 900000" @error('phone') aria-invalid="true" @enderror>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel-national" value="{{ old('phone', $number) }}" placeholder="7400 123456" @error('phone') aria-invalid="true" @enderror>
     </div>
     @if ($help)<span class="help">{{ $help }}</span>@endif
     @error('phone')<span class="msg err">{{ $message }}</span>@enderror

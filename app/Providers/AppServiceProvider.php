@@ -192,7 +192,9 @@ class AppServiceProvider extends ServiceProvider
                 return null;
             }
 
-            if ($ability === 'forceDelete' || ($ability === 'delete' && ($arguments[0] ?? null) instanceof User)) {
+            // Hard rules the policy decides even for a Super Admin: nothing is force-deleted, staff
+            // accounts are never deleted, and nobody can switch off their own account.
+            if ($ability === 'forceDelete' || (in_array($ability, ['delete', 'deactivate'], true) && ($arguments[0] ?? null) instanceof User)) {
                 return null;
             }
 

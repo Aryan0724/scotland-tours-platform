@@ -34,9 +34,24 @@
   function debounce(fn, ms) { var t; return function () { var a = arguments, me = this; clearTimeout(t); t = setTimeout(function () { fn.apply(me, a); }, ms); }; }
   function pad(n) { return String(n).padStart(2, '0'); }
   function localInput(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-  function tomorrowAt(h) { var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, 0, 0, 0); return d; }
-  function fmtDate(v) { var d = new Date(v); if (isNaN(d)) return ''; return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
-  function toIso(local) { if (!local) return null; var d = new Date(local); return isNaN(d) ? null : d.toISOString(); }
+  // All pick-up times are UK time (the business runs on it), whatever the visitor's own time zone.
+  // Inputs hold UK wall-clock time ("2026-12-01T14:30") and are sent as is; the API reads them as UK time.
+  var UK = 'Europe/London';
+  function ukLocal(v) {
+    var d = v instanceof Date ? v : new Date(v); if (isNaN(d)) return '';
+    var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: UK, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute;
+  }
+  function tomorrowAt(h) { return ukLocal(new Date(Date.now() + 86400000)).slice(0, 10) + 'T' + pad(h) + ':00'; }
+  function hasZone(v) { return /([zZ]|[+-]\d\d:?\d\d)$/.test(String(v)); }
+  function fmtDate(v) {
+    if (!v) return ''; var d = new Date(v); if (isNaN(d)) return '';
+    var o = hasZone(v) ? { timeZone: UK } : {};
+    return d.toLocaleDateString('en-GB', Object.assign({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }, o)) + ', ' +
+      d.toLocaleTimeString('en-GB', Object.assign({ hour: '2-digit', minute: '2-digit' }, o));
+  }
+  function toIso(local) { return local ? String(local).slice(0, 16) : null; }
   var store = {
     get: function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
     set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
@@ -114,7 +129,7 @@
     var state = { mode: form.dataset.mode || 'transfer', pax: 2, bags: 2 };
     var from = form.elements.from, to = form.elements.to, when = form.elements.when;
     var dl = $('datalist', form), est = $('[data-estimate]', form), err = $('[data-error]', form);
-    when.value = localInput(tomorrowAt(10));
+    when.value = tomorrowAt(10);
     seedKnownPlaces(dl);
     var resolveFrom = bindPlace(from, dl, function () { estimate(); });
     var resolveTo = bindPlace(to, dl, function () { estimate(); });
@@ -189,7 +204,7 @@
     var resolveFrom = bindPlace(el.from, dl, summary), resolveTo = bindPlace(el.to, dl, summary);
 
     // Fill from the quick panel, a "book this route" link, or a partner link.
-    el.when.value = draft.when || prefill.when || localInput(tomorrowAt(10));
+    el.when.value = draft.when || prefill.when || tomorrowAt(10);
     if (draft.pickup) { el.from.value = draft.pickup.label; el.from._place = draft.pickup; } else if (prefill.from) { el.from.value = prefill.from; if (prefill.from_location_id) el.from._place = { label: prefill.from, location_id: prefill.from_location_id }; }
     if (draft.dropoff) { el.to.value = draft.dropoff.label; el.to._place = draft.dropoff; } else if (prefill.to) { el.to.value = prefill.to; if (prefill.to_location_id) el.to._place = { label: prefill.to, location_id: prefill.to_location_id }; }
     el.flight.value = draft.flight || prefill.flight || '';
@@ -224,11 +239,12 @@
       return b;
     }
 
-    function go(step) {
+    function go(step, noScroll) {
       S.step = step;
       $$('fieldset[data-step]', flow).forEach(function (f) { f.hidden = Number(f.dataset.step) !== step; });
       $$('#steps li').forEach(function (li) { var s = Number(li.dataset.s); li.classList.toggle('on', s === step); li.classList.toggle('done', s < step); });
-      window.scrollTo({ top: flow.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
+      if (step === 1 && window.Scenes) window.Scenes.all();
+      if (!noScroll) window.scrollTo({ top: flow.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
     }
     $$('#steps li button').forEach(function (b) { b.addEventListener('click', function () { var s = Number(b.parentNode.dataset.s); if (s < S.step) go(s); }); });
     $$('[data-back]', flow).forEach(function (b) { b.addEventListener('click', function () { go(Math.max(0, S.step - 1)); }); });
@@ -257,19 +273,29 @@
       }
     }
 
+    function sceneFor(v) {
+      var n = ((v.code || '') + ' ' + (v.name || '')).toLowerCase();
+      if (n.indexOf('minibus') > -1 || n.indexOf('coach') > -1) return 'minibus';
+      if (n.indexOf('mpv') > -1 || n.indexOf('van') > -1 || n.indexOf('people') > -1) return 'car2';
+      if (n.indexOf('exec') > -1 || n.indexOf('luxury') > -1 || n.indexOf('first') > -1) return 'car1';
+      return 'saloon';
+    }
     function renderCars() {
       el.cars.innerHTML = S.quotes.map(function (q) {
         var v = q.vehicle_type, sel = S.vehicle === v.id;
-        return '<label class="choice' + (sel ? ' sel' : '') + '"><input type="radio" name="car" value="' + v.id + '"' + (sel ? ' checked' : '') + '>' +
-          '<span><b class="nm">' + esc(v.name) + '</b><span class="small muted">' + esc(v.example_models || '') + '</span>' +
-          '<span class="spec"><span>' + v.passengers + ' passengers</span><span>' + v.luggage + ' large cases</span></span></span>' +
-          '<span class="pr"><b>' + esc(q.total.formatted) + '</b><span class="small muted">' + (q.tax.included ? 'incl. VAT' : '+ VAT') + '</span></span></label>';
+        return '<label class="choice"><input type="radio" name="car" value="' + v.id + '"' + (sel ? ' checked' : '') + '>' +
+          '<span class="thumb"><canvas data-scene="' + sceneFor(v) + '" aria-hidden="true"></canvas></span>' +
+          '<span><h3>' + esc(v.name) + '</h3>' + (v.example_models ? '<span class="sub">' + esc(v.example_models) + '</span>' : '') +
+          '<span class="cap"><span><svg aria-hidden="true"><use href="#i-people"/></svg>' + v.passengers + ' passengers</span>' +
+          '<span><svg aria-hidden="true"><use href="#i-bag"/></svg>' + v.luggage + ' large cases</span></span></span>' +
+          '<span class="amt"><b>' + esc(q.total.formatted) + '</b><small>' + (q.tax.included ? 'incl. VAT' : '+ VAT') + '</small></span>' +
+          '<span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span></label>';
       }).join('') || '<p class="notice warn">No car fits this group. <a href="/enquiry">Ask us for a quote</a>.</p>';
       $$('input[name=car]', el.cars).forEach(function (r) {
         r.addEventListener('change', function () {
           S.vehicle = Number(r.value);
           S.quote = S.quotes.filter(function (q) { return q.vehicle_type.id === S.vehicle; })[0];
-          $$('.choice', el.cars).forEach(function (c) { c.classList.toggle('sel', c.contains(r)); });
+          show($('[data-msg="1"]', flow), '');
           summary();
         });
       });
@@ -280,9 +306,9 @@
         var airport = el.from._place && el.from._place.type === 'airport';
         el.extras.innerHTML = (c.extras || []).filter(function (x) { return !x.airport_pickup_only || airport; }).map(function (x) {
           var q = S.extras[x.code] || 0, free = x.free_on_airport_pickup && airport;
-          return '<div class="extra"><span><b>' + esc(x.name) + '</b><span class="small muted">' + esc(x.description || '') + '</span></span>' +
-            '<span class="pr">' + (free || x.price.pence === 0 ? 'Free' : esc(x.price.formatted) + (x.per_leg ? ' each way' : '')) + '</span>' +
-            '<span class="ctl"><button type="button" data-x="' + esc(x.code) + '" data-d="-1" aria-label="Fewer">−</button><output>' + q + '</output><button type="button" data-x="' + esc(x.code) + '" data-d="1" data-max="' + x.max_quantity + '" aria-label="More">+</button></span></div>';
+          return '<div class="extra"><span class="xt"><span class="nm">' + esc(x.name) + '</span>' + (x.description ? '<span class="small muted">' + esc(x.description) + '</span>' : '') + '</span>' +
+            '<span class="xr"><span class="pr">' + (free || x.price.pence === 0 ? 'Free' : esc(x.price.formatted) + (x.per_leg ? ' each way' : '')) + '</span>' +
+            '<span class="step"><span class="ctl"><button type="button" data-x="' + esc(x.code) + '" data-d="-1" aria-label="Fewer ' + esc(x.name) + '">−</button><output>' + q + '</output><button type="button" data-x="' + esc(x.code) + '" data-d="1" data-max="' + x.max_quantity + '" aria-label="More ' + esc(x.name) + '">+</button></span></span></span></div>';
         }).join('') || '<p class="muted">No extras for this journey.</p>';
         $$('[data-x]', el.extras).forEach(function (b) {
           b.addEventListener('click', function () {
@@ -318,7 +344,7 @@
         if (methods.indexOf('card') > -1 || methods.indexOf('apple_pay') > -1 || methods.indexOf('google_pay') > -1) options.push(['card', 'Pay now by card', 'Card, Apple Pay or Google Pay. Secured by Stripe; we never see your card number.']);
         if (methods.indexOf('pay_driver') > -1) options.push(['pay_driver', 'Pay the driver', 'Card or cash to your driver on the day.']);
         el.pay.innerHTML = options.map(function (o, i) {
-          return '<label class="choice" style="grid-template-columns:auto 1fr"><input type="radio" name="pm" value="' + o[0] + '"' + (i === 0 ? ' checked' : '') + '><span><b style="font-weight:600">' + o[1] + '</b><span class="small muted" style="display:block">' + o[2] + '</span></span></label>';
+          return '<label class="choice pm"><input type="radio" name="pm" value="' + o[0] + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + o[1] + '</b><span class="sub">' + o[2] + '</span></span><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span></label>';
         }).join('');
         updatePayLabel();
         $$('input[name=pm]', el.pay).forEach(function (r) { r.addEventListener('change', updatePayLabel); });
@@ -398,6 +424,7 @@
     }
 
     setMode(S.mode);
+    go(0, true);
     summary();
   })();
 
@@ -464,7 +491,7 @@
     function changeForm(b) {
       return '<form class="card card-pad stack" data-change novalidate><h2 class="h3">Change something</h2>' +
         '<p class="small muted">We will confirm by email. If the price changes we will tell you first.</p><div class="grid2">' +
-        '<div class="field"><label>New pick-up time</label><input type="datetime-local" name="pickup_at" value="' + localInput(new Date(b.pickup_at)) + '"></div>' +
+        '<div class="field"><label>New pick-up time</label><input type="datetime-local" name="pickup_at" value="' + ukLocal(b.pickup_at) + '"></div>' +
         '<div class="field"><label>Passengers</label><input type="number" name="passengers" min="1" max="16" value="' + b.passengers + '"></div>' +
         '<div class="field"><label>Large cases</label><input type="number" name="luggage" min="0" max="16" value="' + b.luggage + '"></div>' +
         '<div class="field"><label>Flight number</label><input name="flight_number" value="' + esc(b.flight_number || '') + '"></div></div>' +
@@ -476,7 +503,7 @@
     function submitChange(ev) {
       ev.preventDefault();
       var f = ev.target, body = {}, b = current;
-      var at = toIso(f.elements.pickup_at.value); if (at && new Date(at).getTime() !== new Date(b.pickup_at).getTime()) body.pickup_at = at;
+      var at = toIso(f.elements.pickup_at.value); if (at && at !== ukLocal(b.pickup_at)) body.pickup_at = at;
       if (Number(f.elements.passengers.value) !== b.passengers) body.passengers = Number(f.elements.passengers.value);
       if (Number(f.elements.luggage.value) !== b.luggage) body.luggage = Number(f.elements.luggage.value);
       if ((f.elements.flight_number.value || '') !== (b.flight_number || '')) body.flight_number = f.elements.flight_number.value || null;
