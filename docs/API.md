@@ -1,0 +1,93 @@
+# API v1
+
+Base URL: `https://<admin-domain>/api/v1`. JSON in and out. Send `Accept: application/json`.
+Times are ISO 8601 in UK time. Money is always integer pence with a `formatted` string.
+Validation errors return `422` with `errors` per field.
+
+## Website and customer app (no sign-in)
+
+### `GET /catalogue`
+Cars, extras, known places (airports, stations, hotels), payment methods, business details,
+tracking IDs and the announcement bar. Cache it for a few minutes.
+
+### `POST /quotes`
+```json
+{
+  "service": "transfer",                       // or "hourly" (then "hours": 4, no dropoff)
+  "pickup":  { "location_id": 1 },             // a known place, or an address with lat/lng:
+  "dropoff": { "address": "12 Royal Terrace, Edinburgh", "postcode": "EH7 5AB", "latitude": 55.9571, "longitude": -3.1784 },
+  "pickup_at": "2026-12-01T14:30:00+00:00",
+  "passengers": 2, "luggage": 2,
+  "vehicle_type_id": null,                     // omit for a price per car, cheapest first
+  "return_journey": false, "return_at": null,
+  "extras": { "child_seat": 1 },
+  "extra_stops": 0,
+  "promo_code": "WELCOME10",
+  "partner": "the-balmoral-ab12"               // booking-link slug from ?partner=, if present
+}
+```
+Returns `{ "quotes": [ { vehicle_type, total, tax, lines[], free_waiting_minutes, promo{applied,message} } ] }`.
+
+### `POST /bookings`
+The quote body plus a chosen `vehicle_type_id`, and:
+```json
+{
+  "customer": { "name": "Sarah Mitchell", "email": "sarah@example.com", "phone": "+44 7700 900201" },
+  "lead_passenger_name": null, "lead_passenger_phone": null,
+  "flight_number": "BA1442",
+  "notes": "Two large cases and a golf bag",
+  "payment_method": "card",                    // or "pay_driver" if enabled
+  "tracking": { "gclid": "...", "utm_source": "google" },
+  "accept_terms": true
+}
+```
+`201` returns `booking`, `manage_token` and, for card, `payment.client_secret`. Confirm the
+card with Stripe.js (`stripe.confirmPayment`). The booking becomes **confirmed** when Stripe's
+webhook arrives, not when the browser says so; poll `GET /bookings/{reference}` on the
+thank-you page. The price is recalculated on the server; never send a price.
+
+### Manage my booking
+| Call | Notes |
+| --- | --- |
+| `POST /bookings/lookup` `{reference, email}` | returns `booking` and `manage_token`; `404` if either is wrong |
+| `GET /bookings/{reference}` | header `X-Manage-Token` |
+| `GET /bookings/{reference}/cancellation` | refund the customer would get now, with a summary |
+| `POST /bookings/{reference}/cancel` `{reason?}` | cancels and applies the refund policy |
+| `POST /bookings/{reference}/change-requests` | any of `pickup_at, pickup, dropoff, passengers, luggage, vehicle_type_id, flight_number, extras, customer_notes`; `202` with the new price; staff approve |
+
+Driver name, phone and car appear on the booking once the driver has accepted.
+
+### Content and enquiries
+`GET /pages`, `GET /pages/{slug}` (landing pages with FAQs and "fares from"),
+`GET /reviews?limit=12`, `GET /legal/{terms|privacy|cookies}`.
+`POST /leads` `{name, email|phone, service?, travel_date?, passengers?, message, campaign?, tracking?}`.
+Include an empty hidden field named `website`; bots that fill it are rejected.
+
+## Signed-in app users
+
+`POST /auth/token` `{email, password, device_name}` → `{token, abilities}`. Send
+`Authorization: Bearer <token>`. Tokens last 90 days; `DELETE /auth/token` signs out.
+
+**Customer** (`customer` ability): `GET /me/bookings?when=upcoming|past`.
+
+**Driver** (`driver` ability):
+
+| Call | |
+| --- | --- |
+| `GET /driver/jobs` | assigned and active jobs, soonest first, with `next_statuses` |
+| `GET /driver/jobs/history` | completed jobs, paged |
+| `POST /driver/jobs/{id}/accept` | Assigned → Accepted |
+| `POST /driver/jobs/{id}/decline` `{reason?}` | back to the office for another driver |
+| `POST /driver/jobs/{id}/status` `{status}` | `on_the_way`, `arrived`, `in_progress`, `completed`, in that order |
+
+`collect_pence` is the amount to take from the passenger on pay-the-driver jobs. A move out of
+order returns `409`.
+
+## Webhooks
+
+`POST /webhooks/stripe`: signature-checked with `STRIPE_WEBHOOK_SECRET`. Safe to retry.
+
+## Rate limits
+
+Quotes and content: 30 a minute per IP (`API_QUOTE_RATE_LIMIT`). Bookings, enquiries and
+sign-in: 10 a minute. Lookups and manage calls: 10 a minute. Driver app: 120 a minute per user.

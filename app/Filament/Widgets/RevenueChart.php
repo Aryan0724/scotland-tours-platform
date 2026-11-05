@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Filament\Widgets;
+
+use App\Domain\Booking\Models\Booking;
+use App\Support\Auth\Permission;
+use Filament\Widgets\ChartWidget;
+use Illuminate\Support\Carbon;
+
+/** Booked value by pick-up month for the last 12 months. */
+class RevenueChart extends ChartWidget
+{
+    protected static ?int $sort = 5;
+
+    protected ?string $heading = 'Booked value by month';
+
+    protected ?string $maxHeight = '260px';
+
+    protected int|string|array $columnSpan = 'full';
+
+    public static function canView(): bool
+    {
+        return (bool) auth()->user()?->can(Permission::DashboardRevenue);
+    }
+
+    protected function getType(): string
+    {
+        return 'bar';
+    }
+
+    protected function getData(): array
+    {
+        $start = Carbon::now()->startOfMonth()->subMonthsNoOverflow(11);
+        $totals = Booking::query()->revenue()->where('pickup_at', '>=', $start)
+            ->get(['pickup_at', 'total_pence'])
+            ->groupBy(fn (Booking $b): string => $b->pickup_at->format('Y-m'))
+            ->map(fn ($g): int => (int) $g->sum('total_pence'));
+
+        $labels = [];
+        $values = [];
+        for ($i = 0; $i < 12; $i++) {
+            $m = $start->copy()->addMonthsNoOverflow($i);
+            $labels[] = $m->format('M y');
+            $values[] = round(($totals[$m->format('Y-m')] ?? 0) / 100, 2);
+        }
+
+        return [
+            'datasets' => [['label' => 'Booked (£)', 'data' => $values, 'backgroundColor' => '#2f6b57', 'borderRadius' => 4]],
+            'labels' => $labels,
+        ];
+    }
+}
