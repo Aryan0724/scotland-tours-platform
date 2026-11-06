@@ -13,8 +13,8 @@ final class MessageCatalogue
 {
     /** @var array<string, array{name: string, audience: string, when: string}> */
     public const MESSAGES = [
-        'booking_confirmed' => ['name' => 'Booking confirmation', 'audience' => 'Customer', 'when' => 'When a booking is confirmed (paid, or pay-later accepted).'],
-        'payment_receipt' => ['name' => 'Payment receipt', 'audience' => 'Customer', 'when' => 'When an online payment succeeds.'],
+        'booking_confirmed' => ['name' => 'Booking confirmation', 'audience' => 'Customer', 'when' => 'When a booking is confirmed (paid, or pay-later accepted). The PDF confirmation is attached.'],
+        'payment_receipt' => ['name' => 'Payment receipt', 'audience' => 'Customer', 'when' => 'When a booking is paid in full: online, by payment link or to the driver. The PDF receipt is attached.'],
         'payment_link' => ['name' => 'Payment link', 'audience' => 'Customer', 'when' => 'When staff send a link for a phone booking.'],
         'trip_reminder' => ['name' => 'Trip reminder', 'audience' => 'Customer', 'when' => 'Before pick-up, at the time set on the template.'],
         'driver_assigned' => ['name' => 'Driver details', 'audience' => 'Customer', 'when' => 'When a driver is assigned.'],
@@ -34,6 +34,12 @@ final class MessageCatalogue
     public static function options(): array
     {
         return array_map(fn (array $m): string => "{$m['name']} ({$m['audience']})", self::MESSAGES);
+    }
+
+    /** Short name for the message log; also covers emails that are not templates (quotations). */
+    public static function name(string $key): string
+    {
+        return self::MESSAGES[$key]['name'] ?? ucfirst(str_replace('_', ' ', $key));
     }
 
     public static function describe(string $key): string

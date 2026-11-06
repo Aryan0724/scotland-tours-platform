@@ -8,11 +8,13 @@ use App\Domain\Booking\Models\Booking;
 use App\Domain\Crm\Models\Lead;
 use App\Models\User;
 use App\Support\Audit\LogsChanges;
+use Elegantly\Invoices\Models\Invoice;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 
@@ -53,6 +55,12 @@ class Customer extends Model
         static::saving(function (self $customer): void {
             $customer->email = $customer->email !== null ? strtolower(trim($customer->email)) : null;
         });
+    }
+
+    /** Receipts issued to this customer. @return MorphMany<Invoice, $this> */
+    public function receipts(): MorphMany
+    {
+        return $this->morphMany(Invoice::class, 'buyer')->latest('id');
     }
 
     /** @return HasMany<Booking, $this> */

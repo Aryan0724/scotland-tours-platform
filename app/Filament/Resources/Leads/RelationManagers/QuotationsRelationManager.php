@@ -10,6 +10,7 @@ use App\Domain\Crm\Models\Lead;
 use App\Domain\Crm\Models\Quotation;
 use App\Domain\Pricing\Engine\Money;
 use App\Filament\Resources\Bookings\BookingResource;
+use App\Filament\Support\DocumentActions;
 use DomainException;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
@@ -89,6 +90,7 @@ class QuotationsRelationManager extends RelationManager
                     ]),
             ])
             ->recordActions([
+                DocumentActions::quotation(),
                 Action::make('send')
                     ->label(fn (Quotation $r): string => $r->sent_at ? 'Resend' : 'Send')
                     ->icon(Heroicon::OutlinedPaperAirplane)

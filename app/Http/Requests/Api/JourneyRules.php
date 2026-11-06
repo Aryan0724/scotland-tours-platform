@@ -13,21 +13,27 @@ final class JourneyRules
     /** @return array<string, mixed> */
     public static function rules(bool $vehicleRequired = true): array
     {
-        $place = static fn (string $end, bool $required): array => [
-            $end => [$required ? 'required' : 'nullable', 'array'],
-            "{$end}.location_id" => ['nullable', 'integer', Rule::exists('locations', 'id')->where('is_active', true)],
-            "{$end}.address" => ["required_without:{$end}.location_id", 'nullable', 'string', 'max:255'],
-            "{$end}.postcode" => ['nullable', 'string', 'max:16'],
-            "{$end}.latitude" => ["required_without:{$end}.location_id", 'nullable', 'numeric', 'between:-90,90'],
-            "{$end}.longitude" => ["required_without:{$end}.location_id", 'nullable', 'numeric', 'between:-180,180'],
-        ];
+        // The drop-off is optional (hourly hire has none): its address rules apply only when a
+        // drop-off was actually sent, otherwise "address is required" fires for hourly bookings.
+        $place = static function (string $end, bool $required): array {
+            $only = $required ? [] : ["exclude_without:{$end}", 'exclude_if:service,hourly'];
+
+            return [
+                $end => [$required ? 'required' : 'nullable', 'array'],
+                "{$end}.location_id" => [...$only, 'nullable', 'integer', Rule::exists('locations', 'id')->where('is_active', true)],
+                "{$end}.address" => [...$only, "required_without:{$end}.location_id", 'nullable', 'string', 'max:255'],
+                "{$end}.postcode" => [...$only, 'nullable', 'string', 'max:16'],
+                "{$end}.latitude" => [...$only, "required_without:{$end}.location_id", 'nullable', 'numeric', 'between:-90,90'],
+                "{$end}.longitude" => [...$only, "required_without:{$end}.location_id", 'nullable', 'numeric', 'between:-180,180'],
+            ];
+        };
 
         return [
             'service' => ['sometimes', Rule::enum(ServiceType::class)->only([ServiceType::Transfer, ServiceType::Hourly])],
             'vehicle_type_id' => [$vehicleRequired ? 'required' : 'nullable', 'integer', Rule::exists('vehicle_types', 'id')->where('is_bookable', true)],
             ...$place('pickup', true),
             ...$place('dropoff', false),
-            'dropoff' => ['required_unless:service,hourly', 'nullable', 'array'],
+            'dropoff' => ['exclude_if:service,hourly', 'required_unless:service,hourly', 'nullable', 'array'],
             'pickup_at' => ['required', 'date', 'after:now'],
             'passengers' => ['required', 'integer', 'min:1', 'max:60'],
             'luggage' => ['sometimes', 'integer', 'min:0', 'max:60'],

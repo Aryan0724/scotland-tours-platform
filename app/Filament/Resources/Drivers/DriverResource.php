@@ -5,19 +5,23 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Drivers;
 
 use App\Domain\Booking\Enums\BookingStatus;
+use App\Domain\Fleet\Enums\DriverPayModel;
 use App\Domain\Fleet\Enums\DriverStatus;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Fleet\Models\Vehicle;
+use App\Domain\Fleet\Support\DriverLedger;
 use App\Domain\Pricing\Engine\Money;
 use App\Filament\Resources\Drivers\Pages\CreateDriver;
 use App\Filament\Resources\Drivers\Pages\EditDriver;
 use App\Filament\Resources\Drivers\Pages\ListDrivers;
 use App\Filament\Resources\Drivers\Pages\ViewDriver;
 use App\Filament\Resources\Drivers\RelationManagers\BookingsRelationManager;
+use App\Filament\Resources\Drivers\RelationManagers\LedgerRelationManager;
 use App\Filament\Resources\Drivers\RelationManagers\ShiftsRelationManager;
 use App\Filament\Resources\Drivers\RelationManagers\UnavailabilitiesRelationManager;
 use App\Filament\Resources\Shared\DocumentsRelationManager;
 use App\Filament\Support\NavigationGroup;
+use App\Support\Auth\Permission;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -29,7 +33,9 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
@@ -69,12 +75,56 @@ class DriverResource extends Resource
                     ->searchable(),
                 Textarea::make('notes')->rows(3)->columnSpanFull(),
             ]),
-            Section::make('Status')->columnSpan(1)->schema([
+            Group::make([
+            Section::make('Status')->schema([
                 ToggleButtons::make('status')->options(DriverStatus::class)->default(DriverStatus::Inactive)->inline()->required()
                     ->helperText('New drivers start inactive. Activate once their documents are checked.'),
                 SpatieMediaLibraryFileUpload::make('photo')->collection('photo')->image()->avatar()->label('Photo (shown to customers)'),
             ]),
+            Section::make('Pay')
+                ->visible(fn (): bool => (bool) auth()->user()?->can(Permission::FleetPayManage))
+                ->schema([
+                    ToggleButtons::make('pay_model')->label('Paid by')->options(DriverPayModel::class)->default(DriverPayModel::Percentage)->live()->required(),
+                    TextInput::make('pay_rate')
+                        ->label(fn (Get $get): string => match (self::payModel($get('pay_model'))) {
+                            DriverPayModel::Percentage => 'Share of fare before VAT',
+                            DriverPayModel::PerTrip => 'Amount per trip',
+                            DriverPayModel::Hourly => 'Hourly rate',
+                        })
+                        ->prefix(fn (Get $get): ?string => self::payModel($get('pay_model')) === DriverPayModel::Percentage ? null : '£')
+                        ->suffix(fn (Get $get): ?string => match (self::payModel($get('pay_model'))) {
+                            DriverPayModel::Percentage => '%',
+                            DriverPayModel::PerTrip => 'per trip',
+                            DriverPayModel::Hourly => 'an hour',
+                        })
+                        ->numeric()->minValue(0)->step(0.01)->required()
+                        ->maxValue(fn (Get $get): ?int => self::payModel($get('pay_model')) === DriverPayModel::Percentage ? 100 : null)
+                        // Basis points and pence are both hundredths, so one field serves all three.
+                        ->formatStateUsing(fn ($state): ?string => $state === null ? null : number_format(((int) $state) / 100, 2, '.', ''))
+                        ->dehydrateStateUsing(fn ($state): int => (int) round(((float) $state) * 100))
+                        ->helperText('Each completed trip adds this to the driver\'s ledger for approval.'),
+                ]),
+            ])->columnSpan(1),
         ]);
+    }
+
+    private static function payModel(mixed $state): DriverPayModel
+    {
+        return $state instanceof DriverPayModel ? $state : (DriverPayModel::tryFrom((string) $state) ?? DriverPayModel::Percentage);
+    }
+
+    public static function payPlan(Driver $driver): string
+    {
+        $rate = (int) $driver->pay_rate;
+        if ($rate === 0) {
+            return 'Not set';
+        }
+
+        return match ($driver->pay_model ?? DriverPayModel::Percentage) {
+            DriverPayModel::Percentage => rtrim(rtrim(number_format($rate / 100, 2), '0'), '.').'% of fare before VAT',
+            DriverPayModel::PerTrip => Money::pence($rate)->format().' per trip',
+            DriverPayModel::Hourly => Money::pence($rate)->format().' an hour',
+        };
     }
 
     public static function infolist(Schema $schema): Schema
@@ -90,7 +140,8 @@ class DriverResource extends Resource
                 TextEntry::make('vehicle')->label('Vehicle')->state(fn (Driver $r): ?string => $r->vehicle?->label())->placeholder('None linked'),
                 TextEntry::make('user_id')->label('Driver app')->state(fn (Driver $r): string => $r->user_id ? 'Login created' : 'No login yet'),
             ]),
-            Section::make('This month')->columnSpan(1)->schema([
+            Group::make([
+            Section::make('This month')->schema([
                 TextEntry::make('trips_month')->label('Completed trips')
                     ->state(fn (Driver $r): int => $r->bookings()->where('status', BookingStatus::Completed)->where('completed_at', '>=', now()->startOfMonth())->count()),
                 TextEntry::make('value_month')->label('Trip value')
@@ -98,7 +149,31 @@ class DriverResource extends Resource
                 TextEntry::make('upcoming')->label('Upcoming jobs')
                     ->state(fn (Driver $r): int => $r->bookings()->whereIn('status', [BookingStatus::Assigned, BookingStatus::Accepted])->where('pickup_at', '>=', now())->count()),
             ]),
+            Section::make('Pay')
+                ->visible(fn (Driver $record): bool => (bool) auth()->user()?->can('viewPay', $record))
+                ->schema([
+                    TextEntry::make('pay_plan')->label('Pay')->state(fn (Driver $r): string => self::payPlan($r))
+                        ->color(fn (Driver $r): ?string => (int) $r->pay_rate === 0 ? 'danger' : null),
+                    TextEntry::make('ledger_balance')->label('Balance')
+                        ->state(fn (Driver $r): string => self::balanceLabel(app(DriverLedger::class)->summary($r)['balance_pence'])),
+                    TextEntry::make('ledger_pending')->label('Awaiting approval')
+                        ->state(function (Driver $r): string {
+                            $s = app(DriverLedger::class)->summary($r);
+
+                            return $s['pending_count'] === 0 ? 'Nothing' : Money::pence($s['pending_pence'])->format()." ({$s['pending_count']} trips)";
+                        }),
+                ]),
+            ])->columnSpan(1),
         ]);
+    }
+
+    public static function balanceLabel(int $pence): string
+    {
+        return match (true) {
+            $pence > 0 => Money::pence($pence)->format().' owed to driver',
+            $pence < 0 => Money::pence(-$pence)->format().' owed by driver',
+            default => 'Settled',
+        };
     }
 
     public static function table(Table $table): Table
@@ -133,6 +208,7 @@ class DriverResource extends Resource
             DocumentsRelationManager::class,
             ShiftsRelationManager::class,
             UnavailabilitiesRelationManager::class,
+            LedgerRelationManager::class,
             BookingsRelationManager::class,
         ];
     }

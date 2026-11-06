@@ -28,6 +28,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Illuminate\Support\HtmlString;
 
 /**
@@ -256,25 +257,37 @@ final class BookingActions
     public static function resendConfirmation(): Action
     {
         return Action::make('resend')
-            ->label('Resend message')
+            ->label('Resend email')
             ->icon(Heroicon::OutlinedEnvelope)
             ->authorize(fn (Booking $record): bool => auth()->user()->can('view', $record))
+            ->fillForm(fn (Booking $record): array => ['template' => 'booking_confirmed', 'email' => $record->loadMissing('customer')->customer->email])
             ->schema([
                 Select::make('template')
                     ->label('Message')
-                    ->options([
-                        'booking_confirmed' => 'Booking confirmation',
-                        'payment_receipt' => 'Payment receipt and invoice',
+                    ->options(fn (Booking $record): array => array_filter([
+                        'booking_confirmed' => 'Booking confirmation (PDF attached)',
+                        'payment_receipt' => $record->paid_pence > 0 ? 'Payment receipt (PDF attached)' : null,
                         'trip_reminder' => 'Trip reminder',
-                        'driver_assigned' => 'Driver details',
-                    ])
-                    ->default('booking_confirmed')
+                        'driver_assigned' => $record->driver_id ? 'Driver details' : null,
+                    ]))
                     ->required(),
+                TextInput::make('email')
+                    ->label('Send to')
+                    ->email()
+                    ->required()
+                    ->helperText('The customer\'s email. Change it to send a copy somewhere else, for example a travel agent.'),
             ])
             ->action(function (array $data, Booking $record): void {
-                $record->customer->notify(new TemplatedNotification($data['template'], $record));
-                activity('booking')->performedOn($record)->causedBy(self::user())->log("Resent: {$data['template']}");
-                Notification::make()->success()->title('Message sent to '.$record->customer->name)->send();
+                $record->loadMissing('customer');
+                $to = strtolower(trim((string) $data['email']));
+                $notification = new TemplatedNotification($data['template'], $record);
+
+                $to === strtolower((string) $record->customer->email)
+                    ? $record->customer->notify($notification)
+                    : NotificationFacade::route('mail', $to)->notify($notification);
+
+                activity('booking')->performedOn($record)->causedBy(self::user())->withProperties(['to' => $to])->log("Resent: {$data['template']}");
+                Notification::make()->success()->title("Email sent to {$to}")->send();
             });
     }
 

@@ -41,6 +41,16 @@ final class DriverPolicy
         return $user->can(Permission::FleetManage);
     }
 
+    public function viewPay(User $user, Driver $driver): bool
+    {
+        return $user->can(Permission::FleetPayView);
+    }
+
+    public function managePay(User $user, Driver $driver): bool
+    {
+        return $user->can(Permission::FleetPayManage);
+    }
+
     public function forceDelete(User $user, Driver $driver): bool
     {
         return false;

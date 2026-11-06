@@ -14,6 +14,7 @@ use App\Domain\Pricing\Engine\Money;
 use App\Filament\Concerns\RefreshesRecordAfterActions;
 use App\Filament\Resources\Bookings\BookingActions;
 use App\Filament\Resources\Bookings\BookingResource;
+use App\Filament\Support\DocumentActions;
 use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -51,6 +52,7 @@ class ViewBooking extends ViewRecord
                 BookingActions::changeFare(),
                 BookingActions::sendPaymentLink(),
                 BookingActions::resendConfirmation(),
+                DocumentActions::confirmation(),
                 BookingActions::refund(),
                 BookingActions::cancel(),
             ])->label('More')->button(),

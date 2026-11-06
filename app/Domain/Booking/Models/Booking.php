@@ -15,6 +15,7 @@ use App\Domain\Crm\Models\Lead;
 use App\Domain\Customer\Models\Customer;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Fleet\Models\Vehicle;
+use App\Domain\Messaging\Models\MessageLog;
 use App\Domain\Partner\Models\Partner;
 use App\Domain\Partner\Models\PartnerCommission;
 use App\Domain\Payments\Models\Payment;
@@ -22,12 +23,14 @@ use App\Domain\Pricing\Engine\ServiceType;
 use App\Domain\Pricing\Models\PromoCode;
 use App\Models\User;
 use App\Support\Audit\LogsChanges;
+use Elegantly\Invoices\Models\Invoice;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Spatie\Activitylog\Support\LogOptions;
@@ -171,6 +174,18 @@ class Booking extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class)->latest();
+    }
+
+    /** Receipts issued for this booking (elegantly/laravel-invoices records). @return MorphMany<Invoice, $this> */
+    public function receipts(): MorphMany
+    {
+        return $this->morphMany(Invoice::class, 'invoiceable')->latest('id');
+    }
+
+    /** Emails and SMS sent about this booking. @return MorphMany<MessageLog, $this> */
+    public function messageLogs(): MorphMany
+    {
+        return $this->morphMany(MessageLog::class, 'subject')->latest('id');
     }
 
     /** @return HasOne<PartnerCommission, $this> */

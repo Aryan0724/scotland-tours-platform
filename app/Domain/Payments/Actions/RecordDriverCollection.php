@@ -6,6 +6,7 @@ namespace App\Domain\Payments\Actions;
 
 use App\Domain\Booking\Enums\PaymentMethod;
 use App\Domain\Booking\Enums\PaymentStatus;
+use App\Domain\Booking\Events\BookingPaid;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Payments\Enums\PaymentKind;
@@ -50,6 +51,7 @@ final readonly class RecordDriverCollection
             if ($payment->wasRecentlyCreated) {
                 $locked->forceFill(['paid_pence' => $locked->total_pence, 'payment_status' => PaymentStatus::Paid])->save();
                 $booking->setRawAttributes($locked->getAttributes(), true);
+                DB::afterCommit(fn () => event(new BookingPaid($locked)));
             }
 
             return $payment;

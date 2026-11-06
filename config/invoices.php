@@ -60,14 +60,14 @@ return [
          * - SSSS-CCCC: 0001-0123
          * - YYCCCC: 220123
          */
-        'format' => 'PPYYCCCC',
+        'format' => 'PP-YYMM-CCCC',
 
         /**
          * Define the default prefix used for each invoice type
          */
         'prefix' => [
-            InvoiceType::Invoice->value => 'IN',
-            InvoiceType::Quote->value => 'QO',
+            InvoiceType::Invoice->value => 'RC',
+            InvoiceType::Quote->value => 'QU',
             InvoiceType::Credit->value => 'CR',
             InvoiceType::Proforma->value => 'PF',
         ],
@@ -77,7 +77,7 @@ return [
     /**
      * @see https://carbon.nesbot.com/guide/getting-started/localization.html
      */
-    'date_format' => 'YYYY-MM-DD',
+    'date_format' => 'D MMMM YYYY',
 
     'rounding_mode' => RoundingMode::HalfUp,
 
@@ -102,7 +102,7 @@ return [
     /**
      * ISO 4217 currency code
      */
-    'default_currency' => 'USD',
+    'default_currency' => 'GBP',
 
     'pdf' => [
 
@@ -148,7 +148,7 @@ return [
         /**
          * The template used to render the PDF
          */
-        'template' => 'default.layout',
+        'template' => 'scotland.layout',
 
         'template_data' => [
             /**

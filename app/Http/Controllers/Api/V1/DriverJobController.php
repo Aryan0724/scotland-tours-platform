@@ -10,6 +10,7 @@ use App\Domain\Booking\Exceptions\BookingRuleViolation;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Fleet\Enums\DriverStatus;
 use App\Domain\Fleet\Models\Driver;
+use App\Domain\Operations\Support\DriverPresence;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\DriverStatusRequest;
 use App\Http\Resources\DriverJobResource;
@@ -80,6 +81,8 @@ final class DriverJobController extends Controller
         } catch (BookingRuleViolation $e) {
             return response()->json(['message' => $e->getMessage()], 409);
         }
+
+        app(DriverPresence::class)->refresh($driver);
 
         if ($to === BookingStatus::Confirmed) {
             return response()->json(['message' => 'Job declined. The office has been told.']);

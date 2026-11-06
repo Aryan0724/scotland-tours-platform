@@ -14,6 +14,7 @@ use App\Filament\Resources\Customers\Pages\EditCustomer;
 use App\Filament\Resources\Customers\Pages\ListCustomers;
 use App\Filament\Resources\Customers\Pages\ViewCustomer;
 use App\Filament\Resources\Customers\RelationManagers\BookingsRelationManager;
+use App\Filament\Resources\Customers\RelationManagers\ReceiptsRelationManager;
 use App\Filament\Support\NavigationGroup;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -207,7 +208,7 @@ class CustomerResource extends Resource
 
     public static function getRelations(): array
     {
-        return [BookingsRelationManager::class];
+        return [BookingsRelationManager::class, ReceiptsRelationManager::class];
     }
 
     public static function getPages(): array

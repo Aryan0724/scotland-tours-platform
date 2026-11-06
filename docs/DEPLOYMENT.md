@@ -50,3 +50,39 @@ Horizon only starts workers for environments listed in `config/horizon.php`
 (production, staging, local). A new `APP_ENV` needs an entry there, or jobs queue up unsent.
 Run the test suite only with `php artisan config:clear` first: with cached config the tests
 would ignore `phpunit.xml` (the TestCase refuses to run in that case).
+
+### Live operations centre (Laravel Reverb)
+
+The operations centre map gets driver positions over WebSockets from Reverb. Generate keys with
+`php artisan reverb:install` (or set `REVERB_APP_ID`, `REVERB_APP_KEY`, `REVERB_APP_SECRET`
+yourself), set `BROADCAST_CONNECTION=reverb`, `REVERB_HOST=127.0.0.1`, `REVERB_PORT=8080`,
+`REVERB_SCHEME=http`, and run it under Supervisor next to Horizon:
+
+```ini
+[program:reverb]
+command=php /var/www/scotland-tours/artisan reverb:start --host=127.0.0.1 --port=8080
+user=www-data
+autostart=true
+autorestart=true
+minfds=10000
+stdout_logfile=/var/log/reverb.log
+redirect_stderr=true
+```
+
+Browsers connect through nginx on the site's own host and port; add inside the `server` block:
+
+```nginx
+location ~ ^/(app|apps)/ {
+    proxy_http_version 1.1;
+    proxy_set_header Host $http_host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "Upgrade";
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 120s;
+    proxy_pass http://127.0.0.1:8080;
+}
+```
+
+Deploys must restart it (`supervisorctl restart reverb`, or `php artisan reverb:restart`). If
+Reverb is down the map still refreshes every 20 seconds. Driver positions are kept in the cache
+store (Redis); set `PRESENCE_CACHE_STORE` to use a different store.

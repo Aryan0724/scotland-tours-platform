@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\BookingController;
 use App\Http\Controllers\Api\V1\CatalogueController;
 use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\CustomerBookingController;
+use App\Http\Controllers\Api\V1\DriverAccountController;
 use App\Http\Controllers\Api\V1\DriverJobController;
 use App\Http\Controllers\Api\V1\LeadController;
 use App\Http\Controllers\Api\V1\PlaceController;
@@ -74,6 +75,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('jobs/{booking}/accept', [DriverJobController::class, 'accept'])->name('jobs.accept');
             Route::post('jobs/{booking}/decline', [DriverJobController::class, 'decline'])->name('jobs.decline');
             Route::post('jobs/{booking}/status', [DriverJobController::class, 'status'])->name('jobs.status');
+            Route::post('location', [DriverAccountController::class, 'location'])->name('location');
+            Route::get('earnings', [DriverAccountController::class, 'earnings'])->name('earnings');
         });
     });
 

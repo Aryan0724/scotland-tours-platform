@@ -16,6 +16,16 @@ return [
         'google_api_key' => env('GOOGLE_MAPS_API_KEY'),
     ],
 
+    // Operations centre: drivers' last known position and status, kept in Redis (the cache
+    // store below) rather than the database, and pushed live to the map over Reverb.
+    'operations' => [
+        'presence_store' => env('PRESENCE_CACHE_STORE'), // null = the default cache store
+        'stale_after_seconds' => (int) env('PRESENCE_STALE_AFTER', 180),
+        // What the admin browser connects to (through nginx). Empty host = the admin site's own host.
+        'ws_host' => env('REVERB_CLIENT_HOST'),
+        'ws_port' => env('REVERB_CLIENT_PORT'),
+    ],
+
     'payments' => [
         // stripe | fake (fake is refused in production)
         'gateway' => env('PAYMENT_GATEWAY', 'fake'),

@@ -32,7 +32,10 @@
         "propaganistas/laravel-phone": "^6.1",
         "symfony/postmark-mailer": "^7.4|^8.0",
         "symfony/mailgun-mailer": "^7.4|^8.0",
-        "symfony/http-client": "^7.4|^8.0"
+        "symfony/http-client": "^7.4|^8.0",
+        "elegantly/laravel-invoices": "^6.1",
+        "bavix/laravel-wallet": "^12.1",
+        "laravel/reverb": "^1.12"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

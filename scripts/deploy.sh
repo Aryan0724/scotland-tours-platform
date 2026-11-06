@@ -28,6 +28,7 @@ php artisan optimize:clear
 php artisan optimize
 php artisan filament:optimize || true
 php artisan horizon:terminate || true   # Supervisor restarts workers on the new code
+php artisan reverb:restart || true       # live operations centre WebSockets
 php artisan queue:restart || true
 
 echo "Deployed $(git rev-parse --short HEAD)"

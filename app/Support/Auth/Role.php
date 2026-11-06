@@ -58,7 +58,7 @@ enum Role: string
                 Permission::BookingsView, Permission::BookingsCreate, Permission::BookingsUpdate, Permission::BookingsCancel, Permission::BookingsRefund,
                 Permission::BookingsAssignDriver, Permission::BookingsChangeFare, Permission::BookingsApproveChanges,
                 Permission::PricingView, Permission::PromoManage,
-                Permission::FleetView, Permission::FleetManage,
+                Permission::FleetView, Permission::FleetManage, Permission::FleetPayView, Permission::FleetPayManage,
                 Permission::CustomersView, Permission::CustomersManage,
                 Permission::PartnersView, Permission::PartnersManage, Permission::PartnerStatementsManage,
                 Permission::CrmView, Permission::CrmViewAll,

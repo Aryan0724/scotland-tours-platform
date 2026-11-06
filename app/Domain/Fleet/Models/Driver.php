@@ -6,9 +6,14 @@ namespace App\Domain\Fleet\Models;
 
 use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Models\Booking;
+use App\Domain\Fleet\Enums\DriverPayModel;
 use App\Domain\Fleet\Enums\DriverStatus;
 use App\Models\User;
 use App\Support\Audit\LogsChanges;
+use Bavix\Wallet\Interfaces\Confirmable;
+use Bavix\Wallet\Interfaces\Wallet;
+use Bavix\Wallet\Traits\CanConfirm;
+use Bavix\Wallet\Traits\HasWallet;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,9 +27,20 @@ use Illuminate\Support\Carbon;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Driver extends Model implements HasMedia
+/**
+ * A driver, and (through bavix/laravel-wallet) their pay ledger: trip earnings are credits
+ * awaiting approval, fares they collected and payouts are debits; the balance is what the
+ * company owes them (negative: what they owe the company).
+ */
+class Driver extends Model implements Confirmable, HasMedia, Wallet
 {
-    use HasFactory, InteractsWithMedia, LogsChanges, Notifiable, SoftDeletes;
+    use CanConfirm, HasFactory, HasWallet, InteractsWithMedia, LogsChanges, Notifiable, SoftDeletes;
+
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'pay_model' => 'percentage',
+        'pay_rate' => 0,
+    ];
 
     /** @var list<string> */
     protected $fillable = [
@@ -38,6 +54,8 @@ class Driver extends Model implements HasMedia
         'licensing_authority',
         'vehicle_id',
         'status',
+        'pay_model',
+        'pay_rate',
         'joined_on',
         'notes',
     ];
@@ -47,6 +65,8 @@ class Driver extends Model implements HasMedia
     {
         return [
             'status' => DriverStatus::class,
+            'pay_model' => DriverPayModel::class,
+            'pay_rate' => 'integer',
             'joined_on' => 'date',
         ];
     }

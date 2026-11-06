@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Domain\Messaging\Listeners;
 
 use App\Domain\Booking\Enums\BookingStatus;
-use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Events\BookingCancelled;
 use App\Domain\Booking\Events\BookingChanged;
 use App\Domain\Booking\Events\BookingCompleted;
 use App\Domain\Booking\Events\BookingConfirmed;
 use App\Domain\Booking\Events\BookingCreated;
+use App\Domain\Booking\Events\BookingPaid;
 use App\Domain\Booking\Events\BookingRefunded;
 use App\Domain\Booking\Events\BookingStatusChanged;
 use App\Domain\Booking\Events\DriverAssigned;
@@ -44,6 +44,7 @@ final readonly class BookingMessages
     {
         $events->listen(BookingCreated::class, [self::class, 'onCreated']);
         $events->listen(BookingConfirmed::class, [self::class, 'onConfirmed']);
+        $events->listen(BookingPaid::class, [self::class, 'onPaid']);
         $events->listen(DriverAssigned::class, [self::class, 'onDriverAssigned']);
         $events->listen(BookingStatusChanged::class, [self::class, 'onStatusChanged']);
         $events->listen(BookingCompleted::class, [self::class, 'onCompleted']);
@@ -75,10 +76,17 @@ final readonly class BookingMessages
         }
 
         $b->customer->notify(new TemplatedNotification('booking_confirmed', $b));
+    }
 
-        if ($b->payment_status === PaymentStatus::Paid) {
-            $b->customer->notify(new TemplatedNotification('payment_receipt', $b));
+    /** Paid in full, however it was paid: the customer gets their receipt with the PDF attached. */
+    public function onPaid(BookingPaid $event): void
+    {
+        $b = $event->booking;
+        if ($b->isReturnLeg()) {
+            return;
         }
+
+        $b->customer->notify(new TemplatedNotification('payment_receipt', $b));
     }
 
     public function onDriverAssigned(DriverAssigned $event): void

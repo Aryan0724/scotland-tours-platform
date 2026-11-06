@@ -46,6 +46,10 @@ final class Permission
 
     public const FleetManage = 'fleet.manage';
 
+    public const FleetPayView = 'fleet.view_pay'; // driver earnings and ledger
+
+    public const FleetPayManage = 'fleet.manage_pay'; // set pay, approve earnings, record payouts
+
     public const CustomersView = 'customers.view';
 
     public const CustomersManage = 'customers.manage';
@@ -126,6 +130,8 @@ final class Permission
             self::CrmView => 'See own leads',
             self::ReportsCrmOwn => 'See own sales report',
             self::DriverApp => 'Use the driver app',
+            self::FleetPayView => 'See driver pay and ledger',
+            self::FleetPayManage => 'Set driver pay, approve earnings and record payouts',
             default => ucfirst(str_replace('_', ' ', explode('.', $permission)[1] ?? $permission)),
         };
     }

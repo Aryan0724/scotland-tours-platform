@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Domain\Messaging\Notifications;
 
+use App\Domain\Documents\Support\DocumentAttachments;
+use App\Domain\Messaging\Channels\SmsChannel;
 use App\Domain\Messaging\Enums\MessageChannel;
 use App\Domain\Messaging\Models\MessageTemplate;
 use App\Domain\Messaging\Support\TemplateRenderer;
@@ -13,7 +15,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use App\Domain\Messaging\Channels\SmsChannel;
 
 /**
  * A customer, driver or partner message whose wording comes from the editable
@@ -22,6 +23,12 @@ use App\Domain\Messaging\Channels\SmsChannel;
 final class TemplatedNotification extends Notification implements ShouldQueue
 {
     use Queueable;
+
+    /** The receipt or booking number of the PDF attached to the email, for the message log. */
+    public ?string $document = null;
+
+    /** The email subject line as sent, for the message log. */
+    public ?string $title = null;
 
     /** @param array<string, scalar|null> $extra */
     public function __construct(
@@ -56,9 +63,16 @@ final class TemplatedNotification extends Notification implements ShouldQueue
         $renderer = app(TemplateRenderer::class);
         $context = $renderer->contextFor($this->subject, $this->extra);
 
-        $message = (new MailMessage())->subject($renderer->render((string) $template->subject, $context));
+        $this->title = $renderer->render((string) $template->subject, $context);
+        $message = (new MailMessage())->subject($this->title);
         foreach (preg_split('/\R{2,}/', trim($renderer->render($template->body, $context))) ?: [] as $paragraph) {
             $message->line($paragraph);
+        }
+
+        $attached = app(DocumentAttachments::class)->for($this->templateKey, $this->subject);
+        if ($attached !== null) {
+            $message->line($attached['note'])->attach($attached['attachment']);
+            $this->document = $attached['number'];
         }
 
         if (isset($context['payment_url']) && $context['payment_url'] !== '') {

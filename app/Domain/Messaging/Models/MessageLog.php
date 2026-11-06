@@ -20,6 +20,8 @@ class MessageLog extends Model
         'template_key',
         'channel',
         'recipient',
+        'title',
+        'document',
         'subject_type',
         'subject_id',
         'status',

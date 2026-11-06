@@ -6,9 +6,10 @@ namespace App\Domain\Customer\Actions;
 
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Crm\Models\Lead;
-use App\Domain\Pricing\Models\PromoRedemption;
 use App\Domain\Customer\Models\Customer;
+use App\Domain\Pricing\Models\PromoRedemption;
 use App\Models\User;
+use Elegantly\Invoices\Models\Invoice;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -31,7 +32,8 @@ final class MergeCustomers
         return DB::transaction(function () use ($keep, $duplicate, $by): Customer {
             Booking::query()->where('customer_id', $duplicate->id)->update(['customer_id' => $keep->id]);
             Lead::query()->where('customer_id', $duplicate->id)->update(['customer_id' => $keep->id]);
-            PromoRedemption::query()->where('customer_id', $duplicate->id)->update(['customer_id' => $keep->id]); // keeps once-per-customer promo limits honest
+            PromoRedemption::query()->where('customer_id', $duplicate->id)->update(['customer_id' => $keep->id]);
+            Invoice::query()->where('buyer_type', $duplicate->getMorphClass())->where('buyer_id', $duplicate->id)->update(['buyer_id' => $keep->id]); // receipts // keeps once-per-customer promo limits honest
 
             foreach (['email', 'phone', 'company', 'country', 'source', 'preferences'] as $field) {
                 if (blank($keep->{$field}) && filled($duplicate->{$field})) {

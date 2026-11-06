@@ -100,11 +100,15 @@ Send `Authorization: Bearer <token>`. Tokens last 90 days.
 | `POST /driver/jobs/{id}/accept` | Assigned → Accepted |
 | `POST /driver/jobs/{id}/decline` `{reason?}` | back to the office for another driver |
 | `POST /driver/jobs/{id}/status` `{status}` | `on_the_way`, `arrived`, `in_progress`, `completed`, in that order |
+| `POST /driver/location` `{latitude, longitude, heading?, speed?, accuracy?, availability?}` | send every 5 to 10 seconds while the app is open. `speed` in m/s, `accuracy` in metres, `availability` is `available`, `break` or `offline` (kept until changed). Returns the driver's `state` and current `job`. Shown live in Admin › Operations centre. |
+| `GET /driver/earnings` | `balance_pence` (approved credits minus debits; negative means the driver owes the company), `awaiting_approval_pence`, and the last 100 ledger `entries` |
 
 `collect_pence` is the amount to take from the passenger on pay-the-driver jobs. A move out of
 order returns `409`.
 Completing a pay-the-driver job records `collect_pence` as paid, collected by that driver
 (a payment with provider `driver`), so the booking shows as paid for the customer and the office.
+It also puts the driver's pay for the trip on their ledger, awaiting approval, and takes the
+collected fare off their balance.
 
 ## Webhooks
 

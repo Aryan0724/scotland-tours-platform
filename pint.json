@@ -3,7 +3,43 @@
     "rules": {
         "declare_strict_types": true,
         "final_class": false,
-        "ordered_imports": { "sort_algorithm": "alpha" },
+        "ordered_imports": {
+            "sort_algorithm": "alpha"
+        },
         "no_unused_imports": true
-    }
+    },
+    "notPath": [
+        "database/migrations/2018_11_06_222923_create_transactions_table.php",
+        "database/migrations/2018_11_07_192923_create_transfers_table.php",
+        "database/migrations/2018_11_15_124230_create_wallets_table.php",
+        "database/migrations/2021_11_02_202021_update_wallets_uuid_table.php",
+        "database/migrations/2023_12_30_113122_extra_columns_removed.php",
+        "database/migrations/2023_12_30_204610_soft_delete.php",
+        "database/migrations/2024_01_24_185401_add_extra_column_in_transfer.php",
+        "database/migrations/2026_03_13_000003_create_wallet_purchases_table.php",
+        "database/migrations/2026_08_16_000004_remove_redundant_indexes.php",
+        "database/migrations/2026_08_16_000005_remove_redundant_narrow_indexes.php",
+        "database/migrations/2026_11_06_131546_create_invoices_table.php",
+        "database/migrations/2026_11_06_131547_create_invoice_items_table.php",
+        "database/migrations/2026_11_06_131548_add_discounts_column_to_invoices_table.php",
+        "database/migrations/2026_11_06_131549_add_type_column_to_invoices_table.php",
+        "database/migrations/2026_11_06_131550_add_denormalized_columns_to_invoices_table.php",
+        "database/migrations/2026_11_06_131551_add_serial_number_details_columns_to_invoices_table.php",
+        "database/migrations/2026_11_06_131552_migrate_serial_number_details_columns_to_invoices_table.php",
+        "database/migrations/2026_11_06_131553_add_payment_instructions_to_invoices_table.php",
+        "database/migrations/2026_11_06_131554_add_fields_column_to_invoices_table.php",
+        "database/migrations/2026_11_06_131555_migrate_tax_number_column_in_invoices_table.php",
+        "database/migrations/2026_11_06_131556_drop_unit_discount_column_in_invoice_items_table.php",
+        "database/migrations/2026_11_06_131557_add_price_column_to_invoice_items_table.php",
+        "database/migrations/2026_11_06_131558_add_discounts_to_invoice_items_table.php",
+        "database/migrations/2026_11_06_131559_add_taxes_to_invoice_items_table.php",
+        "database/migrations/2026_11_06_131600_migrate_discounts_to_invoice_items_table.php",
+        "database/migrations/2026_11_06_131601_migrate_taxes_to_invoice_items_table.php",
+        "database/migrations/2026_11_06_131602_migrate_prices_columns_to_invoice_items_table.php",
+        "database/migrations/2026_11_06_131603_drop_discounts_from_invoices_table.php",
+        "database/migrations/2026_11_06_131604_drop_unit_tax_from_invoice_items_table.php",
+        "config/invoices.php",
+        "config/wallet.php",
+        "config/reverb.php"
+    ]
 }

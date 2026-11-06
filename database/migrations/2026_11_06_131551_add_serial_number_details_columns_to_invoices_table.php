@@ -26,7 +26,7 @@ return new class extends Migration
                 'serial_number_serie',
                 'serial_number_year',
                 'serial_number_month',
-            ]);
+            ], 'invoices_serial_number_details_index'); // named: the default is too long for MySQL
         });
 
     }

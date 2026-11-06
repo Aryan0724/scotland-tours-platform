@@ -10,7 +10,9 @@ use App\Filament\Resources\Bookings\Pages\EditBooking;
 use App\Filament\Resources\Bookings\Pages\ListBookings;
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
 use App\Filament\Resources\Bookings\RelationManagers\ChangeRequestsRelationManager;
+use App\Filament\Resources\Bookings\RelationManagers\MessagesRelationManager;
 use App\Filament\Resources\Bookings\RelationManagers\PaymentsRelationManager;
+use App\Filament\Resources\Bookings\RelationManagers\ReceiptsRelationManager;
 use App\Filament\Resources\Bookings\RelationManagers\StatusChangesRelationManager;
 use App\Filament\Resources\Bookings\Schemas\BookingForm;
 use App\Filament\Resources\Bookings\Schemas\BookingInfolist;
@@ -57,6 +59,8 @@ class BookingResource extends Resource
         return [
             ChangeRequestsRelationManager::class,
             PaymentsRelationManager::class,
+            ReceiptsRelationManager::class,
+            MessagesRelationManager::class,
             StatusChangesRelationManager::class,
         ];
     }

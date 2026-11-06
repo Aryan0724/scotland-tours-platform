@@ -18,10 +18,12 @@ use App\Domain\Content\Models\Review;
 use App\Domain\Crm\Models\Lead;
 use App\Domain\Crm\Models\Quotation;
 use App\Domain\Customer\Models\Customer;
+use App\Domain\Fleet\Actions\RecordDriverEarning;
 use App\Domain\Fleet\Models\Document;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Fleet\Models\Vehicle;
 use App\Domain\Messaging\Listeners\BookingMessages;
+use App\Domain\Messaging\Listeners\LogMailNotifications;
 use App\Domain\Messaging\Models\MessageTemplate;
 use App\Domain\Messaging\Sms\SmsManager;
 use App\Domain\Messaging\Support\MailConfigurator;
@@ -63,14 +65,19 @@ use App\Policies\UserPolicy;
 use App\Policies\VehiclePolicy;
 use App\Support\Auth\Permission;
 use App\Support\Auth\Role;
+use Bavix\Wallet\Models\Wallet as WalletModel;
+use Elegantly\Invoices\Models\Invoice;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\LazyLoadingViolationException;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Events\NotificationFailed;
+use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Queue;
@@ -124,6 +131,12 @@ class AppServiceProvider extends ServiceProvider
 
         // Development safety nets: catch N+1 queries, silently discarded attributes and typos.
         Model::shouldBeStrict(! $this->app->isProduction());
+        // Only our own models: package models (invoices, wallet) load relations their own way.
+        Model::handleLazyLoadingViolationUsing(static function (Model $model, string $relation): void {
+            if (str_starts_with($model::class, 'App\\')) {
+                throw new LazyLoadingViolationException($model, $relation);
+            }
+        });
 
         // Stable morph names in the database instead of class names.
         Relation::enforceMorphMap([
@@ -151,6 +164,8 @@ class AppServiceProvider extends ServiceProvider
             'quotation' => Quotation::class,
             'message_template' => MessageTemplate::class,
             'page' => Page::class,
+            'invoice' => Invoice::class,
+            'wallet' => WalletModel::class,
         ]);
 
         // Factories live in database/factories with the model's short name.
@@ -221,8 +236,16 @@ class AppServiceProvider extends ServiceProvider
     {
         Event::subscribe(BookingMessages::class);
 
-        // Pay-the-driver trips: the fare counts as paid once the driver completes the job.
-        Event::listen(BookingCompleted::class, static fn (BookingCompleted $event) => app(RecordDriverCollection::class)->handle($event->booking));
+        // A completed trip: for pay-the-driver trips the fare counts as paid (and the cash comes
+        // off the driver's balance); the driver's pay for the trip goes on their ledger for approval.
+        Event::listen(BookingCompleted::class, static function (BookingCompleted $event): void {
+            app(RecordDriverCollection::class)->handle($event->booking);
+            app(RecordDriverEarning::class)->handle($event->booking);
+        });
+
+        // Customer emails about a booking or quotation go in the message log, like SMS.
+        Event::listen(NotificationSent::class, [LogMailNotifications::class, 'sent']);
+        Event::listen(NotificationFailed::class, [LogMailNotifications::class, 'failed']);
 
         // Any change to a pricing record refreshes the cached rate catalogue.
         foreach ([TransferRoute::class, RouteFare::class, VehicleRate::class, Surcharge::class, Extra::class, Location::class, Zone::class] as $model) {

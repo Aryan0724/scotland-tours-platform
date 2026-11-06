@@ -7,6 +7,7 @@ namespace App\Domain\Payments\Actions;
 use App\Domain\Booking\Actions\TransitionBooking;
 use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Enums\PaymentStatus;
+use App\Domain\Booking\Events\BookingPaid;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Payments\Enums\PaymentKind;
 use App\Domain\Payments\Enums\PaymentRecordStatus;
@@ -45,11 +46,16 @@ final readonly class RecordPayment
                 'status' => PaymentRecordStatus::Succeeded,
             ])->save();
 
+            $wasPaid = $booking->payment_status === PaymentStatus::Paid;
             $paid = $booking->paid_pence + $amountPence;
             $booking->forceFill([
                 'paid_pence' => $paid,
                 'payment_status' => $paid >= $booking->total_pence ? PaymentStatus::Paid : PaymentStatus::Unpaid,
             ])->save();
+
+            if (! $wasPaid && $paid >= $booking->total_pence) {
+                DB::afterCommit(fn () => event(new BookingPaid($booking->refresh())));
+            }
 
             if ($booking->status === BookingStatus::Pending && $paid >= $booking->total_pence) {
                 $this->transition->handle($booking, BookingStatus::Confirmed, null, 'Payment received');
