@@ -1,0 +1,88 @@
+name: Approve and merge
+
+# How changes get in (GitHub Free has no branch protection on private repos, so this
+# workflow enforces the rules):
+#   1. Open a pull request into develop (or develop → main for a production release).
+#   2. CI runs.
+#   3. Someone with write access approves it: a normal review "Approve", or, for your own
+#      pull requests (GitHub won't let you review those), add the label "approved".
+#   4. This workflow waits for CI to pass, merges the exact commit that was approved, and
+#      starts the deploy for that branch (main → production).
+# Pushing new commits removes the "approved" label, so changes after approval need approving again.
+
+on:
+  pull_request_review:
+    types: [submitted]
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+
+concurrency:
+  group: merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  reset-approval:
+    if: github.event_name == 'pull_request' && github.event.action == 'synchronize'
+    runs-on: ubuntu-latest
+    steps:
+      - name: New commits need a new approval
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr edit ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --remove-label approved || true
+
+  merge:
+    if: >-
+      (github.event_name == 'pull_request_review' && github.event.review.state == 'approved') ||
+      (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      BASE: ${{ github.event.pull_request.base.ref }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      APPROVER: ${{ github.event_name == 'pull_request_review' && github.event.review.user.login || github.actor }}
+    steps:
+      - name: Only into develop or main
+        run: |
+          case "$BASE" in develop|main) ;; *) echo "::notice::Not merging automatically into $BASE"; exit 1;; esac
+          if [ "$BASE" = "main" ] && [ "$HEAD_REF" != "develop" ] && [[ "$HEAD_REF" != hotfix/* ]]; then
+            echo "::error::Production (main) only takes develop or hotfix/* branches"; exit 1
+          fi
+
+      - name: Approver has write access
+        run: |
+          perm=$(gh api "repos/$REPO/collaborators/$APPROVER/permission" --jq .permission)
+          echo "$APPROVER has $perm access"
+          case "$perm" in admin|maintain|write) ;; *) echo "::error::$APPROVER cannot approve merges"; exit 1;; esac
+
+      - name: Wait for CI to pass on the approved commit
+        run: |
+          for i in $(seq 1 80); do
+            runs=$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=quality" --jq '[.check_runs[] | {status, conclusion}]')
+            pending=$(echo "$runs" | jq '[.[] | select(.status != "completed")] | length')
+            failed=$(echo "$runs" | jq '[.[] | select(.status == "completed" and .conclusion != "success" and .conclusion != "skipped")] | length')
+            passed=$(echo "$runs" | jq '[.[] | select(.conclusion == "success")] | length')
+            if [ "$failed" -gt 0 ]; then echo "::error::CI failed on $SHA"; exit 1; fi
+            if [ "$pending" -eq 0 ] && [ "$passed" -gt 0 ]; then echo "CI passed"; exit 0; fi
+            echo "Waiting for CI ($i)..."; sleep 30
+          done
+          echo "::error::Timed out waiting for CI"; exit 1
+
+      - name: Merge
+        run: |
+          args=(--merge --match-head-commit "$SHA")
+          case "$HEAD_REF" in develop|main) ;; *) args+=(--delete-branch);; esac
+          gh pr merge "$PR" --repo "$REPO" "${args[@]}"
+
+      - name: Deploy the branch it went into
+        # Merges made by this workflow don't trigger push workflows, so start the deploy here.
+        run: gh workflow run deploy.yml --repo "$REPO" --ref "$BASE"

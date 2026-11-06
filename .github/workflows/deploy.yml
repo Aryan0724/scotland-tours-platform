@@ -1,13 +1,20 @@
 name: Deploy
 
-# develop → dev environment, main → production. Each uses a GitHub Environment
-# ("development" / "production") holding its own server secrets, so the two never mix.
-# Production can be protected with required reviewers in Settings › Environments.
+# develop → development server, main → production server (the current Oracle server).
+# Every deploy runs the full CI first. The servers are reached over SSH with repository
+# secrets, one set per environment (GitHub Free has no environment secrets on private repos):
+#
+#   PROD_SSH_HOST  PROD_SSH_USER  PROD_SSH_KEY  PROD_APP_PATH  PROD_APP_URL  (PROD_SSH_PORT)
+#   DEV_SSH_HOST   DEV_SSH_USER   DEV_SSH_KEY   DEV_APP_PATH   DEV_APP_URL   (DEV_SSH_PORT)
+#
+# An environment whose *_SSH_HOST is not set is skipped, so develop deploys start working as
+# soon as a development server exists. Each server keeps its own .env (APP_ENV, database,
+# keys); deploys never touch it.
 
 on:
   push:
     branches: [develop, main]
-  workflow_dispatch:
+  workflow_dispatch: # also started by the "Approve and merge" workflow after it merges
 
 concurrency:
   group: deploy-${{ github.ref_name }}
@@ -19,31 +26,63 @@ jobs:
 
   deploy:
     needs: checks
+    if: github.ref_name == 'main' || github.ref_name == 'develop'
     runs-on: ubuntu-latest
-    environment:
-      name: ${{ github.ref_name == 'main' && 'production' || 'development' }}
-      url: ${{ vars.APP_URL }}
+    timeout-minutes: 30
+    env:
+      TARGET: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+      SSH_HOST: ${{ github.ref_name == 'main' && secrets.PROD_SSH_HOST || secrets.DEV_SSH_HOST }}
+      SSH_USER: ${{ github.ref_name == 'main' && secrets.PROD_SSH_USER || secrets.DEV_SSH_USER }}
+      SSH_KEY: ${{ github.ref_name == 'main' && secrets.PROD_SSH_KEY || secrets.DEV_SSH_KEY }}
+      SSH_PORT: ${{ (github.ref_name == 'main' && secrets.PROD_SSH_PORT || secrets.DEV_SSH_PORT) || '22' }}
+      APP_PATH: ${{ github.ref_name == 'main' && secrets.PROD_APP_PATH || secrets.DEV_APP_PATH }}
+      APP_URL: ${{ github.ref_name == 'main' && secrets.PROD_APP_URL || secrets.DEV_APP_URL }}
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Check the server details are set
+      - name: Is this environment set up?
+        id: target
         run: |
-          for v in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_SSH_KEY; do
-            if [ -z "${!v}" ]; then echo "::error::Secret $v is not set for this environment"; exit 1; fi
+          if [ -z "$SSH_HOST" ]; then
+            echo "::notice::No ${TARGET} server configured (secret ${{ github.ref_name == 'main' && 'PROD' || 'DEV' }}_SSH_HOST is empty). Skipping deploy."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          for v in SSH_USER SSH_KEY APP_PATH; do
+            [ -n "${!v}" ] || { echo "::error::Missing secret for ${TARGET}: ${v}"; exit 1; }
           done
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          port: ${{ secrets.DEPLOY_PORT || 22 }}
-          script: |
-            cd "${{ secrets.DEPLOY_PATH }}"
-            BRANCH="${{ github.ref_name }}" bash scripts/deploy.sh
+      - uses: actions/checkout@v4
+        if: steps.target.outputs.skip == 'false'
+
+      - name: Set up SSH
+        if: steps.target.outputs.skip == 'false'
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "SSH=ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o BatchMode=yes" >> "$GITHUB_ENV"
+
+      - name: Maintenance mode on
+        if: steps.target.outputs.skip == 'false'
+        run: $SSH "$SSH_USER@$SSH_HOST" "cd '$APP_PATH' && sudo -u www-data php artisan down --render=errors::503 --retry=30 || true"
+
+      - name: Upload code
+        if: steps.target.outputs.skip == 'false'
+        run: |
+          echo "${GITHUB_SHA}" > REVISION
+          rsync -rlptz --delete --exclude-from=scripts/deploy-exclude.txt \
+            --rsync-path="sudo rsync" -e "$SSH" ./ "$SSH_USER@$SSH_HOST:$APP_PATH/"
+
+      - name: Install, migrate and restart
+        if: steps.target.outputs.skip == 'false'
+        run: $SSH "$SSH_USER@$SSH_HOST" "cd '$APP_PATH' && sudo chown -R www-data:www-data . && sudo -u www-data COMPOSER_HOME=/tmp/composer-www TARGET=$TARGET bash scripts/deploy.sh"
+
+      - name: Bring the site back up if anything failed
+        if: failure() && steps.target.outputs.skip == 'false'
+        run: $SSH "$SSH_USER@$SSH_HOST" "cd '$APP_PATH' && sudo -u www-data php artisan up" || true
+
+      - name: Smoke test
+        if: steps.target.outputs.skip == 'false' && env.APP_URL != ''
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$APP_URL/up")
+          echo "Health check $APP_URL/up → $code"
+          [ "$code" = "200" ]

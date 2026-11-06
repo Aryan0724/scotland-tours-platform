@@ -1,37 +1,51 @@
 # Environments and deployment
 
-| Branch | Environment | Who merges | Deploys to |
+| Branch | Environment | Gets there by | Deploys to |
 | --- | --- | --- | --- |
-| `develop` | development (staging) | developers, after review | the dev server, automatically |
-| `main` | production | owner approval | the live server, automatically after approval |
+| `develop` | development | approved pull request | the development server (once `DEV_*` secrets exist) |
+| `main` | production | approved pull request from `develop` (or `hotfix/*`) | the production server (the current Oracle server) |
 
-Work happens on feature branches (`feature/...`) opened as pull requests into `develop`.
-When dev has been checked, open a pull request from `develop` into `main`.
+Work happens on feature branches (`feature/...`) opened as pull requests into `develop`. A
+release is a pull request from `develop` into `main`.
 
 ## How it works
-- `.github/workflows/ci.yml` runs domain checks, Pint, Larastan and Pest on every push and PR.
-- `.github/workflows/deploy.yml` runs CI, then deploys over SSH using the GitHub Environment
-  that matches the branch, and runs `scripts/deploy.sh` on the server.
-- Each server has its own `.env` (never in git): its own database, `APP_URL`, Stripe keys
-  (test keys on dev, live on production), `PAYMENT_GATEWAY` (`fake` or Stripe test mode on dev).
-- Email and SMS provider keys are set separately in each environment's admin panel.
-- On dev, `robots.txt` blocks search engines automatically (`APP_ENV` is not `production`).
+The repository is private on GitHub Free, which has no branch protection or environment
+approvals for private repos, so the rules live in the workflows:
 
-## One-time setup in GitHub (Settings)
-1. **Environments**: create `development` and `production`.
-   - Secrets for each: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH`, `DEPLOY_SSH_KEY` (private key), optional `DEPLOY_PORT`.
-   - Variable for each: `APP_URL` (e.g. `https://dev.scotlandtours.example`, `https://scotlandtours.example`).
-   - Production: tick **Required reviewers** (you) and limit deployments to the `main` branch.
-2. **Branches**: protect `main` and `develop`: require a pull request and the "CI / quality" check; no force pushes.
-3. **Default branch**: `develop`, so pull requests target it by default.
+- `.github/workflows/ci.yml` runs on every pull request and push: domain checks, Pint,
+  Larastan (with `phpstan-baseline.neon` for findings that predate CI) and Pest.
+- `.github/workflows/auto-merge.yml`: when someone with write access approves a pull request
+  (a review "Approve", or the label **approved** on your own pull requests, since GitHub does
+  not let you review those), it waits for CI to pass on that exact commit, merges it and
+  starts the deploy. New commits remove the label. `main` only accepts `develop` or `hotfix/*`.
+- `.github/workflows/deploy.yml` runs CI again, puts the site in maintenance mode, uploads the
+  code over SSH with rsync (`scripts/deploy-exclude.txt` lists what is never uploaded or
+  deleted: `.env`, `storage`, `vendor`...), then runs `scripts/deploy.sh` on the server
+  (composer install, migrations, seeders for new permissions and messages, caches, restart of
+  Horizon and Reverb) and checks `/up`. If a step fails the site is brought back up.
+- Please do not push straight to `main`: it deploys immediately (after CI) without review.
+
+## Repository secrets (Settings › Secrets and variables › Actions)
+One set per environment. An environment without `*_SSH_HOST` is skipped.
+
+| Secret | Production (now) | Development |
+| --- | --- | --- |
+| `PROD_SSH_HOST` / `DEV_SSH_HOST` | `132.226.189.1` | dev server address |
+| `PROD_SSH_USER` / `DEV_SSH_USER` | `ubuntu` (needs passwordless sudo) | |
+| `PROD_SSH_KEY` / `DEV_SSH_KEY` | private key of a key pair made for GitHub Actions | |
+| `PROD_APP_PATH` / `DEV_APP_PATH` | `/var/www/scotland-tours` | |
+| `PROD_APP_URL` / `DEV_APP_URL` | `http://132.226.189.1` | |
+| `PROD_SSH_PORT` / `DEV_SSH_PORT` | optional, default 22 | |
+
+Each server has its own `.env` (never in git): its own database, `APP_ENV`, `APP_URL`, Stripe
+keys (test keys on dev, live on production), Reverb keys. Email and SMS provider keys are set
+in each environment's admin panel.
 
 ## One-time setup on each server
-PHP 8.4 (with intl, redis, gd, bcmath, pdo_mysql), Composer, MySQL 8, Redis, nginx (see
-`docker/nginx.conf`), Supervisor running `php artisan horizon`, and a cron entry for
-`php artisan schedule:run`. Clone the repo into `DEPLOY_PATH`, check out the branch, create
-`.env` from `.env.example`, then `composer install`, `php artisan key:generate`,
-`php artisan migrate --seed`. Add the deploy key's public half to the server user's
-`~/.ssh/authorized_keys` and give the server read access to the repo (a GitHub deploy key).
+PHP 8.4 (with intl, redis, gd, bcmath, pdo_mysql, zip), Composer, MySQL 8, Redis, nginx,
+rsync, Supervisor running Horizon and Reverb, and a cron entry for `php artisan schedule:run`.
+Create `.env` from `.env.example`, then the first deploy installs everything. Add the GitHub
+Actions public key to the SSH user's `~/.ssh/authorized_keys`.
 
 Supervisor must run Horizon as the web server user, so the deploy's `horizon:terminate` can
 restart it and queued jobs write files with the right owner:

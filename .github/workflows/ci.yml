@@ -1,22 +1,38 @@
 name: CI
 
+# Runs on every pull request and every push to develop/main. The deploy workflow calls it
+# too, so nothing reaches a server without passing these checks.
+
 on:
-  push:
-    branches: [main, develop]
   pull_request:
+  push:
+    branches: [develop, main]
   workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
+    name: quality
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring, intl, pdo_sqlite, gd, exif, bcmath, redis
+          extensions: mbstring, intl, pdo_sqlite, gd, exif, bcmath, redis, zip
           coverage: none
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
@@ -24,13 +40,13 @@ jobs:
       - name: Domain checks (framework-free)
         run: php tools/verify-domain.php
 
-      - name: Code style
+      - name: Code style (Pint)
         run: vendor/bin/pint --test
 
-      - name: Static analysis
-        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: Static analysis (Larastan)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=github
 
-      - name: Tests
+      - name: Tests (Pest)
         run: |
           cp .env.example .env
           php artisan key:generate

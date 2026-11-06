@@ -1,0 +1,17 @@
+# Never uploaded or deleted by deploys: server-only files and generated folders.
+.git/
+.github/
+.env
+.env.*
+storage/
+bootstrap/cache/*.php
+vendor/
+node_modules/
+public/storage
+public/css/filament/
+public/js/filament/
+public/fonts/filament/
+public/vendor/
+tests/
+docs/
+*.log
