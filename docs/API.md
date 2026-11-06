@@ -103,6 +103,8 @@ Send `Authorization: Bearer <token>`. Tokens last 90 days.
 
 `collect_pence` is the amount to take from the passenger on pay-the-driver jobs. A move out of
 order returns `409`.
+Completing a pay-the-driver job records `collect_pence` as paid, collected by that driver
+(a payment with provider `driver`), so the booking shows as paid for the customer and the office.
 
 ## Webhooks
 

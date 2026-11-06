@@ -44,9 +44,12 @@ final readonly class GeneratePartnerStatement
                 ->whereNull('return_of_id')
                 ->whereIn('status', [BookingStatus::Completed, BookingStatus::Refunded])
                 ->whereBetween('completed_at', [$start, $end])
-                ->get(['id', 'total_pence', 'refunded_pence']);
+                ->get(['id', 'total_pence', 'refunded_pence', 'paid_pence']);
 
             $value = (int) $bookings->sum(fn (Booking $b): int => max(0, $b->total_pence - $b->refunded_pence));
+            // Only what is still owed goes on the partner's invoice: trips the guest paid by card or
+            // in cash to the driver are already settled and must not be billed to the partner again.
+            $owed = (int) $bookings->sum(fn (Booking $b): int => max(0, $b->total_pence - $b->refunded_pence - max(0, $b->paid_pence - $b->refunded_pence)));
 
             $statement->fill([
                 'number' => $statement->number ?? sprintf('PS-%s-%04d', $start->format('Ym'), $partner->id),
@@ -71,7 +74,7 @@ final readonly class GeneratePartnerStatement
 
             $statement->forceFill([
                 'commission_pence' => $commission,
-                'invoice_total_pence' => $partner->payment_terms === PaymentTerms::MonthlyInvoice ? $value : 0,
+                'invoice_total_pence' => $partner->payment_terms === PaymentTerms::MonthlyInvoice ? $owed : 0,
             ])->save();
 
             return $statement;

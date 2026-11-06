@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Domain\Booking\Events\BookingCompleted;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\RouteFare;
@@ -22,12 +23,13 @@ use App\Domain\Fleet\Models\Driver;
 use App\Domain\Fleet\Models\Vehicle;
 use App\Domain\Messaging\Listeners\BookingMessages;
 use App\Domain\Messaging\Models\MessageTemplate;
+use App\Domain\Messaging\Sms\SmsManager;
+use App\Domain\Messaging\Support\MailConfigurator;
 use App\Domain\Partner\Models\Partner;
 use App\Domain\Partner\Models\PartnerCommissionRule;
 use App\Domain\Partner\Models\PartnerRouteFare;
 use App\Domain\Partner\Models\PartnerStatement;
-use App\Domain\Messaging\Sms\SmsManager;
-use App\Domain\Messaging\Support\MailConfigurator;
+use App\Domain\Payments\Actions\RecordDriverCollection;
 use App\Domain\Payments\Contracts\PaymentGateway;
 use App\Domain\Payments\Gateways\FakeGateway;
 use App\Domain\Payments\Gateways\StripeGateway;
@@ -218,6 +220,9 @@ class AppServiceProvider extends ServiceProvider
     private function registerEvents(): void
     {
         Event::subscribe(BookingMessages::class);
+
+        // Pay-the-driver trips: the fare counts as paid once the driver completes the job.
+        Event::listen(BookingCompleted::class, static fn (BookingCompleted $event) => app(RecordDriverCollection::class)->handle($event->booking));
 
         // Any change to a pricing record refreshes the cached rate catalogue.
         foreach ([TransferRoute::class, RouteFare::class, VehicleRate::class, Surcharge::class, Extra::class, Location::class, Zone::class] as $model) {

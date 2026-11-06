@@ -10,6 +10,7 @@ use App\Domain\Booking\Data\JourneyData;
 use App\Domain\Booking\Enums\BookingSource;
 use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Enums\PaymentMethod;
+use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\VehicleType;
@@ -112,6 +113,15 @@ it('walks a job from accepted to completed', function (): void {
     }
 
     expect($job->refresh()->status)->toBe(BookingStatus::Completed)->and($job->completed_at)->not->toBeNull();
+
+    // Pay-the-driver: completing the job records the fare as collected by the driver.
+    expect($job->paid_pence)->toBe($job->total_pence)
+        ->and($job->payment_status)->toBe(PaymentStatus::Paid)
+        ->and($job->payments()->where('provider', 'driver')->sole())
+        ->amount_pence->toBe(3500)
+        ->processed_by->toBe($driver->user_id);
+
+    $this->getJson('/api/v1/driver/jobs/history')->assertOk()->assertJsonPath('data.0.collect_pence', 0);
 });
 
 it('blocks skipping steps and touching other drivers\' jobs', function (): void {
