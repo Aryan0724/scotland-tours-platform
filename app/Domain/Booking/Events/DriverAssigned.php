@@ -16,6 +16,5 @@ final class DriverAssigned
     public function __construct(
         public Booking $booking,
         public ?int $previousDriverId = null,
-    ) {
-    }
+    ) {}
 }

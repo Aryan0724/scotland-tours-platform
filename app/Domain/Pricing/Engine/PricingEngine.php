@@ -31,8 +31,7 @@ final readonly class PricingEngine
     public function __construct(
         private RateBook $rates,
         private DistanceCalculator $distances,
-    ) {
-    }
+    ) {}
 
     public function quote(QuoteRequest $request): Quote
     {

@@ -37,8 +37,7 @@ final readonly class BookingMessages
     public function __construct(
         private NotificationSettings $settings,
         private RecordPartnerCommission $commission,
-    ) {
-    }
+    ) {}
 
     public function subscribe(Dispatcher $events): void
     {

@@ -14,6 +14,5 @@ final readonly class ExtraPrice
         public bool $airportPickupOnly = false,
         public bool $freeOnAirportPickup = false,
         public int $maxQuantity = 10,
-    ) {
-    }
+    ) {}
 }

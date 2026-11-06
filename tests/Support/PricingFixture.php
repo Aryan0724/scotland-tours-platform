@@ -45,7 +45,7 @@ final class PricingFixture
 
     public static function rateBook(): InMemoryRateBook
     {
-        $book = new InMemoryRateBook();
+        $book = new InMemoryRateBook;
 
         // Edinburgh Airport <-> Edinburgh City Centre zone
         $book->addFixedFare('location:1', 'zone:10', self::SALOON, new FixedFare(self::ROUTE_EDI_CITY, 3500, null, 8, 26));
@@ -84,7 +84,7 @@ final class PricingFixture
 
     public static function engine(?InMemoryRateBook $book = null): PricingEngine
     {
-        return new PricingEngine($book ?? self::rateBook(), new HaversineDistanceCalculator());
+        return new PricingEngine($book ?? self::rateBook(), new HaversineDistanceCalculator);
     }
 
     public static function edinburghAirport(): Place

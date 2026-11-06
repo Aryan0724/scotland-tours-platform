@@ -11,8 +11,7 @@ final readonly class CancellationOutcome
         public int $refundBps,
         public ?int $matchedHoursBefore,
         public float $hoursNotice,
-    ) {
-    }
+    ) {}
 
     public function isFullRefund(): bool
     {

@@ -20,9 +20,7 @@ use Illuminate\Support\Facades\DB;
  */
 final readonly class RecordPayment
 {
-    public function __construct(private TransitionBooking $transition)
-    {
-    }
+    public function __construct(private TransitionBooking $transition) {}
 
     public function handle(Booking $booking, string $providerReference, int $amountPence, ?string $method): Payment
     {

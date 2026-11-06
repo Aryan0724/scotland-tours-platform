@@ -17,6 +17,5 @@ final class BookingChanged
         public Booking $booking,
         /** @var array<string, mixed> */
         public array $changes = [],
-    ) {
-    }
+    ) {}
 }

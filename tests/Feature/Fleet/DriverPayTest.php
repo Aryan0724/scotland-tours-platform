@@ -15,6 +15,7 @@ use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\VehicleType;
 use App\Domain\Fleet\Actions\ApproveDriverEarning;
+use App\Domain\Fleet\Actions\RecordDriverEarning;
 use App\Domain\Fleet\Actions\RecordDriverSettlement;
 use App\Domain\Fleet\Enums\DocumentType;
 use App\Domain\Fleet\Enums\DriverPayModel;
@@ -119,7 +120,7 @@ it('adds a share of the fare before VAT for approval, and debits the fare the dr
         ]);
 
     // Running the completion listener again does not double up.
-    app(\App\Domain\Fleet\Actions\RecordDriverEarning::class)->handle($trip);
+    app(RecordDriverEarning::class)->handle($trip);
     expect($ledger->entries($driver)->count())->toBe(2);
 });
 

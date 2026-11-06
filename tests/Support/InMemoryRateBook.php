@@ -48,8 +48,7 @@ final class InMemoryRateBook implements RateBook
         private int $extraStopPence = 1000,
         private int $airportFreeWaiting = 60,
         private int $otherFreeWaiting = 15,
-    ) {
-    }
+    ) {}
 
     public function addFixedFare(string $fromKey, string $toKey, int $vehicleTypeId, FixedFare $fare, bool $bothWays = true): self
     {

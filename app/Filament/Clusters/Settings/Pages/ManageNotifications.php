@@ -6,13 +6,13 @@ namespace App\Filament\Clusters\Settings\Pages;
 
 use App\Settings\NotificationSettings;
 use BackedEnum;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class ManageNotifications extends BaseSettingsPage
 {

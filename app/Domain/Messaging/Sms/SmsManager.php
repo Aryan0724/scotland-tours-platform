@@ -50,6 +50,6 @@ final class SmsManager
     /** Tests swap in a fake sender. */
     public function fake(?SmsSender $sender = null): SmsSender
     {
-        return $this->override = $sender ?? new LogSms();
+        return $this->override = $sender ?? new LogSms;
     }
 }

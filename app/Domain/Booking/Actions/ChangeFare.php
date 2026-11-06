@@ -16,9 +16,7 @@ use App\Settings\BusinessSettings;
  */
 final readonly class ChangeFare
 {
-    public function __construct(private BusinessSettings $business)
-    {
-    }
+    public function __construct(private BusinessSettings $business) {}
 
     public function handle(Booking $booking, int $newTotalPence, string $reason, User $actor): Booking
     {

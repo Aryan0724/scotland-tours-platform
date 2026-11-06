@@ -58,7 +58,7 @@ final class StaffAlert extends Notification implements ShouldQueue
 
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage())->subject($this->title)->line($this->body);
+        $mail = (new MailMessage)->subject($this->title)->line($this->body);
 
         return $this->url ? $mail->action('Open in the admin panel', $this->url) : $mail;
     }

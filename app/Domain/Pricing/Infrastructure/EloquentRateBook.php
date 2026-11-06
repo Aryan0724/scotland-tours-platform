@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domain\Pricing\Infrastructure;
 
-use App\Domain\Pricing\Engine\Rules\AdjustmentKind;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\TransferRoute;
 use App\Domain\Catalog\Models\VehicleRate;
 use App\Domain\Partner\Models\Partner;
 use App\Domain\Pricing\Engine\Place;
 use App\Domain\Pricing\Engine\RateBook;
+use App\Domain\Pricing\Engine\Rules\AdjustmentKind;
 use App\Domain\Pricing\Engine\Rules\DistanceRate;
 use App\Domain\Pricing\Engine\Rules\ExtraPrice;
 use App\Domain\Pricing\Engine\Rules\FixedFare;
@@ -46,8 +46,7 @@ final class EloquentRateBook implements RateBook
         private readonly PricingCache $pricingCache,
         private readonly BookingSettings $booking,
         private readonly BusinessSettings $business,
-    ) {
-    }
+    ) {}
 
     public function fixedFare(Place $pickup, Place $dropoff, int $vehicleTypeId): ?FixedFare
     {

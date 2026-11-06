@@ -9,6 +9,5 @@ final readonly class Leg
     public function __construct(
         public float $miles,
         public int $minutes,
-    ) {
-    }
+    ) {}
 }

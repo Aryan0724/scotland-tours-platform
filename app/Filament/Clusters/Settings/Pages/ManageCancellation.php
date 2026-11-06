@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\Clusters\Settings\Pages;
 
-use App\Settings\CancellationSettings;
 use App\Filament\Support\Fields;
+use App\Settings\CancellationSettings;
 use BackedEnum;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class ManageCancellation extends BaseSettingsPage
 {

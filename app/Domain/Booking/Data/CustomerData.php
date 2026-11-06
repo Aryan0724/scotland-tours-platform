@@ -13,8 +13,7 @@ final readonly class CustomerData
         public ?string $company = null,
         public ?string $source = null,
         public bool $marketingOptIn = false,
-    ) {
-    }
+    ) {}
 
     /** @param array<string, mixed> $input */
     public static function fromArray(array $input): self

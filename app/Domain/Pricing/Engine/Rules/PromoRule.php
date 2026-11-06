@@ -23,6 +23,5 @@ final readonly class PromoRule
         public array $vehicleTypeIds = [],
         public array $routeIds = [],
         public bool $active = true,
-    ) {
-    }
+    ) {}
 }

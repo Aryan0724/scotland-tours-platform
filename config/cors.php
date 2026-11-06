@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Browsers may call the public API only from the website's own domains
  * (API_ALLOWED_ORIGINS, comma-separated). The mobile apps are not affected by CORS.

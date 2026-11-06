@@ -26,6 +26,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -85,7 +86,7 @@ class TransferRouteResource extends Resource
         ]);
     }
 
-    /** @return list<\Filament\Schemas\Components\Component> */
+    /** @return list<Component> */
     private static function end(string $end, string $label): array
     {
         return [

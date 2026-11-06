@@ -15,8 +15,7 @@ final readonly class DispatchResult
         public array $blocking,
         public array $warnings,
         public array $clashingReferences,
-    ) {
-    }
+    ) {}
 
     public function canAssign(): bool
     {

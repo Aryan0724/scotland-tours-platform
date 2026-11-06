@@ -12,8 +12,7 @@ final readonly class PromoOutcome
         public bool $applied,
         public ?int $promoId,
         public ?string $rejectionReason,
-    ) {
-    }
+    ) {}
 
     public static function none(): self
     {

@@ -117,7 +117,7 @@ class AppServiceProvider extends ServiceProvider
                 throw new RuntimeException('PAYMENT_GATEWAY must be "stripe" in production.');
             }
 
-            return new FakeGateway();
+            return new FakeGateway;
         });
     }
 

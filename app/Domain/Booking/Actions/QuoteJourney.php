@@ -23,8 +23,7 @@ final readonly class QuoteJourney
     public function __construct(
         private PricingEngine $engine,
         private PlaceResolver $places,
-    ) {
-    }
+    ) {}
 
     /** @return array{quote: Quote, pickup: Place, dropoff: ?Place} */
     public function handle(JourneyData $journey): array

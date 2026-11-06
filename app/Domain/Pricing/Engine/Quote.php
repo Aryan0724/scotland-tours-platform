@@ -26,8 +26,7 @@ final readonly class Quote
         public PromoOutcome $promo,
         public ?int $partnerId,
         public string $engineVersion = PricingEngine::VERSION,
-    ) {
-    }
+    ) {}
 
     public function netOfTax(): Money
     {

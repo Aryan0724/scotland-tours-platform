@@ -23,9 +23,7 @@ final readonly class TemplateRenderer
         'document', 'expires_on',
     ];
 
-    public function __construct(private BusinessSettings $business)
-    {
-    }
+    public function __construct(private BusinessSettings $business) {}
 
     /** @param array<string, scalar|null> $context */
     public function render(string $template, array $context): string

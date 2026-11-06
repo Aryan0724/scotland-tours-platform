@@ -20,8 +20,7 @@ final readonly class SendPaymentLink
     public function __construct(
         private PaymentGateway $gateway,
         private PaymentSettings $settings,
-    ) {
-    }
+    ) {}
 
     public function handle(Booking $booking, ?User $actor = null): string
     {

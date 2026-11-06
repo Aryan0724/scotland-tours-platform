@@ -65,7 +65,7 @@ it('lists every active driver on the operations centre, with or without the app'
     app(DriverPresence::class)->update($driver, ['latitude' => 56.0, 'longitude' => -3.5]);
 
     $this->actingAs(staff(Role::OperationsManager));
-    $snapshot = (new OperationsCentre())->snapshot();
+    $snapshot = (new OperationsCentre)->snapshot();
 
     expect($snapshot)->toHaveCount(1)
         ->and($snapshot[0]['state'])->toBe('available')

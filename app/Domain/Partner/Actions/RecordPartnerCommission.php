@@ -16,9 +16,7 @@ use App\Domain\Partner\Rules\CommissionCalculator;
  */
 final readonly class RecordPartnerCommission
 {
-    public function __construct(private CommissionCalculator $calculator)
-    {
-    }
+    public function __construct(private CommissionCalculator $calculator) {}
 
     public function handle(Booking $booking): ?PartnerCommission
     {

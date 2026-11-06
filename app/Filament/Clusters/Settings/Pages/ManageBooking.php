@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Filament\Clusters\Settings\Pages;
 
-use App\Settings\BookingSettings;
 use App\Filament\Support\Fields;
+use App\Settings\BookingSettings;
 use BackedEnum;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class ManageBooking extends BaseSettingsPage
 {

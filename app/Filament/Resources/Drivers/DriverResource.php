@@ -76,34 +76,34 @@ class DriverResource extends Resource
                 Textarea::make('notes')->rows(3)->columnSpanFull(),
             ]),
             Group::make([
-            Section::make('Status')->schema([
-                ToggleButtons::make('status')->options(DriverStatus::class)->default(DriverStatus::Inactive)->inline()->required()
-                    ->helperText('New drivers start inactive. Activate once their documents are checked.'),
-                SpatieMediaLibraryFileUpload::make('photo')->collection('photo')->image()->avatar()->label('Photo (shown to customers)'),
-            ]),
-            Section::make('Pay')
-                ->visible(fn (): bool => (bool) auth()->user()?->can(Permission::FleetPayManage))
-                ->schema([
-                    ToggleButtons::make('pay_model')->label('Paid by')->options(DriverPayModel::class)->default(DriverPayModel::Percentage)->live()->required(),
-                    TextInput::make('pay_rate')
-                        ->label(fn (Get $get): string => match (self::payModel($get('pay_model'))) {
-                            DriverPayModel::Percentage => 'Share of fare before VAT',
-                            DriverPayModel::PerTrip => 'Amount per trip',
-                            DriverPayModel::Hourly => 'Hourly rate',
-                        })
-                        ->prefix(fn (Get $get): ?string => self::payModel($get('pay_model')) === DriverPayModel::Percentage ? null : '£')
-                        ->suffix(fn (Get $get): ?string => match (self::payModel($get('pay_model'))) {
-                            DriverPayModel::Percentage => '%',
-                            DriverPayModel::PerTrip => 'per trip',
-                            DriverPayModel::Hourly => 'an hour',
-                        })
-                        ->numeric()->minValue(0)->step(0.01)->required()
-                        ->maxValue(fn (Get $get): ?int => self::payModel($get('pay_model')) === DriverPayModel::Percentage ? 100 : null)
-                        // Basis points and pence are both hundredths, so one field serves all three.
-                        ->formatStateUsing(fn ($state): ?string => $state === null ? null : number_format(((int) $state) / 100, 2, '.', ''))
-                        ->dehydrateStateUsing(fn ($state): int => (int) round(((float) $state) * 100))
-                        ->helperText('Each completed trip adds this to the driver\'s ledger for approval.'),
+                Section::make('Status')->schema([
+                    ToggleButtons::make('status')->options(DriverStatus::class)->default(DriverStatus::Inactive)->inline()->required()
+                        ->helperText('New drivers start inactive. Activate once their documents are checked.'),
+                    SpatieMediaLibraryFileUpload::make('photo')->collection('photo')->image()->avatar()->label('Photo (shown to customers)'),
                 ]),
+                Section::make('Pay')
+                    ->visible(fn (): bool => (bool) auth()->user()?->can(Permission::FleetPayManage))
+                    ->schema([
+                        ToggleButtons::make('pay_model')->label('Paid by')->options(DriverPayModel::class)->default(DriverPayModel::Percentage)->live()->required(),
+                        TextInput::make('pay_rate')
+                            ->label(fn (Get $get): string => match (self::payModel($get('pay_model'))) {
+                                DriverPayModel::Percentage => 'Share of fare before VAT',
+                                DriverPayModel::PerTrip => 'Amount per trip',
+                                DriverPayModel::Hourly => 'Hourly rate',
+                            })
+                            ->prefix(fn (Get $get): ?string => self::payModel($get('pay_model')) === DriverPayModel::Percentage ? null : '£')
+                            ->suffix(fn (Get $get): ?string => match (self::payModel($get('pay_model'))) {
+                                DriverPayModel::Percentage => '%',
+                                DriverPayModel::PerTrip => 'per trip',
+                                DriverPayModel::Hourly => 'an hour',
+                            })
+                            ->numeric()->minValue(0)->step(0.01)->required()
+                            ->maxValue(fn (Get $get): ?int => self::payModel($get('pay_model')) === DriverPayModel::Percentage ? 100 : null)
+                            // Basis points and pence are both hundredths, so one field serves all three.
+                            ->formatStateUsing(fn ($state): ?string => $state === null ? null : number_format(((int) $state) / 100, 2, '.', ''))
+                            ->dehydrateStateUsing(fn ($state): int => (int) round(((float) $state) * 100))
+                            ->helperText('Each completed trip adds this to the driver\'s ledger for approval.'),
+                    ]),
             ])->columnSpan(1),
         ]);
     }
@@ -141,28 +141,28 @@ class DriverResource extends Resource
                 TextEntry::make('user_id')->label('Driver app')->state(fn (Driver $r): string => $r->user_id ? 'Login created' : 'No login yet'),
             ]),
             Group::make([
-            Section::make('This month')->schema([
-                TextEntry::make('trips_month')->label('Completed trips')
-                    ->state(fn (Driver $r): int => $r->bookings()->where('status', BookingStatus::Completed)->where('completed_at', '>=', now()->startOfMonth())->count()),
-                TextEntry::make('value_month')->label('Trip value')
-                    ->state(fn (Driver $r): string => Money::pence((int) $r->bookings()->where('status', BookingStatus::Completed)->where('completed_at', '>=', now()->startOfMonth())->sum('total_pence'))->format()),
-                TextEntry::make('upcoming')->label('Upcoming jobs')
-                    ->state(fn (Driver $r): int => $r->bookings()->whereIn('status', [BookingStatus::Assigned, BookingStatus::Accepted])->where('pickup_at', '>=', now())->count()),
-            ]),
-            Section::make('Pay')
-                ->visible(fn (Driver $record): bool => (bool) auth()->user()?->can('viewPay', $record))
-                ->schema([
-                    TextEntry::make('pay_plan')->label('Pay')->state(fn (Driver $r): string => self::payPlan($r))
-                        ->color(fn (Driver $r): ?string => (int) $r->pay_rate === 0 ? 'danger' : null),
-                    TextEntry::make('ledger_balance')->label('Balance')
-                        ->state(fn (Driver $r): string => self::balanceLabel(app(DriverLedger::class)->summary($r)['balance_pence'])),
-                    TextEntry::make('ledger_pending')->label('Awaiting approval')
-                        ->state(function (Driver $r): string {
-                            $s = app(DriverLedger::class)->summary($r);
-
-                            return $s['pending_count'] === 0 ? 'Nothing' : Money::pence($s['pending_pence'])->format()." ({$s['pending_count']} trips)";
-                        }),
+                Section::make('This month')->schema([
+                    TextEntry::make('trips_month')->label('Completed trips')
+                        ->state(fn (Driver $r): int => $r->bookings()->where('status', BookingStatus::Completed)->where('completed_at', '>=', now()->startOfMonth())->count()),
+                    TextEntry::make('value_month')->label('Trip value')
+                        ->state(fn (Driver $r): string => Money::pence((int) $r->bookings()->where('status', BookingStatus::Completed)->where('completed_at', '>=', now()->startOfMonth())->sum('total_pence'))->format()),
+                    TextEntry::make('upcoming')->label('Upcoming jobs')
+                        ->state(fn (Driver $r): int => $r->bookings()->whereIn('status', [BookingStatus::Assigned, BookingStatus::Accepted])->where('pickup_at', '>=', now())->count()),
                 ]),
+                Section::make('Pay')
+                    ->visible(fn (Driver $record): bool => (bool) auth()->user()?->can('viewPay', $record))
+                    ->schema([
+                        TextEntry::make('pay_plan')->label('Pay')->state(fn (Driver $r): string => self::payPlan($r))
+                            ->color(fn (Driver $r): ?string => (int) $r->pay_rate === 0 ? 'danger' : null),
+                        TextEntry::make('ledger_balance')->label('Balance')
+                            ->state(fn (Driver $r): string => self::balanceLabel(app(DriverLedger::class)->summary($r)['balance_pence'])),
+                        TextEntry::make('ledger_pending')->label('Awaiting approval')
+                            ->state(function (Driver $r): string {
+                                $s = app(DriverLedger::class)->summary($r);
+
+                                return $s['pending_count'] === 0 ? 'Nothing' : Money::pence($s['pending_pence'])->format()." ({$s['pending_count']} trips)";
+                            }),
+                    ]),
             ])->columnSpan(1),
         ]);
     }

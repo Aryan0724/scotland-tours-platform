@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Scotland Tours platform configuration. Business rules that staff change live in
  * Settings (database); this file holds deployment-level values and secrets.

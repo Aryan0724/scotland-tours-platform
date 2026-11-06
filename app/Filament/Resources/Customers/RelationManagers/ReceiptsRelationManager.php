@@ -7,12 +7,13 @@ namespace App\Filament\Resources\Customers\RelationManagers;
 use App\Domain\Booking\Models\Booking;
 use App\Filament\Resources\Bookings\BookingResource;
 use App\Filament\Support\DocumentActions;
+
+use function Elegantly\Invoices\format_money;
+
 use Elegantly\Invoices\Models\Invoice;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-
-use function Elegantly\Invoices\format_money;
 
 /** Every receipt sent to this customer, newest first. */
 class ReceiptsRelationManager extends RelationManager

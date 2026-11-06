@@ -27,6 +27,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -137,7 +138,7 @@ final class BookingForm
     /**
      * Journey fields shared by the phone booking form and the price calculator.
      *
-     * @return list<\Filament\Schemas\Components\Component>
+     * @return list<Component>
      */
     public static function journeyComponents(): array
     {
@@ -190,7 +191,7 @@ final class BookingForm
         ];
     }
 
-    /** @return list<\Filament\Schemas\Components\Component> */
+    /** @return list<Component> */
     public static function fareComponents(): array
     {
         return [
@@ -203,7 +204,7 @@ final class BookingForm
         ];
     }
 
-    /** @return list<\Filament\Schemas\Components\Component> */
+    /** @return list<Component> */
     private static function place(string $name, string $label, bool $hiddenWhenHourly = false): array
     {
         $visible = fn (Get $get): bool => ! $hiddenWhenHourly || $get('service_type') !== ServiceType::Hourly->value;
@@ -229,7 +230,7 @@ final class BookingForm
         ];
     }
 
-    /** @return list<\Filament\Schemas\Components\Component> */
+    /** @return list<Component> */
     private static function extrasFields(): array
     {
         try {

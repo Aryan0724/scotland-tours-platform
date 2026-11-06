@@ -31,8 +31,7 @@ final readonly class SurchargeWindow
         public array $dates = [],
         public array $vehicleTypeIds = [],
         public bool $active = true,
-    ) {
-    }
+    ) {}
 
     public function appliesAt(DateTimeImmutable $moment, int $vehicleTypeId): bool
     {

@@ -10,6 +10,5 @@ final readonly class TaxPolicy
         public int $rateBps = 2000,
         public bool $pricesIncludeTax = true,
         public bool $enabled = true,
-    ) {
-    }
+    ) {}
 }

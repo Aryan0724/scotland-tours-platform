@@ -11,8 +11,6 @@ use Datlechin\FilamentMenuBuilder\ItemTypes\LinkItemType;
 use Datlechin\FilamentMenuBuilder\ItemTypes\ModelItemType;
 use Datlechin\FilamentMenuBuilder\ItemTypes\RouteItemType;
 use Datlechin\FilamentMenuBuilder\ItemTypes\TextItemType;
-use Illuminate\Database\Eloquent\Builder;
-use Z3d0X\FilamentFabricator\FilamentFabricatorPlugin;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -25,11 +23,13 @@ use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Z3d0X\FilamentFabricator\FilamentFabricatorPlugin;
 
 /**
  * The staff admin panel at /admin. Each staff member only sees the sections their role

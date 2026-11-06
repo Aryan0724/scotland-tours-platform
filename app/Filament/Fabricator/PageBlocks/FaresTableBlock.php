@@ -7,8 +7,8 @@ namespace App\Filament\Fabricator\PageBlocks;
 use App\Filament\Support\RouteOptions;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Z3d0X\FilamentFabricator\PageBlocks\PageBlock;
 
 /** Fixed fares table: Live fares from the pricing section for the page's route, or every route from the page's place. */

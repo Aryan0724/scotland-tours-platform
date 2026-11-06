@@ -1,0 +1,1279 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Console/Commands/SendDocumentExpiryReminders.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Console/Commands/SendDocumentExpiryReminders.php
+
+		-
+			message: '#^Method App\\Domain\\Auth\\Models\\VerificationCode\:\:prunable\(\) should return Illuminate\\Database\\Eloquent\\Builder\<App\\Domain\\Auth\\Models\\VerificationCode\> but returns Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Domain\\Auth\\Models\\VerificationCode\)\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domain/Auth/Models/VerificationCode.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Domain/Booking/Actions/AssignDriver.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Booking/Actions/AssignDriver.php
+
+		-
+			message: '#^Cannot call method canTransitionTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Booking/Actions/CancelBooking.php
+
+		-
+			message: '#^Parameter \#1 \$from of static method App\\Domain\\Booking\\Exceptions\\BookingRuleViolation\:\:illegalTransition\(\) expects App\\Domain\\Booking\\Enums\\BookingStatus, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/CancelBooking.php
+
+		-
+			message: '#^Cannot call method isEditable\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Booking/Actions/RequestBookingChange.php
+
+		-
+			message: '#^Parameter \#1 \$status of static method App\\Domain\\Booking\\Exceptions\\BookingRuleViolation\:\:notEditable\(\) expects App\\Domain\\Booking\\Enums\\BookingStatus, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/RequestBookingChange.php
+
+		-
+			message: '#^Parameter \$service of class App\\Domain\\Booking\\Data\\JourneyData constructor expects App\\Domain\\Pricing\\Engine\\ServiceType, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/RequestBookingChange.php
+
+		-
+			message: '#^Cannot call method isEditable\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_intersect_key expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
+
+		-
+			message: '#^Parameter \#1 \$status of static method App\\Domain\\Booking\\Exceptions\\BookingRuleViolation\:\:notEditable\(\) expects App\\Domain\\Booking\\Enums\\BookingStatus, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
+
+		-
+			message: '#^Parameter \#2 \$changes of class App\\Domain\\Booking\\Events\\BookingChanged constructor expects array\<string, mixed\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
+
+		-
+			message: '#^Cannot call method canTransitionTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Booking/Actions/TransitionBooking.php
+
+		-
+			message: '#^Cannot call method hasDriver\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Booking/Actions/TransitionBooking.php
+
+		-
+			message: '#^Parameter \#1 \$from of static method App\\Domain\\Booking\\Exceptions\\BookingRuleViolation\:\:illegalTransition\(\) expects App\\Domain\\Booking\\Enums\\BookingStatus, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/TransitionBooking.php
+
+		-
+			message: '#^Parameter \#2 \$from of class App\\Domain\\Booking\\Events\\BookingStatusChanged constructor expects App\\Domain\\Booking\\Enums\\BookingStatus, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Booking/Actions/TransitionBooking.php
+
+		-
+			message: '#^Property App\\Domain\\Booking\\Models\\Booking\:\:\$completed_at \(string\|null\) does not accept Illuminate\\Support\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Domain/Booking/Actions/TransitionBooking.php
+
+		-
+			message: '#^Property App\\Domain\\Booking\\Models\\Booking\:\:\$status \(string\) does not accept App\\Domain\\Booking\\Enums\\BookingStatus\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Domain/Booking/Actions/TransitionBooking.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Domain/Booking/Models/Booking.php
+
+		-
+			message: '#^Class App\\Domain\\Booking\\Models\\Booking uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Booking/Models/Booking.php
+
+		-
+			message: '#^Method App\\Domain\\Booking\\Models\\Booking\:\:messageLogs\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\MorphMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Booking/Models/Booking.php
+
+		-
+			message: '#^Method App\\Domain\\Booking\\Models\\Booking\:\:receipts\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\MorphMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Booking/Models/Booking.php
+
+		-
+			message: '#^Class App\\Domain\\Booking\\Models\\BookingChangeRequest uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Booking/Models/BookingChangeRequest.php
+
+		-
+			message: '#^Class App\\Domain\\Booking\\Models\\BookingStatusChange uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Booking/Models/BookingStatusChange.php
+
+		-
+			message: '#^Method App\\Domain\\Booking\\Models\\BookingStatusChange\:\:actor\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\MorphTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Booking/Models/BookingStatusChange.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: app/Domain/Booking/Rules/CancellationPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Booking\\Models\\Booking\:\:\$bookings\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Domain/Booking/Support/BookingReport.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Booking\\Models\\Booking\:\:\$first_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Booking/Support/BookingReport.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Booking\\Models\\Booking\:\:\$last_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Booking/Support/BookingReport.php
+
+		-
+			message: '#^Access to an undefined property App\\Domain\\Booking\\Models\\Booking\:\:\$value\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Domain/Booking/Support/BookingReport.php
+
+		-
+			message: '#^Method App\\Domain\\Booking\\Support\\BookingReport\:\:byDriver\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Booking/Support/BookingReport.php
+
+		-
+			message: '#^Class App\\Domain\\Catalog\\Models\\Location uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Catalog/Models/Location.php
+
+		-
+			message: '#^Class App\\Domain\\Catalog\\Models\\RouteFare uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Catalog/Models/RouteFare.php
+
+		-
+			message: '#^Class App\\Domain\\Catalog\\Models\\TransferRoute uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Catalog/Models/TransferRoute.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Domain/Catalog/Models/TransferRoute.php
+
+		-
+			message: '#^Class App\\Domain\\Catalog\\Models\\VehicleRate uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Catalog/Models/VehicleRate.php
+
+		-
+			message: '#^Class App\\Domain\\Catalog\\Models\\VehicleType uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Catalog/Models/VehicleType.php
+
+		-
+			message: '#^Class App\\Domain\\Catalog\\Models\\Zone uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Catalog/Models/Zone.php
+
+		-
+			message: '#^Class App\\Domain\\Content\\Models\\Banner uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Content/Models/Banner.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Content/Models/Page.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$image\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Content/Models/Page.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Content/Models/Page.php
+
+		-
+			message: '#^Method App\\Domain\\Content\\Models\\Page\:\:faqs\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Content/Models/Page.php
+
+		-
+			message: '#^Method App\\Domain\\Content\\Models\\Page\:\:trail\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Content/Models/Page.php
+
+		-
+			message: '#^Parameter \$published_time of class RalphJSmit\\Laravel\\SEO\\Support\\SEOData constructor expects Carbon\\CarbonInterface\|null, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Content/Models/Page.php
+
+		-
+			message: '#^Property App\\Domain\\Content\\Models\\Page\:\:\$published_at \(string\|null\) does not accept Illuminate\\Support\\Carbon\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Domain/Content/Models/Page.php
+
+		-
+			message: '#^Class App\\Domain\\Content\\Models\\Review uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Content/Models/Review.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Crm/Actions/CaptureLead.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Crm/Actions/MoveLead.php
+
+		-
+			message: '#^Cannot call method isClosed\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Crm/Actions/MoveLead.php
+
+		-
+			message: '#^Cannot call method isClosed\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Crm/Actions/SendQuotation.php
+
+		-
+			message: '#^Class App\\Domain\\Crm\\Models\\Lead uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Crm/Models/Lead.php
+
+		-
+			message: '#^Class App\\Domain\\Crm\\Models\\LeadActivity uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Crm/Models/LeadActivity.php
+
+		-
+			message: '#^Class App\\Domain\\Crm\\Models\\Quotation uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Crm/Models/Quotation.php
+
+		-
+			message: '#^Argument of an invalid type string supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Domain/Crm/Notifications/QuotationNotification.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Crm/Notifications/QuotationNotification.php
+
+		-
+			message: '#^Property App\\Domain\\Customer\\Models\\Customer\:\:\$tags \(string\|null\) does not accept list\<mixed\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Domain/Customer/Actions/MergeCustomers.php
+
+		-
+			message: '#^Unable to resolve the template type T in call to function array_values$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Domain/Customer/Actions/MergeCustomers.php
+
+		-
+			message: '#^Class App\\Domain\\Customer\\Models\\Customer uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Customer/Models/Customer.php
+
+		-
+			message: '#^Method App\\Domain\\Customer\\Models\\Customer\:\:receipts\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\MorphMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Customer/Models/Customer.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: app/Domain/Documents/Support/BookingLines.php
+
+		-
+			message: '#^Offset ''amount_pence'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Documents/Support/BookingLines.php
+
+		-
+			message: '#^Offset ''type'' on \*NEVER\* on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Domain/Documents/Support/BookingLines.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: app/Domain/Documents/Support/BookingLines.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between array\{\} and array\{\} will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: app/Domain/Documents/Support/BookingLines.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Domain/Documents/Support/BookingLines.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Documents/Support/DocumentPdf.php
+
+		-
+			message: '#^Parameter \#1 \$date of method App\\Domain\\Documents\\Support\\DocumentPdf\:\:date\(\) expects DateTimeInterface\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Documents/Support/DocumentPdf.php
+
+		-
+			message: '#^Parameter \$due_at of class Elegantly\\Invoices\\Pdf\\PdfInvoice constructor expects Carbon\\CarbonInterface\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Documents/Support/DocumentPdf.php
+
+		-
+			message: '#^Cannot call method getTimestamp\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Fleet/Actions/RecordDriverEarning.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Domain/Fleet/Actions/RecordDriverEarning.php
+
+		-
+			message: '#^Cannot call method gte\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Fleet/Models/Document.php
+
+		-
+			message: '#^Cannot call method lt\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Fleet/Models/Document.php
+
+		-
+			message: '#^Cannot call method lte\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Fleet/Models/Document.php
+
+		-
+			message: '#^Class App\\Domain\\Fleet\\Models\\Document uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Fleet/Models/Document.php
+
+		-
+			message: '#^Class App\\Domain\\Fleet\\Models\\Driver uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Fleet/Models/Driver.php
+
+		-
+			message: '#^Class App\\Domain\\Fleet\\Models\\DriverShift uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Fleet/Models/DriverShift.php
+
+		-
+			message: '#^Class App\\Domain\\Fleet\\Models\\DriverUnavailability uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Fleet/Models/DriverUnavailability.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Fleet/Models/Vehicle.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Fleet/Models/Vehicle.php
+
+		-
+			message: '#^Class App\\Domain\\Fleet\\Models\\Vehicle uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Fleet/Models/Vehicle.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Messaging/Listeners/BookingMessages.php
+
+		-
+			message: '#^Class App\\Domain\\Messaging\\Models\\MessageLog uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Messaging/Models/MessageLog.php
+
+		-
+			message: '#^Method App\\Domain\\Messaging\\Models\\MessageLog\:\:subject\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\MorphTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Messaging/Models/MessageLog.php
+
+		-
+			message: '#^Class App\\Domain\\Messaging\\Models\\MessageTemplate uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Messaging/Models/MessageTemplate.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Domain/Messaging/Notifications/TemplatedNotification.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Domain/Operations/Support/DriverPresence.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Operations/Support/DriverPresence.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Domain/Partner/Actions/RecordPartnerCommission.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Partner\\Models\\PartnerCommissionRule\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Partner/Actions/RecordPartnerCommission.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Partner\\Models\\PartnerCommissionRule\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Domain/Partner/Actions/RecordPartnerCommission.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Domain/Partner/Actions/RecordPartnerCommission.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:values\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Domain/Partner/Actions/RecordPartnerCommission.php
+
+		-
+			message: '#^Class App\\Domain\\Partner\\Models\\Partner uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Partner/Models/Partner.php
+
+		-
+			message: '#^Class App\\Domain\\Partner\\Models\\PartnerCommission uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Partner/Models/PartnerCommission.php
+
+		-
+			message: '#^Class App\\Domain\\Partner\\Models\\PartnerCommissionRule uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Partner/Models/PartnerCommissionRule.php
+
+		-
+			message: '#^Class App\\Domain\\Partner\\Models\\PartnerRouteFare uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Partner/Models/PartnerRouteFare.php
+
+		-
+			message: '#^Class App\\Domain\\Partner\\Models\\PartnerStatement uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Partner/Models/PartnerStatement.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Domain/Partner/Notifications/PartnerStatementReady.php
+
+		-
+			message: '#^Access to an undefined property Stripe\\StripeObject\:\:\$amount\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Gateways/StripeGateway.php
+
+		-
+			message: '#^Access to an undefined property Stripe\\StripeObject\:\:\$amount_received\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Gateways/StripeGateway.php
+
+		-
+			message: '#^Access to an undefined property Stripe\\StripeObject\:\:\$amount_refunded\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Gateways/StripeGateway.php
+
+		-
+			message: '#^Access to an undefined property Stripe\\StripeObject\:\:\$payment_intent\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domain/Payments/Gateways/StripeGateway.php
+
+		-
+			message: '#^Class App\\Domain\\Payments\\Models\\Payment uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Payments/Models/Payment.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/EloquentRateBook.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Pricing/Infrastructure/EloquentRateBook.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Pricing\\Models\\Surcharge\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/EloquentRateBook.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Pricing\\Models\\Surcharge\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/EloquentRateBook.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/EloquentRateBook.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/PlaceResolver.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/PlaceResolver.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/PlaceSearch.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Catalog\\Models\\Location\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/PlaceSearch.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Catalog\\Models\\Location\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/PlaceSearch.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Domain/Pricing/Infrastructure/PlaceSearch.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/Domain/Pricing/Infrastructure/PlaceSearch.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/Domain/Pricing/Infrastructure/PlaceSearch.php
+
+		-
+			message: '#^Class App\\Domain\\Pricing\\Models\\Extra uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Pricing/Models/Extra.php
+
+		-
+			message: '#^Cannot call method toDateTimeImmutable\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Domain/Pricing/Models/PromoCode.php
+
+		-
+			message: '#^Class App\\Domain\\Pricing\\Models\\PromoCode uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Pricing/Models/PromoCode.php
+
+		-
+			message: '#^Parameter \$kind of class App\\Domain\\Pricing\\Engine\\Rules\\PromoRule constructor expects App\\Domain\\Pricing\\Engine\\Rules\\AdjustmentKind, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domain/Pricing/Models/PromoCode.php
+
+		-
+			message: '#^Class App\\Domain\\Pricing\\Models\\PromoRedemption uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Pricing/Models/PromoRedemption.php
+
+		-
+			message: '#^Class App\\Domain\\Pricing\\Models\\Surcharge uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Pricing/Models/Surcharge.php
+
+		-
+			message: '#^Trait App\\Filament\\Concerns\\RefreshesRecordAfterActions is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Filament/Concerns/RefreshesRecordAfterActions.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$registration\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/Dispatch.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:onDay\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Filament/Pages/Dispatch.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Pages/Dispatch.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Pages/Dispatch.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>registration" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Pages/Dispatch.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\PriceCalculator\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/PriceCalculator.php
+
+		-
+			message: '#^Access to an undefined property App\\Filament\\Pages\\Reports\:\:\$periodForm\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/Reports.php
+
+		-
+			message: '#^Cannot call method isFuture\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Banners/BannerResource.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Banners/BannerResource.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Bookings/BookingResource.php
+
+		-
+			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Bookings/RelationManagers/ChangeRequestsRelationManager.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Filament/Resources/Bookings/RelationManagers/ChangeRequestsRelationManager.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Filament/Resources/Bookings/RelationManagers/ChangeRequestsRelationManager.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Bookings/Schemas/BookingForm.php
+
+		-
+			message: '#^Parameter \#1 \$modelOrId of method Spatie\\Activitylog\\Support\\ActivityLogger\:\:causedBy\(\) expects Illuminate\\Database\\Eloquent\\Model\|int\|string\|null, Illuminate\\Contracts\\Auth\\Authenticatable given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Bookings/Tables/BookingExporter.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Bookings/Tables/BookingsTable.php
+
+		-
+			message: '#^Parameter \#1 \$modelOrId of method Spatie\\Activitylog\\Support\\ActivityLogger\:\:causedBy\(\) expects Illuminate\\Database\\Eloquent\\Model\|int\|string\|null, Illuminate\\Contracts\\Auth\\Authenticatable given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Customers/CustomerExporter.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:notMerged\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Customers/CustomerResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$serial_number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/Customers/RelationManagers/BookingsRelationManager.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Customers/RelationManagers/BookingsRelationManager.php
+
+		-
+			message: '#^Anonymous function never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Filament/Resources/Drivers/DriverResource.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Filament/Resources/Drivers/DriverResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:overdueFollowUp\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:overdueFollowUp\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:visibleTo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Cannot call method isClosed\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 5
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Filament/Resources/Leads/LeadResource.php
+
+		-
+			message: '#^Cannot call method diffForHumans\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Leads/RelationManagers/ActivitiesRelationManager.php
+
+		-
+			message: '#^Cannot call method isClosed\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Leads/RelationManagers/QuotationsRelationManager.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Leads/RelationManagers/QuotationsRelationManager.php
+
+		-
+			message: '#^Anonymous function never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Filament/Resources/MessageTemplates/MessageTemplateResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Partners/RelationManagers/CommissionRulesRelationManager.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/PromoCodes/PromoCodeResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\Roles\\RoleResource\:\:save\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/Roles/RoleResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:documents\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Filament/Resources/Shared/DocumentsRelationManager.php
+
+		-
+			message: '#^Cannot call method toDateString\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Resources/Shared/DocumentsRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:role\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/Staff/StaffResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Filament/Resources/Surcharges/SurchargeResource.php
+
+		-
+			message: '#^Cannot call method format\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Filament/Resources/Surcharges/SurchargeResource.php
+
+		-
+			message: '#^Parameter \#1 \$value of function count expects array\|Countable, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Surcharges/SurchargeResource.php
+
+		-
+			message: '#^Parameter \#2 \$array of function implode expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Surcharges/SurchargeResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 4
+			path: app/Filament/Resources/TransferRoutes/RouteFareImporter.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Widgets/FollowUpsDue.php
+
+		-
+			message: '#^Cannot call method isPast\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Widgets/FollowUpsDue.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\V1\\AuthController\:\:issueToken\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/Api/V1/AuthController.php
+
+		-
+			message: '#^Cannot call method canTransitionTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/BookingController.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/CatalogueController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Catalog\\Models\\Location\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Api/V1/CatalogueController.php
+
+		-
+			message: '#^Parameter \#3 \$callback of static method Illuminate\\Cache\\Repository\:\:remember\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Api/V1/CatalogueController.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domain\\Catalog\\Models\\Location\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/Api/V1/CatalogueController.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/Api/V1/CatalogueController.php
+
+		-
+			message: '#^Return type of call to static method Illuminate\\Cache\\Repository\:\:remember\(\) contains unresolvable type\.$#'
+			identifier: staticMethod.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/Api/V1/CatalogueController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/V1/ContentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/V1/ContentController.php
+
+		-
+			message: '#^Call to an undefined method DateTimeInterface\:\:toIso8601String\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Api/V1/DriverAccountController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Bavix\\Wallet\\Models\\Transaction\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/Api/V1/DriverAccountController.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,Bavix\\Wallet\\Models\\Transaction\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Http/Controllers/Api/V1/DriverAccountController.php
+
+		-
+			message: '#^Cannot call method driverMayMoveTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/DriverJobController.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/DriverJobController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$robots\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Site/SeoController.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Http/Resources/BookingResource.php
+
+		-
+			message: '#^Cannot call method canTransitionTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/BookingResource.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Resources/BookingResource.php
+
+		-
+			message: '#^Cannot call method isEditable\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/BookingResource.php
+
+		-
+			message: '#^Cannot access property \$value on string\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Http/Resources/DriverJobResource.php
+
+		-
+			message: '#^Cannot call method allowedNext\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/DriverJobResource.php
+
+		-
+			message: '#^Cannot call method driverMayMoveTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/DriverJobResource.php
+
+		-
+			message: '#^Cannot call method getLabel\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Resources/DriverJobResource.php
+
+		-
+			message: '#^Cannot call method canTransitionTo\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Policies/BookingPolicy.php
+
+		-
+			message: '#^Cannot call method isActive\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Policies/BookingPolicy.php
+
+		-
+			message: '#^Cannot call method isEditable\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Policies/BookingPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\ContentPolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/ContentPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\DocumentPolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/DocumentPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\MessageTemplatePolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/MessageTemplatePolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PartnerStatementPolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/PartnerStatementPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PricingRecordPolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/PricingRecordPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PromoCodePolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/PromoCodePolicy.php
+
+		-
+			message: '#^Method App\\Policies\\QuotationPolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/QuotationPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\RolePolicy\:\:managePermission\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Policies/RolePolicy.php
+
+		-
+			message: '#^Method App\\Support\\Site\\SiteData\:\:tourFacts\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Support/Site/SiteData.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>cookie_banner_enabled" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/View/Composers/SiteComposer.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/View/Composers/SiteComposer.php
+
+		-
+			message: '#^Method Database\\Seeders\\ContentSeeder\:\:block\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/ContentSeeder.php
+
+		-
+			message: '#^Method Database\\Seeders\\ContentSeeder\:\:faq\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: database/seeders/ContentSeeder.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: ''Booking cancelled'', audience\: ''Customer'', when\: ''When a booking is…''\}\|array\{name\: ''Booking changed'', audience\: ''Customer'', when\: ''When a change to…''\}\|array\{name\: ''Booking confirmation'', audience\: ''Customer'', when\: ''When a booking is…''\}\|array\{name\: ''Document expiring'', audience\: ''Driver'', when\: ''30 and 7 days…''\}\|array\{name\: ''Driver arrived'', audience\: ''Customer'', when\: ''When the driver…''\}\|array\{name\: ''Driver details'', audience\: ''Customer'', when\: ''When a driver is…''\}\|array\{name\: ''Driver on the way'', audience\: ''Customer'', when\: ''When the driver…''\}\|array\{name\: ''Job changed'', audience\: ''Driver'', when\: ''When an assigned…''\}\|array\{name\: ''Job removed'', audience\: ''Driver'', when\: ''When a trip is…''\}\|array\{name\: ''New job'', audience\: ''Driver'', when\: ''When a trip is…''\}\|array\{name\: ''Payment link'', audience\: ''Customer'', when\: ''When staff send a…''\}\|array\{name\: ''Payment receipt'', audience\: ''Customer'', when\: ''When a booking is…''\}\|array\{name\: ''Refund issued'', audience\: ''Customer'', when\: ''When a refund is…''\}\|array\{name\: ''Review request'', audience\: ''Customer'', when\: ''Two hours after a…''\}\|array\{name\: ''Trip reminder'', audience\: ''Customer'', when\: ''Before pick\-up, at…''\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: database/seeders/MessageTemplateSeeder.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 3
+			path: database/seeders/OwnerSeeder.php

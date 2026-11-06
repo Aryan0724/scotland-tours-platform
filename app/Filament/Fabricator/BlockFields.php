@@ -7,6 +7,7 @@ namespace App\Filament\Fabricator;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 
 /** Fields several content blocks share: a picture with its fallback, and a button. */
@@ -22,7 +23,7 @@ final class BlockFields
         'pin' => 'Place', 'people' => 'People', 'car' => 'Car', 'card' => 'Payment', 'bag' => 'Luggage', 'check' => 'Tick',
     ];
 
-    /** @return list<\Filament\Schemas\Components\Component> */
+    /** @return list<Component> */
     public static function picture(string $prefix = ''): array
     {
         return [
@@ -35,7 +36,7 @@ final class BlockFields
         ];
     }
 
-    /** @return list<\Filament\Schemas\Components\Component> */
+    /** @return list<Component> */
     public static function button(string $prefix = 'button', string $defaultLabel = 'Book now'): array
     {
         return [

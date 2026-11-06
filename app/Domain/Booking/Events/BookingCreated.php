@@ -15,6 +15,5 @@ final class BookingCreated
 
     public function __construct(
         public Booking $booking,
-    ) {
-    }
+    ) {}
 }

@@ -16,6 +16,5 @@ final class BookingRefunded
     public function __construct(
         public Booking $booking,
         public int $amountPence,
-    ) {
-    }
+    ) {}
 }

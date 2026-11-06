@@ -14,9 +14,7 @@ final readonly class PricingCache
 {
     private const KEY = 'pricing:catalogue:version';
 
-    public function __construct(private Cache $cache)
-    {
-    }
+    public function __construct(private Cache $cache) {}
 
     public function version(): int
     {

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Domain\Catalog\Models\TransferRoute;
 use App\Domain\Content\Models\Page;
 use App\Support\Auth\Role;
 
@@ -52,7 +53,7 @@ it('shows the fixed pages', function (string $path): void {
 })->with(['/book', '/manage', '/enquiry', '/account/register', '/account/login', '/account/forgot']);
 
 it('prefills the booking page from a route link', function (): void {
-    $id = \App\Domain\Catalog\Models\TransferRoute::query()->where('slug', 'edinburgh-airport-to-st-andrews')->value('id');
+    $id = TransferRoute::query()->where('slug', 'edinburgh-airport-to-st-andrews')->value('id');
 
     $this->get('/book?route='.$id)->assertOk()->assertSee('Edinburgh Airport', false);
 });

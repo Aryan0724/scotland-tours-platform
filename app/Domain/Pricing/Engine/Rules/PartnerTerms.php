@@ -16,8 +16,7 @@ final readonly class PartnerTerms
         public array $fixedFares = [],
         public bool $active = true,
         public bool $bookingsOnHold = false,
-    ) {
-    }
+    ) {}
 
     public function fixedFareFor(int $routeId, int $vehicleTypeId): ?int
     {

@@ -14,8 +14,7 @@ final readonly class GatewayResult
         public ?string $url = null,
         public ?string $error = null,
         public array $meta = [],
-    ) {
-    }
+    ) {}
 
     public static function failed(string $error): self
     {

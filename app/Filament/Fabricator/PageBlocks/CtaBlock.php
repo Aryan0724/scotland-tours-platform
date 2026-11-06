@@ -6,8 +6,8 @@ namespace App\Filament\Fabricator\PageBlocks;
 
 use App\Filament\Fabricator\BlockFields;
 use Filament\Forms\Components\Builder\Block;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Z3d0X\FilamentFabricator\PageBlocks\PageBlock;
 

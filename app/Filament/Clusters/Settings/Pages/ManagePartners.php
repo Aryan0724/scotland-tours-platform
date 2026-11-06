@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Filament\Clusters\Settings\Pages;
 
-use App\Settings\PartnerSettings;
 use App\Filament\Support\Fields;
+use App\Settings\PartnerSettings;
 use BackedEnum;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Forms\Components\TextInput;
 
 class ManagePartners extends BaseSettingsPage
 {

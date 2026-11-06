@@ -11,6 +11,5 @@ final readonly class HourlyRate
         public int $minimumHours,
         public ?int $fullDayPence = null,
         public int $fullDayHours = 8,
-    ) {
-    }
+    ) {}
 }

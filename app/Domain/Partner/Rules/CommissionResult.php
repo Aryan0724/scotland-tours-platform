@@ -10,6 +10,5 @@ final readonly class CommissionResult
         public int $amountPence,
         public string $kind,
         public int $value,
-    ) {
-    }
+    ) {}
 }

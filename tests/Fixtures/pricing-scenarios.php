@@ -11,7 +11,12 @@ use App\Domain\Pricing\Engine\Exceptions\UnquotableJourney;
 use App\Domain\Pricing\Engine\FareLineType;
 use App\Domain\Pricing\Engine\Money;
 use App\Domain\Pricing\Engine\QuoteRequest;
+use App\Domain\Pricing\Engine\Rules\AdjustmentKind;
+use App\Domain\Pricing\Engine\Rules\FixedFare;
+use App\Domain\Pricing\Engine\Rules\PromoRule;
+use App\Domain\Pricing\Engine\Rules\TaxPolicy;
 use App\Domain\Pricing\Engine\ServiceType;
+use Tests\Support\InMemoryRateBook;
 use Tests\Support\PricingFixture as F;
 
 $at = static fn (string $when): DateTimeImmutable => new DateTimeImmutable($when, new DateTimeZone('Europe/London'));
@@ -80,6 +85,7 @@ return [
 
     'return leg gets its own surcharge when it runs at night' => function () use ($transfer, $at): array {
         $q = F::engine()->quote($transfer(['returnJourney' => true, 'returnAt' => $at('2026-11-25 05:00')]));
+
         // outward 3500; return 3500 + night 700 = 4200, less 10% = 3780
         return [[$q->total->pence, 3500 + 3780]];
     },
@@ -156,7 +162,7 @@ return [
 
     'promo: below minimum fare is rejected with a reason' => function () use ($transfer): array {
         $book = F::rateBook();
-        $book->addPromo(new App\Domain\Pricing\Engine\Rules\PromoRule(9, 'BIG', App\Domain\Pricing\Engine\Rules\AdjustmentKind::Percent, 1000, minimumFarePence: 10000));
+        $book->addPromo(new PromoRule(9, 'BIG', AdjustmentKind::Percent, 1000, minimumFarePence: 10000));
         $q = F::engine($book)->quote($transfer(['promoCode' => 'BIG']));
 
         return [[$q->promo->applied, false], [$q->promo->rejectionReason, 'This code needs a fare of at least £100.00.'], [$q->total->pence, 3500]];
@@ -197,8 +203,8 @@ return [
     },
 
     'VAT added on top when prices exclude VAT' => function () use ($transfer): array {
-        $book = new Tests\Support\InMemoryRateBook(tax: new App\Domain\Pricing\Engine\Rules\TaxPolicy(2000, false));
-        $book->addFixedFare('location:1', 'zone:10', F::SALOON, new App\Domain\Pricing\Engine\Rules\FixedFare(F::ROUTE_EDI_CITY, 3500));
+        $book = new InMemoryRateBook(tax: new TaxPolicy(2000, false));
+        $book->addFixedFare('location:1', 'zone:10', F::SALOON, new FixedFare(F::ROUTE_EDI_CITY, 3500));
         $q = F::engine($book)->quote($transfer());
 
         return [[$q->total->pence, 4200], [$q->tax->pence, 700], [$q->lines[array_key_last($q->lines)]->type, FareLineType::Tax]];

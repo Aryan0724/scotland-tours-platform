@@ -64,7 +64,7 @@ final class TemplatedNotification extends Notification implements ShouldQueue
         $context = $renderer->contextFor($this->subject, $this->extra);
 
         $this->title = $renderer->render((string) $template->subject, $context);
-        $message = (new MailMessage())->subject($this->title);
+        $message = (new MailMessage)->subject($this->title);
         foreach (preg_split('/\R{2,}/', trim($renderer->render($template->body, $context))) ?: [] as $paragraph) {
             $message->line($paragraph);
         }

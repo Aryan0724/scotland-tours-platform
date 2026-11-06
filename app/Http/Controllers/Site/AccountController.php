@@ -15,6 +15,7 @@ use App\Domain\Auth\Support\Phone;
 use App\Domain\Booking\Models\Booking;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\RegisterRequest;
+use App\Settings\IntegrationSettings;
 use App\Support\Auth\Role;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -58,7 +59,7 @@ final class AccountController extends Controller
             return redirect()->route('site.account');
         }
 
-        return view('site.account.verify', ['user' => $user, 'requirePhone' => app(\App\Settings\IntegrationSettings::class)->require_phone_verification]);
+        return view('site.account.verify', ['user' => $user, 'requirePhone' => app(IntegrationSettings::class)->require_phone_verification]);
     }
 
     public function verify(Request $request, ConfirmContact $confirm): RedirectResponse

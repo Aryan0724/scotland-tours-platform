@@ -16,6 +16,6 @@ final class RouteLayout extends Layout
 
     public static function getLabel(): string
     {
-        return PageType::from(static::$name)->getLabel();
+        return PageType::from(self::$name)->getLabel();
     }
 }

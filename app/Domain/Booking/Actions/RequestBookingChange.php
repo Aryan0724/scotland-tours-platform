@@ -21,9 +21,7 @@ final readonly class RequestBookingChange
 {
     public const CHANGEABLE = ['pickup_at', 'pickup', 'dropoff', 'passengers', 'luggage', 'vehicle_type_id', 'flight_number', 'extras', 'customer_notes'];
 
-    public function __construct(private QuoteJourney $quotes)
-    {
-    }
+    public function __construct(private QuoteJourney $quotes) {}
 
     /** @param array<string, mixed> $changes */
     public function handle(Booking $booking, array $changes, string $requestedBy): BookingChangeRequest

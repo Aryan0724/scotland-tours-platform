@@ -18,6 +18,5 @@ final class BookingStatusChanged
         public Booking $booking,
         public BookingStatus $from,
         public BookingStatus $to,
-    ) {
-    }
+    ) {}
 }

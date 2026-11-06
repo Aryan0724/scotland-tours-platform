@@ -9,6 +9,9 @@ use App\Domain\Documents\Actions\IssueReceipt;
 use App\Domain\Messaging\Notifications\TemplatedNotification;
 use App\Filament\Support\DocumentActions;
 use DomainException;
+
+use function Elegantly\Invoices\format_money;
+
 use Elegantly\Invoices\Models\Invoice;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
@@ -17,8 +20,6 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
-
-use function Elegantly\Invoices\format_money;
 
 /** The receipts we issued for this booking, as sent to the customer. */
 class ReceiptsRelationManager extends RelationManager

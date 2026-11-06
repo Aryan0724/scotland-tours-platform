@@ -31,8 +31,8 @@ final class DriverLedger
 
     /**
      * @return array{balance_pence: int, pending_pence: int, pending_count: int}
-     *  balance: approved credits minus debits, what we owe the driver now (negative: they owe us);
-     *  pending: trip earnings waiting for approval.
+     *                                                                           balance: approved credits minus debits, what we owe the driver now (negative: they owe us);
+     *                                                                           pending: trip earnings waiting for approval.
      */
     public function summary(Driver $driver): array
     {

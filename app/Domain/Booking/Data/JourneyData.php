@@ -35,8 +35,7 @@ final readonly class JourneyData
         public ?int $partnerId = null,
         public ?string $flightNumber = null,
         public ?string $returnFlightNumber = null,
-    ) {
-    }
+    ) {}
 
     /** @param array<string, mixed> $input validated request data */
     public static function fromArray(array $input): self

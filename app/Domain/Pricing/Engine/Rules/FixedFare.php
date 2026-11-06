@@ -12,6 +12,5 @@ final readonly class FixedFare
         public ?int $returnPence = null,
         public ?float $miles = null,
         public ?int $minutes = null,
-    ) {
-    }
+    ) {}
 }

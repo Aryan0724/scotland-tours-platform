@@ -27,6 +27,5 @@ final readonly class BookingData
         public array $tracking = [],
         public ?int $leadId = null,
         public ?int $existingCustomerId = null,
-    ) {
-    }
+    ) {}
 }

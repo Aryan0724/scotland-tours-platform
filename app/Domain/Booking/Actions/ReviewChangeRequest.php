@@ -23,8 +23,7 @@ final readonly class ReviewChangeRequest
     public function __construct(
         private PlaceResolver $places,
         private TransitionBooking $transition,
-    ) {
-    }
+    ) {}
 
     public function approve(BookingChangeRequest $request, User $reviewer, ?string $note = null): BookingChangeRequest
     {

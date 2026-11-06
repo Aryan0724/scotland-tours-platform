@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Schema\ColumnDefinition;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -69,7 +72,7 @@ return new class extends Migration
         Schema::dropIfExists(config('filament-menu-builder.tables.menus', 'menus'));
     }
 
-    private function translatableColumn(Blueprint $table, string $model, string $column, int $length = 255): \Illuminate\Database\Schema\ColumnDefinition
+    private function translatableColumn(Blueprint $table, string $model, string $column, int $length = 255): ColumnDefinition
     {
         $isTranslatable = filled(config('filament-menu-builder.translations.locales'))
             && in_array($column, config("filament-menu-builder.translations.attributes.{$model}", []), true);

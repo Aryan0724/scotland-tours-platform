@@ -14,7 +14,7 @@ final class BookingReference
 
     public static function generate(string $prefix = 'ST', ?\DateTimeImmutable $now = null, int $length = 5): string
     {
-        $year = ($now ?? new \DateTimeImmutable())->format('y');
+        $year = ($now ?? new \DateTimeImmutable)->format('y');
         $code = '';
         $max = strlen(self::ALPHABET) - 1;
 

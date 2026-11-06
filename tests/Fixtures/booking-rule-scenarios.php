@@ -65,7 +65,7 @@ return [
     },
 
     'dispatch: a valid driver and vehicle can take the job' => function () use ($t, $goodDriver, $goodVehicle): array {
-        $r = (new DispatchCheck())->evaluate($t('2026-11-21 14:30'), 70, 2, 2, $goodDriver, $goodVehicle, []);
+        $r = (new DispatchCheck)->evaluate($t('2026-11-21 14:30'), 70, 2, 2, $goodDriver, $goodVehicle, []);
 
         return [[$r->canAssign(), true], [$r->warnings, []]];
     },
@@ -73,7 +73,7 @@ return [
     'dispatch: expired licence blocks the assignment' => function () use ($t, $goodDriver, $goodVehicle): array {
         $driver = $goodDriver;
         $driver['document_expiries']['Private hire driver licence'] = '2026-11-01';
-        $r = (new DispatchCheck())->evaluate($t('2026-11-21 14:30'), 70, 2, 2, $driver, $goodVehicle, []);
+        $r = (new DispatchCheck)->evaluate($t('2026-11-21 14:30'), 70, 2, 2, $driver, $goodVehicle, []);
 
         return [[$r->canAssign(), false], [$r->blocking, ["The driver's Private hire driver licence expired on 2026-11-01."]]];
     },
@@ -81,7 +81,7 @@ return [
     'dispatch: document expiring within 30 days is a warning' => function () use ($t, $goodDriver, $goodVehicle): array {
         $vehicle = $goodVehicle;
         $vehicle['document_expiries']['MOT certificate'] = '2026-12-05';
-        $r = (new DispatchCheck())->evaluate($t('2026-11-21 14:30'), 70, 2, 2, $goodDriver, $vehicle, []);
+        $r = (new DispatchCheck)->evaluate($t('2026-11-21 14:30'), 70, 2, 2, $goodDriver, $vehicle, []);
 
         return [[$r->canAssign(), true], [$r->warnings, ["The vehicle's MOT certificate expires on 2026-12-05."]]];
     },
@@ -98,13 +98,13 @@ return [
     },
 
     'dispatch: too many passengers for the vehicle is blocking, extra luggage is a warning' => function () use ($t, $goodDriver, $goodVehicle): array {
-        $r = (new DispatchCheck())->evaluate($t('2026-11-21 14:30'), 60, 4, 3, $goodDriver, $goodVehicle, []);
+        $r = (new DispatchCheck)->evaluate($t('2026-11-21 14:30'), 60, 4, 3, $goodDriver, $goodVehicle, []);
 
         return [[$r->canAssign(), false], [count($r->warnings), 1]];
     },
 
     'commission: most specific rule wins' => function (): array {
-        $calc = new CommissionCalculator();
+        $calc = new CommissionCalculator;
         $rules = [
             ['route_id' => null, 'service_type' => null, 'kind' => 'percent', 'value' => 800],
             ['route_id' => 100, 'service_type' => null, 'kind' => 'fixed', 'value' => 1000],

@@ -27,8 +27,7 @@ final readonly class RefundBooking
     public function __construct(
         private PaymentGateway $gateway,
         private TransitionBooking $transition,
-    ) {
-    }
+    ) {}
 
     public function handle(Booking $booking, int $amountPence, string $reason, ?Model $actor = null): Payment
     {

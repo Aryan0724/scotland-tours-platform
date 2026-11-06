@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Domain\Content\Models\Page;
 use App\Filament\Cms\PageResource;
 use App\Http\Middleware\EnsurePageIsPublished;

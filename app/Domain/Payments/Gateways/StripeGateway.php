@@ -25,8 +25,7 @@ final readonly class StripeGateway implements PaymentGateway
         private LoggerInterface $logger,
         private string $webhookSecret,
         private string $successUrl,
-    ) {
-    }
+    ) {}
 
     public function createPaymentIntent(Booking $booking, int $amountPence): GatewayResult
     {

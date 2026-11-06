@@ -10,6 +10,5 @@ final readonly class DistanceRate
         public int $perMilePence,
         public int $minimumFarePence,
         public int $startingFeePence = 0,
-    ) {
-    }
+    ) {}
 }

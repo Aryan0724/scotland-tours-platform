@@ -27,9 +27,8 @@ final readonly class GoogleRoutesDistanceCalculator implements DistanceCalculato
         private Cache $cache,
         private LoggerInterface $logger,
         private ?string $apiKey,
-        private HaversineDistanceCalculator $fallback = new HaversineDistanceCalculator(),
-    ) {
-    }
+        private HaversineDistanceCalculator $fallback = new HaversineDistanceCalculator,
+    ) {}
 
     public function between(Place $from, Place $to, \DateTimeImmutable $departAt): ?Leg
     {

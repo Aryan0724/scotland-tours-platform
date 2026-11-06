@@ -16,8 +16,7 @@ final readonly class DispatchCheck
 {
     public function __construct(
         private int $bufferMinutes = 30,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array{status: string, document_expiries: array<string, ?string>}  $driver  expiries as Y-m-d keyed by document label

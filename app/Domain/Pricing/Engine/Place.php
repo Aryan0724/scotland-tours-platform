@@ -20,8 +20,7 @@ final readonly class Place
         public ?int $zoneId = null,
         public ?float $latitude = null,
         public ?float $longitude = null,
-    ) {
-    }
+    ) {}
 
     public static function location(int $locationId, string $label, PlaceKind $kind, ?int $zoneId = null, ?float $lat = null, ?float $lng = null): self
     {

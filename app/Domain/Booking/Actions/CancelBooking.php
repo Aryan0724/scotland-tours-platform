@@ -27,8 +27,7 @@ final readonly class CancelBooking
         private TransitionBooking $transition,
         private CancellationSettings $settings,
         private RefundBooking $refunds,
-    ) {
-    }
+    ) {}
 
     public function preview(Booking $booking): CancellationOutcome
     {

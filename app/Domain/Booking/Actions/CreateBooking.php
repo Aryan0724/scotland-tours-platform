@@ -39,8 +39,7 @@ final readonly class CreateBooking
         private QuoteJourney $quoteJourney,
         private FindOrCreateCustomer $customers,
         private BookingSettings $settings,
-    ) {
-    }
+    ) {}
 
     public function handle(BookingData $data, ?User $staff = null): Booking
     {

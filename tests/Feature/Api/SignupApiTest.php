@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Testing\TestResponse;
 
 use function Tests\Feature\seedPlatform;
 
@@ -18,7 +19,7 @@ beforeEach(function (): void {
     seedPlatform();
     Notification::fake();
     Http::fake(); // the password breach check
-    $this->sms = app(SmsManager::class)->fake(new LogSms());
+    $this->sms = app(SmsManager::class)->fake(new LogSms);
 });
 
 /** Codes are stored hashed, so tests read them from what was sent. */
@@ -38,7 +39,7 @@ function emailCode(string $email): string
     return (string) $code;
 }
 
-function registerCustomer(array $overrides = []): Illuminate\Testing\TestResponse
+function registerCustomer(array $overrides = []): TestResponse
 {
     return test()->postJson('/api/v1/auth/register', array_merge([
         'name' => 'Sarah Mitchell', 'email' => 'sarah@example.com',

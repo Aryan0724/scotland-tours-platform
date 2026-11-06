@@ -9,9 +9,9 @@ use App\Domain\Content\Models\Review;
 use App\Http\Controllers\Controller;
 use App\Support\Site\RichText;
 use App\Support\Site\SiteData;
-use Z3d0X\FilamentFabricator\Services\PageRoutesService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Z3d0X\FilamentFabricator\Services\PageRoutesService;
 
 /** Landing pages, reviews and legal text for the website. Read-only and cacheable. */
 final class ContentController extends Controller

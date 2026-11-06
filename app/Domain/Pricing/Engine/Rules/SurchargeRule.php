@@ -15,6 +15,5 @@ final readonly class SurchargeRule
         public AdjustmentKind $kind,
         public int $value,
         public bool $stackable = false,
-    ) {
-    }
+    ) {}
 }

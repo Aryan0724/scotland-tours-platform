@@ -12,8 +12,7 @@ final readonly class FareLine
         public string $label,
         public Money $amount,
         public ?string $reference = null,
-    ) {
-    }
+    ) {}
 
     /** @return array{type: string, label: string, amount_pence: int, reference: ?string} */
     public function toArray(): array

@@ -16,9 +16,7 @@ use JsonSerializable;
  */
 final readonly class Money implements JsonSerializable
 {
-    private function __construct(public int $pence)
-    {
-    }
+    private function __construct(public int $pence) {}
 
     public static function pence(int $pence): self
     {

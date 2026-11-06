@@ -16,8 +16,7 @@ final readonly class HaversineDistanceCalculator implements DistanceCalculator
         private float $roadFactor = 1.3,
         private float $averageMph = 40.0,
         private int $bufferMinutes = 8,
-    ) {
-    }
+    ) {}
 
     public function between(Place $from, Place $to, \DateTimeImmutable $departAt): ?Leg
     {

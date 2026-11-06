@@ -25,8 +25,7 @@ final readonly class AssignDriver
     public function __construct(
         private TransitionBooking $transition,
         private BookingSettings $settings,
-    ) {
-    }
+    ) {}
 
     /** Run the dispatch checks without assigning, for the dispatch screen. */
     public function check(Booking $booking, Driver $driver, ?Vehicle $vehicle = null): DispatchResult
