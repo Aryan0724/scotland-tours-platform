@@ -113,6 +113,26 @@ sends `TemplatedNotification`s. Wording lives in `message_templates`, edited in 
 with `{{placeholders}}` filled by `TemplateRenderer`. All notifications are queued and sent
 after the database commit. `MessageCatalogue` lists every message key.
 
+## Chats and tickets (`app/Domain/Helpdesk`)
+
+- **Chats** use musonza/chat for conversations, participants, messages and read receipts.
+  Each conversation is wrapped in a `ChatThread`: a **trip chat** (customer and driver of
+  one booking) or a **support chat** (a customer or a driver with the office, optionally
+  about a booking). Customers and drivers take part as themselves, so a guest with a manage
+  token can chat too; staff join the conversation the first time they write.
+- `SendChatMessage` holds the rules. Trip chats are open from driver acceptance until a
+  few hours after drop-off (`TripChatWindow`). Access always follows the booking, so a
+  driver taken off a job loses the chat at once. A support chat waits for the office until
+  staff reply. An unread message is followed by a text (`RemindUnreadChat`).
+- New messages go out over Reverb (`ChatMessageSent`) on `helpdesk.thread.{id}` and
+  `helpdesk.inbox`. Admin › Chats lists them (waiting for us, mine, trip chats) and refreshes
+  every 5 seconds.
+- **Tickets** use coderflex/laravel-ticket (open, closed, archived; resolved; priority;
+  assignment), stored in `helpdesk_*` tables. They are linked to the customer, driver,
+  booking and chat they came from. Raised in the apps, from a chat, or by staff. Replies are
+  emailed; internal notes stay in Admin › Tickets. Every change is in the activity log.
+- Permissions: see chats and tickets, reply and add notes, assign, close and reopen.
+
 ## Security
 
 - Staff sign in to `/admin` only; app users get Sanctum tokens with a `driver` or `customer`

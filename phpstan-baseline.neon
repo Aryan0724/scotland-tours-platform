@@ -1267,12 +1267,6 @@ parameters:
 			path: database/seeders/ContentSeeder.php
 
 		-
-			message: '#^Offset ''name'' on array\{name\: ''Booking cancelled'', audience\: ''Customer'', when\: ''When a booking is…''\}\|array\{name\: ''Booking changed'', audience\: ''Customer'', when\: ''When a change to…''\}\|array\{name\: ''Booking confirmation'', audience\: ''Customer'', when\: ''When a booking is…''\}\|array\{name\: ''Document expiring'', audience\: ''Driver'', when\: ''30 and 7 days…''\}\|array\{name\: ''Driver arrived'', audience\: ''Customer'', when\: ''When the driver…''\}\|array\{name\: ''Driver details'', audience\: ''Customer'', when\: ''When a driver is…''\}\|array\{name\: ''Driver on the way'', audience\: ''Customer'', when\: ''When the driver…''\}\|array\{name\: ''Job changed'', audience\: ''Driver'', when\: ''When an assigned…''\}\|array\{name\: ''Job removed'', audience\: ''Driver'', when\: ''When a trip is…''\}\|array\{name\: ''New job'', audience\: ''Driver'', when\: ''When a trip is…''\}\|array\{name\: ''Payment link'', audience\: ''Customer'', when\: ''When staff send a…''\}\|array\{name\: ''Payment receipt'', audience\: ''Customer'', when\: ''When a booking is…''\}\|array\{name\: ''Refund issued'', audience\: ''Customer'', when\: ''When a refund is…''\}\|array\{name\: ''Review request'', audience\: ''Customer'', when\: ''Two hours after a…''\}\|array\{name\: ''Trip reminder'', audience\: ''Customer'', when\: ''Before pick\-up, at…''\} on left side of \?\? always exists and is not nullable\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: database/seeders/MessageTemplateSeeder.php
-
-		-
 			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
 			identifier: larastan.noEnvCallsOutsideOfConfig
 			count: 3

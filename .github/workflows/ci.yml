@@ -47,7 +47,16 @@ jobs:
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G --error-format=github
 
       - name: Tests (Pest)
+        shell: bash
         run: |
           cp .env.example .env
           php artisan key:generate
-          vendor/bin/pest --parallel
+          set +e
+          vendor/bin/pest --parallel --colors=never 2>&1 | tee pest.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            # Show the failures on the pull request itself (annotations), not only in the log.
+            msg=$(grep -v '^\s*$' pest.log | tail -c 60000 | sed 's/%/%25/g; s/\r/%0D/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Pest failures::${msg}"
+          fi
+          exit "$status"

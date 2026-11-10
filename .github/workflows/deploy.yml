@@ -7,6 +7,9 @@ name: Deploy
 #   PROD_SSH_HOST  PROD_SSH_USER  PROD_SSH_KEY  PROD_APP_PATH  PROD_APP_URL  (PROD_SSH_PORT)
 #   DEV_SSH_HOST   DEV_SSH_USER   DEV_SSH_KEY   DEV_APP_PATH   DEV_APP_URL   (DEV_SSH_PORT)
 #
+# Servers can instead pull their code (see the release job and scripts/server-pull-deploy.sh),
+# which needs no SSH secrets in GitHub: the current Oracle server works this way.
+#
 # An environment whose *_SSH_HOST is not set is skipped, so develop deploys start working as
 # soon as a development server exists. Each server keeps its own .env (APP_ENV, database,
 # keys); deploys never touch it.
@@ -23,6 +26,24 @@ concurrency:
 jobs:
   checks:
     uses: ./.github/workflows/ci.yml
+
+  # Pull deploys: a server that pulls its own code (scripts/server-pull-deploy.sh on a timer)
+  # follows release/production (from main) or release/development (from develop). The branch
+  # only moves here, after CI has passed, so a server never pulls untested code.
+  release:
+    needs: checks
+    if: github.ref_name == 'main' || github.ref_name == 'develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the release branch to this commit
+        run: |
+          branch=release/${{ github.ref_name == 'main' && 'production' || 'development' }}
+          git push --force origin "HEAD:refs/heads/${branch}"
+          echo "::notice title=Released::${branch} is now ${GITHUB_SHA::7}. Servers that pull deploy it within a minute."
 
   deploy:
     needs: checks

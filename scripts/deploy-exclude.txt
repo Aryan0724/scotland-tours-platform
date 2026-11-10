@@ -12,6 +12,9 @@ public/css/filament/
 public/js/filament/
 public/fonts/filament/
 public/vendor/
+public/js/
+public/css/
+bootstrap/cache/filament/
 tests/
 docs/
 *.log

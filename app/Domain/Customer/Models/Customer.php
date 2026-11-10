@@ -17,10 +17,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
+use Musonza\Chat\Traits\Messageable;
 
 class Customer extends Model
 {
-    use HasFactory, LogsChanges, Notifiable, SoftDeletes;
+    use HasFactory, LogsChanges, Messageable, Notifiable, SoftDeletes;
 
     /** @var list<string> */
     protected $fillable = [

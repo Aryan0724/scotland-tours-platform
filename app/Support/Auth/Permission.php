@@ -90,6 +90,12 @@ final class Permission
 
     public const DriverApp = 'driver_app.use';
 
+    public const HelpdeskView = 'helpdesk.view'; // chats inbox and tickets
+
+    public const HelpdeskReply = 'helpdesk.reply'; // reply, add notes, raise tickets
+
+    public const HelpdeskManage = 'helpdesk.manage'; // assign, close and reopen chats and tickets
+
     /** @return list<string> */
     public static function all(): array
     {
@@ -114,6 +120,7 @@ final class Permission
             'settings' => 'Settings',
             'activity_log' => 'Activity log',
             'data' => 'Data exports',
+            'helpdesk' => 'Chats and tickets',
             default => 'Other',
         };
     }
@@ -132,6 +139,9 @@ final class Permission
             self::DriverApp => 'Use the driver app',
             self::FleetPayView => 'See driver pay and ledger',
             self::FleetPayManage => 'Set driver pay, approve earnings and record payouts',
+            self::HelpdeskView => 'See chats and tickets',
+            self::HelpdeskReply => 'Reply to chats and tickets, add notes',
+            self::HelpdeskManage => 'Assign, close and reopen chats and tickets',
             default => ucfirst(str_replace('_', ' ', explode('.', $permission)[1] ?? $permission)),
         };
     }

@@ -3,7 +3,7 @@
 | Branch | Environment | Gets there by | Deploys to |
 | --- | --- | --- | --- |
 | `develop` | development | approved pull request | the development server (once `DEV_*` secrets exist) |
-| `main` | production | approved pull request from `develop` (or `hotfix/*`) | the production server (the current Oracle server) |
+| `main` | production | approved pull request from `develop` (or `hotfix/*`) | the production server (the current Oracle server, by pull deploy) |
 
 Work happens on feature branches (`feature/...`) opened as pull requests into `develop`. A
 release is a pull request from `develop` into `main`.
@@ -24,6 +24,27 @@ approvals for private repos, so the rules live in the workflows:
   (composer install, migrations, seeders for new permissions and messages, caches, restart of
   Horizon and Reverb) and checks `/up`. If a step fails the site is brought back up.
 - Please do not push straight to `main`: it deploys immediately (after CI) without review.
+
+## Pull deploys (the current Oracle server)
+The Oracle server pulls its own code, so GitHub holds no key to it:
+
+- The server has a read-only **deploy key** for this repository (`~ubuntu/.ssh/github_deploy`,
+  listed in Settings › Deploy keys) and a clone in `/opt/scotland-tours/src`.
+- After CI passes on `main`, the deploy workflow's **release** job moves the branch
+  `release/production` to that commit (`develop` moves `release/development`).
+- A systemd timer (`scotland-tours-deploy.timer`, every minute) runs
+  `scripts/server-pull-deploy.sh`. When the release branch has moved it puts the site in
+  maintenance mode, copies the code into `/var/www/scotland-tours` with the same exclude list,
+  runs `scripts/deploy.sh`, writes `REVISION` and checks `/up`. A failed deploy brings the site
+  back up and is retried on the next run.
+- Logs: `journalctl -u scotland-tours-deploy -n 100`. Deploy now: `sudo systemctl start scotland-tours-deploy`.
+  Pause deploys: `sudo systemctl stop scotland-tours-deploy.timer`.
+- Set up on a new server: add a deploy key, clone into `/opt/scotland-tours/src`, then
+  `bash scripts/install-pull-deploy.sh production https://your-domain`.
+- `.github/workflows/server-diff.yml` compares a server with GitHub without changing anything
+  (needs the SSH secrets below); on this server the same check is
+  `sudo rsync -rlcn --delete -i --exclude-from=src/scripts/deploy-exclude.txt src/ /var/www/scotland-tours/`
+  from `/opt/scotland-tours`.
 
 ## Repository secrets (Settings › Secrets and variables › Actions)
 One set per environment. An environment without `*_SSH_HOST` is skipped.
