@@ -32,4 +32,10 @@ enum TicketPriority: string implements HasColor, HasLabel
             self::High => 'danger',
         };
     }
+
+    /** Form fields give back either the enum (Filament enum options) or its value. */
+    public static function of(self|string $value): self
+    {
+        return $value instanceof self ? $value : self::from($value);
+    }
 }
