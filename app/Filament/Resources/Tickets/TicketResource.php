@@ -38,6 +38,7 @@ use Filament\Infolists\Components\ViewEntry;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -106,7 +107,18 @@ class TicketResource extends Resource
                         ->where('reference', 'like', '%'.strtoupper($search).'%')
                         ->latest('id')->limit(20)->pluck('reference', 'id')->all())
                     ->getOptionLabelUsing(fn ($value): ?string => Booking::query()->whereKey($value)->value('reference'))
-                    ->helperText('The customer and driver are filled in from the booking.'),
+                    ->live()
+                    ->afterStateUpdated(function (?string $state, Set $set): void {
+                        // Pick the customer and driver from the chosen booking so staff see and can adjust them.
+                        $booking = filled($state)
+                            ? Booking::query()->select(['id', 'customer_id', 'driver_id'])->find($state)
+                            : null;
+                        if ($booking !== null) {
+                            $set('customer_id', $booking->customer_id);
+                            $set('driver_id', $booking->driver_id);
+                        }
+                    })
+                    ->helperText('Picks the customer and driver from the booking; you can still change them.'),
                 Select::make('customer_id')->label('Customer')
                     ->searchable()
                     ->getSearchResultsUsing(fn (string $search): array => Customer::query()
