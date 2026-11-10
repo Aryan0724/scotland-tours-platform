@@ -128,9 +128,9 @@ class ChatThread extends Model
     public function title(): string
     {
         return match ($this->kind) {
-            ThreadKind::Trip => 'Trip '.($this->booking?->reference ?? ''),
-            ThreadKind::CustomerSupport => $this->customer?->name ?? 'Customer',
-            ThreadKind::DriverSupport => ($this->driver?->name ?? 'Driver').' (driver)',
+            ThreadKind::Trip => 'Trip '.($this->booking->reference ?? ''),
+            ThreadKind::CustomerSupport => $this->customer->name ?? 'Customer',
+            ThreadKind::DriverSupport => ($this->driver->name ?? 'Driver').' (driver)',
         };
     }
 

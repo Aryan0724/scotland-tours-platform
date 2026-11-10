@@ -145,13 +145,13 @@ class ChatInbox extends Page
 
         return Message::query()
             ->where('conversation_id', $thread->conversation_id)
-            ->with('participation.messageable')
+            ->with(Participants::authorRelations())
             ->orderByDesc('id')
             ->limit(200)
             ->get()
             ->reverse()
             ->map(function (Message $m) use ($me): array {
-                $author = $m->participation?->messageable;
+                $author = Participants::authorOf($m);
 
                 return [
                     'id' => (int) $m->getKey(),
@@ -194,7 +194,7 @@ class ChatInbox extends Page
                 'url' => BookingResource::getUrl('view', ['record' => $thread->booking]),
             ];
         }
-        $facts[] = ['label' => 'Assigned to', 'value' => $thread->assignee?->name ?? 'Nobody', 'url' => null];
+        $facts[] = ['label' => 'Assigned to', 'value' => $thread->assignee->name ?? 'Nobody', 'url' => null];
         foreach ($thread->tickets as $ticket) {
             $facts[] = ['label' => 'Ticket', 'value' => $ticket->reference.' · '.$ticket->status->getLabel(), 'url' => TicketResource::getUrl('view', ['record' => $ticket])];
         }

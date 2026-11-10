@@ -12,6 +12,8 @@ use App\Domain\Helpdesk\Models\ChatThread;
 use App\Models\User;
 use App\Support\Auth\Role;
 use Illuminate\Database\Eloquent\Model;
+use Musonza\Chat\Models\Message;
+use Musonza\Chat\Models\Participation;
 
 /**
  * Who takes part in chats. Customers and drivers join as themselves (a guest customer has no
@@ -19,6 +21,29 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class Participants
 {
+    /**
+     * Eager-load these on chat messages to know who wrote each one.
+     *
+     * @return list<string>
+     */
+    public static function authorRelations(): array
+    {
+        return ['participation.messageable'];
+    }
+
+    /** Who wrote a chat message (musonza/chat): a customer, a driver or a staff user; null if they have left. */
+    public static function authorOf(Message $message): ?Model
+    {
+        $participation = $message->relationLoaded('participation') ? $message->getRelation('participation') : $message->participation()->first();
+        if (! $participation instanceof Participation) {
+            return null;
+        }
+
+        $author = $participation->relationLoaded('messageable') ? $participation->getRelation('messageable') : $participation->messageable()->first();
+
+        return $author instanceof Model ? $author : null;
+    }
+
     public static function partyOf(Model $participant): Party
     {
         return match (true) {

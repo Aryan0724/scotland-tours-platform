@@ -138,7 +138,7 @@ class TicketResource extends Resource
                 TextEntry::make('priority')->badge(),
                 TextEntry::make('category.name')->label('Category')->placeholder('-'),
                 TextEntry::make('source')->label('Raised by')->badge()
-                    ->helperText(fn (Ticket $r): ?string => $r->user?->name),
+                    ->helperText(fn (Ticket $r): ?string => $r->user?->getAttribute('name')),
                 TextEntry::make('assignedToUser.name')->label('Assigned to')->placeholder('Nobody'),
                 TextEntry::make('booking.reference')->label('Booking')->placeholder('-')
                     ->url(fn (Ticket $r): ?string => $r->booking_id ? BookingResource::getUrl('view', ['record' => $r->booking_id]) : null),

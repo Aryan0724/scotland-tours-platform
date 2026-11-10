@@ -167,7 +167,7 @@ final class ChatController extends Controller
             return response()->json(['message' => $e->getMessage()], 409);
         }
 
-        $message->load('participation.messageable');
+        $message->load(Participants::authorRelations());
 
         return response()->json(['message' => $this->presenter->messages([$message], $sender)[0]], 201);
     }

@@ -74,7 +74,7 @@ final class ChatPresenter
     public function messages(iterable $messages, Model $viewer): array
     {
         return collect($messages)->map(function (Message $m) use ($viewer): array {
-            $author = $m->participation?->messageable;
+            $author = Participants::authorOf($m);
 
             return [
                 'id' => (int) $m->getKey(),
@@ -152,7 +152,7 @@ final class ChatPresenter
         $rows = Message::query()
             ->where('conversation_id', $thread->conversation_id)
             ->when($beforeId !== null, fn ($q) => $q->where('id', '<', $beforeId))
-            ->with('participation.messageable')
+            ->with(Participants::authorRelations())
             ->orderByDesc('id')
             ->limit($perPage + 1)
             ->get();

@@ -52,7 +52,7 @@ final class RaiseTicket
         }
 
         // Fill in who it is about from the booking or chat when not given.
-        $customer ??= $thread?->customer ?? $booking?->customer;
+        $customer ??= $thread->customer ?? $booking->customer ?? null;
         $driver ??= $source === Party::Driver ? $raisedBy->driver : null;
         $booking ??= $thread?->booking;
 
