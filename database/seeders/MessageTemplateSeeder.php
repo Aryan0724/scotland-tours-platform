@@ -92,7 +92,7 @@ final class MessageTemplateSeeder extends Seeder
     public function run(): void
     {
         foreach (self::TEMPLATES as $key => [$subject, $body, $sms]) {
-            $name = MessageCatalogue::MESSAGES[$key]['name'] ?? $key;
+            $name = MessageCatalogue::name($key);
             $offset = $key === 'trip_reminder' ? 1440 : null;
 
             if ($body !== null) {
