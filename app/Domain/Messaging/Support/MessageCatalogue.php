@@ -28,6 +28,9 @@ final class MessageCatalogue
         'driver_job_changed' => ['name' => 'Job changed', 'audience' => 'Driver', 'when' => 'When an assigned trip changes.'],
         'driver_job_removed' => ['name' => 'Job removed', 'audience' => 'Driver', 'when' => 'When a trip is unassigned or cancelled.'],
         'document_expiring' => ['name' => 'Document expiring', 'audience' => 'Driver', 'when' => '30 and 7 days before a licence, insurance or MOT expires.'],
+        'chat_unread' => ['name' => 'Unread chat message', 'audience' => 'Customer or driver', 'when' => 'A few minutes after a chat message they have not read (text only).'],
+        'ticket_received' => ['name' => 'Ticket received', 'audience' => 'Customer', 'when' => 'When a customer reports an issue in the app.'],
+        'ticket_reply' => ['name' => 'Ticket reply', 'audience' => 'Customer or driver', 'when' => 'When staff reply to their ticket (not internal notes).'],
     ];
 
     /** @return array<string, string> */

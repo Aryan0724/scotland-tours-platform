@@ -20,7 +20,7 @@ final readonly class TemplateRenderer
         'customer_name', 'reference', 'pickup_at', 'pickup_date', 'pickup_time', 'pickup', 'dropoff', 'vehicle',
         'passengers', 'flight', 'total', 'refund_amount', 'driver_name', 'driver_phone', 'vehicle_description',
         'vehicle_plate', 'manage_url', 'payment_url', 'review_url', 'business_name', 'business_phone', 'free_waiting_minutes',
-        'document', 'expires_on',
+        'document', 'expires_on', 'chat_from', 'ticket_reference', 'ticket_title', 'ticket_reply',
     ];
 
     public function __construct(private BusinessSettings $business) {}

@@ -21,6 +21,7 @@ final class DatabaseSeeder extends Seeder
             CatalogueSeeder::class,
             PricingSeeder::class,
             MessageTemplateSeeder::class,
+            HelpdeskSeeder::class,
             ContentSeeder::class,
         ]);
 

@@ -20,6 +20,7 @@ fi
 php artisan migrate --force
 php artisan db:seed --class=RolesAndPermissionsSeeder --force   # adds any new permissions
 php artisan db:seed --class=MessageTemplateSeeder --force       # adds new message types only
+php artisan db:seed --class=HelpdeskSeeder --force              # adds missing ticket categories
 php artisan filament:assets
 php artisan storage:link || true
 php artisan optimize:clear

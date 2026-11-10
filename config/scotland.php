@@ -20,6 +20,16 @@ return [
 
     // Operations centre: drivers' last known position and status, kept in Redis (the cache
     // store below) rather than the database, and pushed live to the map over Reverb.
+    // Chats and support tickets (app/Domain/Helpdesk).
+    'helpdesk' => [
+        // Customer and driver can message each other from when the driver accepts the job
+        // until this many hours after drop-off. The office can read and reply at any time.
+        'trip_chat_hours_after_completion' => (int) env('TRIP_CHAT_HOURS_AFTER', 6),
+        // An unread chat message is followed by a text after this many minutes (0 = never).
+        'unread_sms_after_minutes' => (int) env('CHAT_UNREAD_SMS_AFTER', 10),
+        'message_max_length' => 2000,
+    ],
+
     'operations' => [
         'presence_store' => env('PRESENCE_CACHE_STORE'), // null = the default cache store
         'stale_after_seconds' => (int) env('PRESENCE_STALE_AFTER', 180),

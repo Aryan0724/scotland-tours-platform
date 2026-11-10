@@ -15,7 +15,7 @@ use Illuminate\Database\Seeder;
  */
 final class MessageTemplateSeeder extends Seeder
 {
-    /** key => [email subject, email body, sms body or null] */
+    /** key => [email subject or null, email body or null (no email), sms body or null (no text)] */
     private const TEMPLATES = [
         'booking_confirmed' => [
             'Booking confirmed: {{reference}}',
@@ -72,12 +72,27 @@ final class MessageTemplateSeeder extends Seeder
             "Hello,\n\nYour {{document}} expires on {{expires_on}}. Please send us the renewed document so we can keep giving you trips.",
             '{{business_name}}: your {{document}} expires {{expires_on}}. Please send the renewal to the office.',
         ],
+        'chat_unread' => [
+            null,
+            null,
+            '{{business_name}}: you have a new message from {{chat_from}}. Open the {{business_name}} app to read it.',
+        ],
+        'ticket_received' => [
+            'We have your message: {{ticket_reference}}',
+            "Hello {{customer_name}},\n\nThank you for getting in touch. We have logged \"{{ticket_title}}\" as {{ticket_reference}} and will reply as soon as we can.\n\nYou can follow it in the {{business_name}} app under Account, Help.",
+            null,
+        ],
+        'ticket_reply' => [
+            'Reply about {{ticket_reference}}',
+            "Hello {{customer_name}},\n\nWe have replied about \"{{ticket_title}}\" ({{ticket_reference}}):\n\n{{ticket_reply}}\n\nYou can reply in the {{business_name}} app.",
+            '{{business_name}}: we have replied about {{ticket_reference}}. Open the app to read it.',
+        ],
     ];
 
     public function run(): void
     {
         foreach (self::TEMPLATES as $key => [$subject, $body, $sms]) {
-            $name = MessageCatalogue::MESSAGES[$key]['name'] ?? $key;
+            $name = MessageCatalogue::name($key);
             $offset = $key === 'trip_reminder' ? 1440 : null;
 
             if ($body !== null) {

@@ -65,6 +65,7 @@ enum Role: string
                 Permission::ReportsFinancial, Permission::ReportsOperational,
                 Permission::ContentManage, Permission::MessagingManage,
                 Permission::ActivityLogView, Permission::DataExport,
+                Permission::HelpdeskView, Permission::HelpdeskReply, Permission::HelpdeskManage,
             ],
             self::BookingAgent => [
                 Permission::DashboardView,
@@ -73,6 +74,7 @@ enum Role: string
                 Permission::FleetView,
                 Permission::CustomersView, Permission::CustomersManage,
                 Permission::PartnersView,
+                Permission::HelpdeskView, Permission::HelpdeskReply,
             ],
             self::SalesExecutive => [
                 Permission::DashboardView,
@@ -87,6 +89,7 @@ enum Role: string
                 Permission::CustomersView, Permission::CustomersManage,
                 Permission::PartnersView,
                 Permission::CrmView, Permission::CrmViewAll,
+                Permission::HelpdeskView, Permission::HelpdeskReply, Permission::HelpdeskManage,
             ],
             self::Driver => [Permission::DriverApp],
             self::Customer => [],

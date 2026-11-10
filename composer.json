@@ -35,7 +35,9 @@
         "symfony/http-client": "^7.4|^8.0",
         "elegantly/laravel-invoices": "^6.1",
         "bavix/laravel-wallet": "^12.1",
-        "laravel/reverb": "^1.12"
+        "laravel/reverb": "^1.12",
+        "musonza/chat": "^6.15",
+        "coderflex/laravel-ticket": "^2.3"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -61,7 +63,8 @@
             "Tests\\": "tests/"
         },
         "files": [
-            "tests/Feature/Concerns.php"
+            "tests/Feature/Concerns.php",
+            "tests/Feature/Helpdesk/Fixtures.php"
         ]
     },
     "scripts": {

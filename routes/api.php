@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BookingController;
 use App\Http\Controllers\Api\V1\CatalogueController;
+use App\Http\Controllers\Api\V1\ChatController;
 use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\CustomerBookingController;
 use App\Http\Controllers\Api\V1\DriverAccountController;
@@ -13,6 +14,8 @@ use App\Http\Controllers\Api\V1\LeadController;
 use App\Http\Controllers\Api\V1\PlaceController;
 use App\Http\Controllers\Api\V1\QuoteController;
 use App\Http\Controllers\Api\V1\StripeWebhookController;
+use App\Http\Controllers\Api\V1\TicketController;
+use Illuminate\Broadcasting\BroadcastController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -59,6 +62,13 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('bookings/{reference}/change-requests', [BookingController::class, 'requestChange'])->name('bookings.change');
     });
 
+    // Trip chat with the driver, for the booking's customer: their app token or the X-Manage-Token.
+    Route::middleware('throttle:helpdesk')->group(function (): void {
+        Route::get('bookings/{reference}/chat', [ChatController::class, 'bookingShow'])->name('bookings.chat.show');
+        Route::post('bookings/{reference}/chat/messages', [ChatController::class, 'bookingSend'])->name('bookings.chat.send');
+        Route::post('bookings/{reference}/chat/read', [ChatController::class, 'bookingRead'])->name('bookings.chat.read');
+    });
+
     // Signed-in app users.
     Route::middleware(['auth:sanctum'])->group(function (): void {
         Route::delete('auth/token', [AuthController::class, 'logout'])->name('auth.logout');
@@ -69,6 +79,25 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::get('me/bookings', CustomerBookingController::class)->name('me.bookings');
         });
 
+        // Private Reverb channels (chats) for app tokens. Staff use the panel's /broadcasting/auth.
+        Route::match(['get', 'post'], 'broadcasting/auth', [BroadcastController::class, 'authenticate'])
+            ->middleware('throttle:helpdesk')->name('broadcasting.auth');
+
+        // Chats with the office and trip chats, and support tickets: customers and drivers.
+        Route::middleware(['ability:customer,driver', 'throttle:helpdesk'])->group(function (): void {
+            Route::get('me/chats', [ChatController::class, 'index'])->name('me.chats.index');
+            Route::post('me/chats', [ChatController::class, 'store'])->name('me.chats.store');
+            Route::get('me/chats/{thread}', [ChatController::class, 'show'])->whereNumber('thread')->name('me.chats.show');
+            Route::post('me/chats/{thread}/messages', [ChatController::class, 'send'])->whereNumber('thread')->name('me.chats.send');
+            Route::post('me/chats/{thread}/read', [ChatController::class, 'read'])->whereNumber('thread')->name('me.chats.read');
+
+            Route::get('me/tickets/categories', [TicketController::class, 'categories'])->name('me.tickets.categories');
+            Route::get('me/tickets', [TicketController::class, 'index'])->name('me.tickets.index');
+            Route::post('me/tickets', [TicketController::class, 'store'])->name('me.tickets.store');
+            Route::get('me/tickets/{reference}', [TicketController::class, 'show'])->name('me.tickets.show');
+            Route::post('me/tickets/{reference}/messages', [TicketController::class, 'reply'])->name('me.tickets.reply');
+        });
+
         Route::middleware(['abilities:driver', 'throttle:driver'])->prefix('driver')->name('driver.')->group(function (): void {
             Route::get('jobs', [DriverJobController::class, 'index'])->name('jobs.index');
             Route::get('jobs/history', [DriverJobController::class, 'history'])->name('jobs.history');
@@ -77,6 +106,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('jobs/{booking}/status', [DriverJobController::class, 'status'])->name('jobs.status');
             Route::post('location', [DriverAccountController::class, 'location'])->name('location');
             Route::get('earnings', [DriverAccountController::class, 'earnings'])->name('earnings');
+            Route::get('jobs/{booking}/chat', [ChatController::class, 'jobShow'])->name('jobs.chat.show');
+            Route::post('jobs/{booking}/chat/messages', [ChatController::class, 'jobSend'])->name('jobs.chat.send');
+            Route::post('jobs/{booking}/chat/read', [ChatController::class, 'jobRead'])->name('jobs.chat.read');
         });
     });
 
