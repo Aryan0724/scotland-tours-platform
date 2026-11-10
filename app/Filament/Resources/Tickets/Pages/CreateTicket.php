@@ -35,7 +35,7 @@ class CreateTicket extends CreateRecord
             booking: $booking,
             customer: filled($data['customer_id'] ?? null) ? Customer::query()->find($data['customer_id']) : null,
             driver: filled($data['driver_id'] ?? null) ? Driver::query()->find($data['driver_id']) : $booking?->driver,
-            priority: TicketPriority::from((string) $data['priority']),
+            priority: TicketPriority::of($data['priority']),
         );
     }
 

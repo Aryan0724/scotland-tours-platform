@@ -287,7 +287,7 @@ class ChatInbox extends Page
                     customer: $thread->customer,
                     driver: $thread->driver,
                     thread: $thread,
-                    priority: TicketPriority::from((string) $data['priority']),
+                    priority: TicketPriority::of($data['priority']),
                 );
 
                 Notification::make()->title("Ticket {$ticket->reference} raised")->success()

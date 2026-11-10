@@ -7,21 +7,21 @@
         .dark .inbox-col { background: rgb(255 255 255 / .03); border-color: rgb(255 255 255 / .1); }
         .inbox-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid rgb(0 0 0 / .08); }
         .inbox-tab { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgb(0 0 0 / .12); cursor: pointer; background: transparent; }
-        .inbox-tab.on { background: rgb(var(--primary-600)); color: white; border-color: transparent; }
+        .inbox-tab.on { background: var(--primary-600); color: white; border-color: transparent; }
         .inbox-list { overflow-y: auto; flex: 1; }
         .inbox-item { display: block; width: 100%; text-align: left; padding: 10px 12px; border-bottom: 1px solid rgb(0 0 0 / .06); cursor: pointer; background: transparent; }
         .inbox-item:hover { background: rgb(0 0 0 / .03); }
-        .inbox-item.on { background: rgb(var(--primary-50)); }
+        .inbox-item.on { background: var(--primary-50); }
         .dark .inbox-item.on { background: rgb(255 255 255 / .06); }
         .inbox-small { font-size: 12px; opacity: .7; }
         .inbox-head { padding: 12px 14px; border-bottom: 1px solid rgb(0 0 0 / .08); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .inbox-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
         .inbox-msg { max-width: 75%; padding: 8px 12px; border-radius: 12px; background: rgb(0 0 0 / .05); white-space: pre-wrap; overflow-wrap: anywhere; }
         .dark .inbox-msg { background: rgb(255 255 255 / .07); }
-        .inbox-msg.staff { align-self: flex-end; background: rgb(var(--primary-100)); }
-        .dark .inbox-msg.staff { background: rgb(var(--primary-900)); }
-        .inbox-msg.driver { border-left: 3px solid rgb(var(--warning-500)); }
-        .inbox-msg.customer { border-left: 3px solid rgb(var(--info-500)); }
+        .inbox-msg.staff { align-self: flex-end; background: var(--primary-100); }
+        .dark .inbox-msg.staff { background: var(--primary-900); }
+        .inbox-msg.driver { border-left: 3px solid var(--warning-500); }
+        .inbox-msg.customer { border-left: 3px solid var(--info-500); }
         .inbox-compose { border-top: 1px solid rgb(0 0 0 / .08); padding: 10px; display: flex; gap: 8px; align-items: flex-end; }
         .inbox-compose textarea { flex: 1; resize: vertical; min-height: 44px; max-height: 200px; border-radius: 8px; border: 1px solid rgb(0 0 0 / .15); padding: 8px 10px; font-size: 14px; background: transparent; }
         .inbox-side dl { padding: 12px 14px; display: grid; gap: 10px; }
