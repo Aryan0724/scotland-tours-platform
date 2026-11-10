@@ -1,0 +1,74 @@
+name: Compare server with GitHub
+
+# Shows what a deploy would change on a server: files that differ, files only in GitHub, and
+# files only on the server, using the same exclude list as the deploy (so .env, storage,
+# vendor and uploads are never compared). Changes nothing on the server (rsync --dry-run).
+# Run it from the Actions tab. Needs the *_SSH_* secrets (servers using pull deploys can run
+# the same rsync check themselves; see docs/DEPLOYMENT.md).
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Server to compare (production or development)
+        type: choice
+        options: [production, development]
+        default: production
+
+jobs:
+  compare:
+    name: compare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the server
+        id: target
+        env:
+          PROD_HOST: ${{ secrets.PROD_SSH_HOST }}
+          DEV_HOST: ${{ secrets.DEV_SSH_HOST }}
+        run: |
+          target='${{ inputs.target }}'; [ -z "$target" ] && target=production
+          if [ "$target" = production ]; then host="$PROD_HOST"; prefix=PROD; else host="$DEV_HOST"; prefix=DEV; fi
+          if [ -z "$host" ]; then echo "::warning title=Not connected::No ${prefix}_SSH_HOST secret yet, so there is nothing to compare."; fi
+          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+          echo "configured=$([ -n "$host" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up SSH
+        if: steps.target.outputs.configured == 'yes'
+        env:
+          SSH_KEY: ${{ steps.target.outputs.prefix == 'PROD' && secrets.PROD_SSH_KEY || secrets.DEV_SSH_KEY }}
+          SSH_HOST: ${{ steps.target.outputs.prefix == 'PROD' && secrets.PROD_SSH_HOST || secrets.DEV_SSH_HOST }}
+          SSH_PORT: ${{ steps.target.outputs.prefix == 'PROD' && secrets.PROD_SSH_PORT || secrets.DEV_SSH_PORT }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          ssh-keyscan -p "${SSH_PORT:-22}" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Compare (dry run)
+        if: steps.target.outputs.configured == 'yes'
+        env:
+          SSH_HOST: ${{ steps.target.outputs.prefix == 'PROD' && secrets.PROD_SSH_HOST || secrets.DEV_SSH_HOST }}
+          SSH_USER: ${{ steps.target.outputs.prefix == 'PROD' && secrets.PROD_SSH_USER || secrets.DEV_SSH_USER }}
+          SSH_PORT: ${{ steps.target.outputs.prefix == 'PROD' && secrets.PROD_SSH_PORT || secrets.DEV_SSH_PORT }}
+          APP_PATH: ${{ steps.target.outputs.prefix == 'PROD' && secrets.PROD_APP_PATH || secrets.DEV_APP_PATH }}
+        shell: bash
+        run: |
+          ssh_cmd="ssh -i ~/.ssh/deploy -p ${SSH_PORT:-22} -o BatchMode=yes"
+          $ssh_cmd "$SSH_USER@$SSH_HOST" "test -d '$APP_PATH' && echo connected: \$(hostname)"
+          rsync -rlcn --delete --itemize-changes --exclude-from=scripts/deploy-exclude.txt \
+            --rsync-path="sudo rsync" -e "$ssh_cmd" ./ "$SSH_USER@$SSH_HOST:$APP_PATH/" > diff.txt
+          changed=$(grep -c '^>f' diff.txt || true)
+          added=$(grep -c '^>f+++++++' diff.txt || true)
+          removed=$(grep -c '^\*deleting' diff.txt || true)
+          differ=$((changed - added))
+          {
+            echo "## Server vs GitHub ($(git rev-parse --short HEAD))"
+            echo "- Files that differ: $differ"
+            echo "- Only in GitHub (would be added): $added"
+            echo "- Only on the server (would be removed): $removed"
+            echo; echo '```'; grep -E '^(>f|\*deleting)' diff.txt | head -300; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          list=$(grep -E '^(>f|\*deleting)' diff.txt | head -200 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::notice title=Server vs GitHub: ${differ} differ, ${added} only in GitHub, ${removed} only on the server::${list:-No differences.}"
