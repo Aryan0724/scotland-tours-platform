@@ -228,7 +228,7 @@ class TicketResource extends Resource
             ->action(function (array $data, Ticket $record): void {
                 $manage = app(ManageTicket::class);
                 $manage->assign($record, filled($data['assigned_to']) ? User::query()->find($data['assigned_to']) : null);
-                $manage->prioritise($record, TicketPriority::from((string) $data['priority']));
+                $manage->prioritise($record, TicketPriority::of($data['priority']));
                 $manage->categorise($record, filled($data['category_id']) ? Category::query()->find($data['category_id']) : null);
                 Notification::make()->title('Ticket updated')->success()->send();
             });
