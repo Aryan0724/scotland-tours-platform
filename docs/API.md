@@ -110,6 +110,46 @@ Completing a pay-the-driver job records `collect_pence` as paid, collected by th
 It also puts the driver's pay for the trip on their ledger, awaiting approval, and takes the
 collected fare off their balance.
 
+## Chats and tickets
+
+Chats are text only. Each message is at most 2,000 characters. Names are first names only; no
+phone numbers or emails are ever included. Messages come oldest first, 50 at a time: send
+`?before=<message id>` for older ones (`has_more` says whether there are). `mine` is true for
+the caller's own messages; `from` is `customer`, `driver` or `staff`.
+
+**Trip chat** between a booking's customer and its driver. It opens when the driver accepts
+the job and closes 6 hours after drop-off (`TRIP_CHAT_HOURS_AFTER`). Outside that, `can_reply`
+is false with a `closed_reason`, and sending returns `409`. The office can read every trip chat
+and write in it at any time. A driver taken off the job loses the chat at once.
+
+| Who | Call | |
+| --- | --- | --- |
+| Customer (app token, or `X-Manage-Token` without an account) | `GET /bookings/{reference}/chat` | `{thread, messages, has_more}` |
+| | `POST /bookings/{reference}/chat/messages` `{body}` | `201 {message}` |
+| | `POST /bookings/{reference}/chat/read` | marks everything read |
+| Driver (`driver` ability) | `GET /driver/jobs/{id}/chat`, `POST .../chat/messages`, `POST .../chat/read` | the same, for the driver's own job |
+
+**Chats with the office** and **tickets** need an account (`customer` or `driver` ability):
+
+| Call | |
+| --- | --- |
+| `GET /me/chats` | the caller's trip chats and chats with the office, newest first, each with `unread` |
+| `POST /me/chats` `{body, booking_reference?}` | starts a chat with the office (or adds to the open one about the same booking): `201 {thread, messages}` |
+| `GET /me/chats/{id}`, `POST /me/chats/{id}/messages` `{body}`, `POST /me/chats/{id}/read` | read and reply; writing to a closed chat with the office reopens it |
+| `GET /me/tickets/categories` | `[{slug, name}]` for "What is this about?" |
+| `POST /me/tickets` `{category, title, description, booking_reference?, chat_id?}` | reports an issue: `201 {ticket}` with a reference like `TK-26-K7M4Q`; the customer gets an email |
+| `GET /me/tickets`, `GET /me/tickets/{reference}` | the caller's tickets with replies; internal notes are never included |
+| `POST /me/tickets/{reference}/messages` `{body}` | replies; a reply to a closed ticket reopens it, unless the office closed it for replies (`409`) |
+
+A ticket's `status.label` is "Waiting for us", "Waiting for you", "Resolved" or "Closed".
+Customers never see tickets a driver raised, and drivers never see tickets about them.
+
+**Live updates (Reverb).** Authorise private channels with the app token at
+`POST /broadcasting/auth` (under `/api/v1`). Listen on `private-helpdesk.thread.{id}` for
+`chat.message` events: `{thread_id, kind, booking_reference, message: {id, body, from,
+from_name, sent_at}}`. When an event arrives, fetch the chat again. A message nobody has read
+after 10 minutes is followed by a text to the customer or driver (`CHAT_UNREAD_SMS_AFTER`).
+
 ## Webhooks
 
 `POST /webhooks/stripe`: signature-checked with `STRIPE_WEBHOOK_SECRET`. Safe to retry.
@@ -117,4 +157,5 @@ collected fare off their balance.
 ## Rate limits
 
 Quotes and content: 30 a minute per IP (`API_QUOTE_RATE_LIMIT`). Bookings, enquiries and
-sign-in: 10 a minute. Lookups and manage calls: 10 a minute. Driver app: 120 a minute per user.
+sign-in: 10 a minute. Lookups and manage calls: 10 a minute. Driver app: 120 a minute per user. Chats and
+tickets: 60 a minute per account (per IP for guests).

@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Support\Auth\Role;
 use Database\Seeders\CatalogueSeeder;
 use Database\Seeders\ContentSeeder;
+use Database\Seeders\HelpdeskSeeder;
 use Database\Seeders\MessageTemplateSeeder;
 use Database\Seeders\PricingSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
@@ -15,7 +16,7 @@ use Database\Seeders\RolesAndPermissionsSeeder;
 /** Shared set-up for feature tests: the real catalogue and roles, as a fresh install has. */
 function seedPlatform(): void
 {
-    test()->seed([RolesAndPermissionsSeeder::class, CatalogueSeeder::class, PricingSeeder::class, MessageTemplateSeeder::class]);
+    test()->seed([RolesAndPermissionsSeeder::class, CatalogueSeeder::class, PricingSeeder::class, MessageTemplateSeeder::class, HelpdeskSeeder::class]);
 }
 
 /** The starter website pages and menus on top of the platform data. */

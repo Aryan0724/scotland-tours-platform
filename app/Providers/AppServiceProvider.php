@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Domain\Booking\Events\BookingCompleted;
+use App\Domain\Booking\Events\BookingStatusChanged;
+use App\Domain\Booking\Events\DriverAssigned;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\RouteFare;
@@ -22,6 +24,11 @@ use App\Domain\Fleet\Actions\RecordDriverEarning;
 use App\Domain\Fleet\Models\Document;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Fleet\Models\Vehicle;
+use App\Domain\Helpdesk\Actions\OpenTripThread;
+use App\Domain\Helpdesk\Enums\ThreadKind;
+use App\Domain\Helpdesk\Models\ChatThread;
+use App\Domain\Helpdesk\Models\Ticket;
+use App\Domain\Helpdesk\Rules\TripChatWindow;
 use App\Domain\Messaging\Listeners\BookingMessages;
 use App\Domain\Messaging\Listeners\LogMailNotifications;
 use App\Domain\Messaging\Models\MessageTemplate;
@@ -48,6 +55,7 @@ use App\Domain\Pricing\Models\Surcharge;
 use App\Models\User;
 use App\Policies\ActivityPolicy;
 use App\Policies\BookingPolicy;
+use App\Policies\ChatThreadPolicy;
 use App\Policies\ContentPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DocumentPolicy;
@@ -61,6 +69,7 @@ use App\Policies\PricingRecordPolicy;
 use App\Policies\PromoCodePolicy;
 use App\Policies\QuotationPolicy;
 use App\Policies\RolePolicy;
+use App\Policies\TicketPolicy;
 use App\Policies\UserPolicy;
 use App\Policies\VehiclePolicy;
 use App\Support\Auth\Permission;
@@ -71,6 +80,7 @@ use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Database\Eloquent\MassAssignmentException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\LazyLoadingViolationException;
@@ -94,6 +104,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton(PricingCache::class);
         $this->app->singleton(SmsManager::class); // provider is read from settings on each send
+        $this->app->bind(TripChatWindow::class, static fn (): TripChatWindow => new TripChatWindow((int) config('scotland.helpdesk.trip_chat_hours_after_completion')));
         $this->app->scoped(RateBook::class, EloquentRateBook::class);
         $this->app->singleton(DistanceCalculator::class, fn ($app): DistanceCalculator => new GoogleRoutesDistanceCalculator(
             $app->make(HttpFactory::class),
@@ -137,6 +148,13 @@ class AppServiceProvider extends ServiceProvider
                 throw new LazyLoadingViolationException($model, $relation);
             }
         });
+        // Same for attributes a mass assignment would drop: musonza/chat fills its participation
+        // rows with keys it does not list as fillable and relies on the relation to set them.
+        Model::handleDiscardedAttributeViolationUsing(static function (Model $model, array $keys): void {
+            if (str_starts_with($model::class, 'App\\')) {
+                throw new MassAssignmentException(sprintf('Add fillable property [%s] to allow mass assignment on [%s].', implode(', ', $keys), $model::class));
+            }
+        });
 
         // Stable morph names in the database instead of class names.
         Relation::enforceMorphMap([
@@ -166,6 +184,8 @@ class AppServiceProvider extends ServiceProvider
             'page' => Page::class,
             'invoice' => Invoice::class,
             'wallet' => WalletModel::class,
+            'chat_thread' => ChatThread::class,
+            'ticket' => Ticket::class,
         ]);
 
         // Factories live in database/factories with the model's short name.
@@ -200,6 +220,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Document::class, DocumentPolicy::class);
         Gate::policy(Quotation::class, QuotationPolicy::class);
         Gate::policy(Payment::class, PaymentPolicy::class);
+        Gate::policy(ChatThread::class, ChatThreadPolicy::class);
+        Gate::policy(Ticket::class, TicketPolicy::class);
 
         // Super Admin can do everything, including permissions added later.
         // Hard rules still apply to them: nothing is force-deleted, and staff accounts are
@@ -243,6 +265,16 @@ class AppServiceProvider extends ServiceProvider
             app(RecordDriverEarning::class)->handle($event->booking);
         });
 
+        // A trip chat follows the booking's driver: when the driver changes or is taken off the
+        // job, the chat's participants change too.
+        $syncTripChat = static function (DriverAssigned|BookingStatusChanged $event): void {
+            if (ChatThread::query()->where('kind', ThreadKind::Trip)->where('booking_id', $event->booking->id)->exists()) {
+                app(OpenTripThread::class)->handle($event->booking);
+            }
+        };
+        Event::listen(DriverAssigned::class, $syncTripChat);
+        Event::listen(BookingStatusChanged::class, $syncTripChat);
+
         // Customer emails about a booking or quotation go in the message log, like SMS.
         Event::listen(NotificationSent::class, [LogMailNotifications::class, 'sent']);
         Event::listen(NotificationFailed::class, [LogMailNotifications::class, 'failed']);
@@ -276,5 +308,7 @@ class AppServiceProvider extends ServiceProvider
         ]);
         RateLimiter::for('lookups', static fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
         RateLimiter::for('driver', static fn (Request $request) => Limit::perMinute(120)->by((string) $request->user()?->id));
+        // Chats and tickets: by account when signed in, otherwise by address (guests with a manage token).
+        RateLimiter::for('helpdesk', static fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id !== null ? 'user:'.$request->user()->id : 'ip:'.$request->ip()));
     }
 }

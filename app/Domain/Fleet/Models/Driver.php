@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Musonza\Chat\Traits\Messageable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -34,7 +35,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  */
 class Driver extends Model implements Confirmable, HasMedia, Wallet
 {
-    use CanConfirm, HasFactory, HasWallet, InteractsWithMedia, LogsChanges, Notifiable, SoftDeletes;
+    use CanConfirm, HasFactory, HasWallet, InteractsWithMedia, LogsChanges, Messageable, Notifiable, SoftDeletes;
 
     /** @var array<string, mixed> */
     protected $attributes = [
