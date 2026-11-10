@@ -56,6 +56,18 @@ it('creates a ticket from the admin form', function (): void {
         ->and($ticket->driver_id)->toBe($job->driver_id);
 });
 
+it('fills the customer and driver from the booking on the ticket form', function (): void {
+    $job = hdJob(hdDriver());
+    $this->actingAs(staff(Role::SupportStaff), 'web');
+
+    Livewire::test(CreateTicket::class)
+        ->set('data.booking_id', $job->id)
+        ->assertFormSet([
+            'customer_id' => $job->customer_id,
+            'driver_id' => $job->driver_id,
+        ]);
+});
+
 it('handles a ticket with the header buttons', function (): void {
     $job = hdJob(hdDriver());
     $customer = hdCustomerAccount($job);
