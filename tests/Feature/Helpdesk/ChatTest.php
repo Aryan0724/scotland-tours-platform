@@ -183,5 +183,6 @@ it('keeps staff without chat access out of chats', function (): void {
         ->toThrow(HelpdeskRuleViolation::class);
 
     $this->actingAs($sales, 'web')->get('/admin/chats')->assertForbidden();
+    $this->flushSession(); // a new sign-in, as Filament checks the session belongs to the user
     $this->actingAs(staff(Role::SupportStaff), 'web')->get('/admin/chats?show=open&chat='.$id)->assertOk()->assertSee('Hello');
 });

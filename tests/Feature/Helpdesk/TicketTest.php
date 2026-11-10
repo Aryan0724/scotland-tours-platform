@@ -147,6 +147,7 @@ it('renders the ticket screens for support staff', function (): void {
     $this->get(TicketResource::getUrl('view', ['record' => $reference]))->assertOk()->assertSee('Can we bring a dog?');
     $this->get(TicketResource::getUrl('create'))->assertOk();
 
+    $this->flushSession(); // a new sign-in, as Filament checks the session belongs to the user
     $this->actingAs(staff(Role::SalesExecutive), 'web');
     $this->get(TicketResource::getUrl('index'))->assertForbidden();
 });

@@ -66,7 +66,7 @@ function hdJob(?Driver $driver, string $email = 'james@example.com'): Booking
             pickupAt: CarbonImmutable::now()->addDay()->setTime(12, 0),
             passengers: 2,
         ),
-        customer: new CustomerData('James Carter', $email, '+1 202 555 0143'),
+        customer: new CustomerData('James Carter', $email, '+1 202 555 '.sprintf('%04d', hexdec(substr(md5($email), 0, 4)) % 10000)),
         source: BookingSource::Phone,
         paymentMethod: PaymentMethod::PayDriver,
     ), $agent);
