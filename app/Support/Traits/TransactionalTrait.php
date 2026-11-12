@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Traits;
 
+use Closure;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -14,12 +15,12 @@ trait TransactionalTrait
      *
      * @template TReturn
      *
-     * @param  callable(): TReturn  $callback
+     * @param  Closure(): TReturn  $callback
      * @return TReturn
      *
      * @throws Throwable
      */
-    protected function runInTransaction(callable $callback, int $attempts = 3): mixed
+    protected function runInTransaction(Closure $callback, int $attempts = 3): mixed
     {
         return DB::transaction($callback, $attempts);
     }

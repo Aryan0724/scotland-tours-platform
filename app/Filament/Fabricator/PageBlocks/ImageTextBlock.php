@@ -24,9 +24,13 @@ final class ImageTextBlock extends PageBlock
             ->label('Picture and text')
             ->schema([
                 TextInput::make('heading')->maxLength(120),
+                TextInput::make('eyebrow')->maxLength(60),
+                TextInput::make('badge')->maxLength(40),
                 RichEditor::make('body')->toolbarButtons([['bold', 'italic', 'link'], ['h3', 'bulletList', 'orderedList']])->required(),
                 ...BlockFields::picture(),
                 Select::make('image_side')->label('Picture on the')->options(['left' => 'Left', 'right' => 'Right'])->default('left'),
+                TextInput::make('button_label')->maxLength(40),
+                TextInput::make('button_url')->maxLength(255),
             ]);
     }
 }

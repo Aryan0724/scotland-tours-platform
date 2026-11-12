@@ -8,9 +8,9 @@ use App\Domain\Customer\Models\Customer;
 use App\Domain\Fleet\Enums\DriverStatus;
 use App\Domain\Fleet\Models\Driver;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Support\Traits\ApiResponseTrait;
 use App\Support\Traits\TransactionalTrait;
-use Illuminate\Contracts\Auth\Authenticatable;
 
 abstract class BaseApiController extends Controller
 {
@@ -20,9 +20,12 @@ abstract class BaseApiController extends Controller
     /**
      * Get the authenticated user or null.
      */
-    protected function currentUser(): ?Authenticatable
+    protected function currentUser(): ?User
     {
-        return request()->user();
+        /** @var ?User $user */
+        $user = request()->user();
+
+        return $user;
     }
 
     /**

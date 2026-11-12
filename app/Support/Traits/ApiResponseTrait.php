@@ -124,6 +124,7 @@ trait ApiResponseTrait
     /**
      * Return a standardized paginated JSON response.
      *
+     * @param  LengthAwarePaginator<mixed>  $paginator
      * @param  class-string  $resourceClass
      */
     protected function paginatedResponse(

@@ -17,7 +17,7 @@
                 </span>
                 <span class="badge-txt">Scottish Govt Licensed Chauffeurs</span>
             </div>
-            <h1>{!! str_replace('across Scotland', '<span class="hero-gold-text">across Scotland</span>', e($heading)) !!}</h1>
+            <h1>{{ $heading }}</h1>
             @if ($text)<p class="hero-desc">{{ $text }}</p>@endif
         </div>
     </div>
