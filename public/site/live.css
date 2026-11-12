@@ -1623,38 +1623,98 @@ footer .legal a:hover {
 }
 
 /* =========================================================
-   SECTION HEADERS
+   SOVEREIGN LUXURY SECTION HEADERS
    ========================================================= */
 
+.sovereign-section-head,
 .section-header-center {
     text-align: center;
-    max-width: 48rem;
-    margin: 0 auto 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 52rem;
+    margin: 0 auto clamp(36px, 5vw, 60px);
+    position: relative;
+    padding-inline: 16px;
+    box-sizing: border-box;
 }
 
+.sovereign-eyebrow,
 .section-eyebrow {
-    display: inline-block;
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #D4AF37;
-    margin-bottom: 8px;
+    color: #B89025; /* Caledonian Sovereign Gold */
+    margin-bottom: 14px;
 }
 
+.sovereign-eyebrow::before,
+.sovereign-eyebrow::after,
+.section-eyebrow::before,
+.section-eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 36px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #D4AF37);
+    border-radius: 1px;
+}
+
+.sovereign-eyebrow::after,
+.section-eyebrow::after {
+    background: linear-gradient(90deg, #D4AF37, transparent);
+}
+
+.sovereign-eyebrow-line {
+    display: none !important;
+}
+
+.sovereign-title,
 .section-headline {
-    font-family: var(--serif);
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    font-weight: 500;
-    line-height: 1.2;
-    color: #0F1C16;
-    margin-bottom: 12px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.18;
+    color: #0D1F17;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+    max-width: 26ch;
+    text-align: center;
 }
 
+.sovereign-subtitle,
 .section-subtitle {
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: #4E6058;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+    line-height: 1.68;
+    color: #53675E;
+    max-width: 60ch;
+    margin: 0 auto;
+    text-align: center;
+    font-weight: 400;
+}
+
+/* Dark-Themed Sections Inversion */
+.aviation-section .sovereign-eyebrow,
+.gallery-section .sovereign-eyebrow {
+    color: #D4AF37;
+}
+
+.aviation-section .sovereign-title,
+.gallery-section .sovereign-title {
+    color: #FFFFFF !important;
+}
+
+.aviation-section .sovereign-subtitle,
+.gallery-section .sovereign-subtitle {
+    color: rgba(226, 236, 229, 0.84) !important;
 }
 
 /* =========================================================
@@ -3704,6 +3764,13 @@ footer .legal a:hover {
     .sovereign-eyebrow {
         font-size: 0.68rem !important;
         letter-spacing: 0.12em !important;
+        gap: 8px !important;
+    }
+    .sovereign-eyebrow::before,
+    .sovereign-eyebrow::after,
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+        width: 18px !important;
     }
     .sovereign-subtitle {
         font-size: 0.88rem !important;
