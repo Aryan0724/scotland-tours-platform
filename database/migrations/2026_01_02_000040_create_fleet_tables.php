@@ -59,8 +59,8 @@ return new class extends Migration
         Schema::create('driver_unavailabilities', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('driver_id')->constrained()->cascadeOnDelete();
-            $table->timestamp('starts_at');
-            $table->timestamp('ends_at');
+            $table->dateTime('starts_at');
+            $table->dateTime('ends_at');
             $table->string('reason')->nullable();
             $table->timestamps();
 

@@ -18,7 +18,7 @@ use App\Domain\Payments\Enums\PaymentKind;
 use App\Domain\Payments\Enums\PaymentRecordStatus;
 use App\Domain\Pricing\Engine\Exceptions\UnquotableJourney;
 use App\Domain\Pricing\Engine\Money;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Http\Requests\Api\ChangeBookingRequest;
 use App\Http\Requests\Api\LookupBookingRequest;
 use App\Http\Requests\Api\StoreBookingRequest;
@@ -32,7 +32,7 @@ use Illuminate\Http\Request;
  * Customers without an account look a booking up by reference and email, and get a
  * manage token (X-Manage-Token header) for the calls that follow.
  */
-final class BookingController extends Controller
+final class BookingController extends BaseApiController
 {
     public function store(StoreBookingRequest $request, CreateBooking $create, PaymentGateway $gateway): JsonResponse
     {

@@ -11,7 +11,7 @@ use App\Domain\Catalog\Models\VehicleType;
 use App\Domain\Partner\Enums\PartnerStatus;
 use App\Domain\Partner\Models\Partner;
 use App\Domain\Pricing\Engine\Exceptions\UnquotableJourney;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Http\Requests\Api\QuoteRequest;
 use App\Http\Resources\QuoteResource;
 use Illuminate\Http\JsonResponse;
@@ -20,7 +20,7 @@ use Illuminate\Http\JsonResponse;
  * Prices a journey with the same engine staff use. Without vehicle_type_id it returns one
  * price per bookable car that fits the group, cheapest first, for the "choose your car" step.
  */
-final class QuoteController extends Controller
+final class QuoteController extends BaseApiController
 {
     public function __invoke(QuoteRequest $request, QuoteJourney $quotes): JsonResponse
     {
