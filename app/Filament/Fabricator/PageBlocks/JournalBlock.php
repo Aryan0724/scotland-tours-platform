@@ -33,8 +33,7 @@ final class JournalBlock extends PageBlock
                     Textarea::make('excerpt')->required()->rows(2)->maxLength(250),
                     TextInput::make('read_time')->maxLength(30),
                     TextInput::make('url')->maxLength(255),
-                ])->columns(2)->minItems(2)->maxItems(8)->collapsible()->itemLabel(fn(array $state): ?string => $state['title'] ?? null),
+                ])->columns(2)->minItems(2)->maxItems(8)->collapsible()->itemLabel(fn (array $state): ?string => $state['title'] ?? null),
             ]);
     }
 }
-

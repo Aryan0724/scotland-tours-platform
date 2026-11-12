@@ -30,8 +30,7 @@ final class ServiceDisciplinesBlock extends PageBlock
                     TextInput::make('badge')->maxLength(30),
                     Textarea::make('description')->required()->rows(2)->maxLength(200),
                     TextInput::make('url')->required()->maxLength(255),
-                ])->columns(2)->minItems(2)->maxItems(8)->collapsible()->itemLabel(fn(array $state): ?string => $state['title'] ?? null),
+                ])->columns(2)->minItems(2)->maxItems(8)->collapsible()->itemLabel(fn (array $state): ?string => $state['title'] ?? null),
             ]);
     }
 }
-

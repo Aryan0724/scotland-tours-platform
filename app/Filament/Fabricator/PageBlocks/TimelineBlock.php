@@ -28,8 +28,7 @@ final class TimelineBlock extends PageBlock
                     TextInput::make('time')->required()->maxLength(30),
                     TextInput::make('title')->required()->maxLength(80),
                     Textarea::make('desc')->required()->rows(2)->maxLength(250),
-                ])->columns(1)->minItems(2)->maxItems(8)->collapsible()->itemLabel(fn(array $state): ?string => $state['title'] ?? null),
+                ])->columns(1)->minItems(2)->maxItems(8)->collapsible()->itemLabel(fn (array $state): ?string => $state['title'] ?? null),
             ]);
     }
 }
-

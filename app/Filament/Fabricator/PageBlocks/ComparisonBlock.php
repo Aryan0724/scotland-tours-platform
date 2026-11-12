@@ -27,8 +27,7 @@ final class ComparisonBlock extends PageBlock
                     TextInput::make('criterion')->required()->maxLength(60),
                     TextInput::make('sovereign')->required()->maxLength(100),
                     TextInput::make('standard')->required()->maxLength(100),
-                ])->columns(3)->minItems(2)->maxItems(10)->collapsible()->itemLabel(fn(array $state): ?string => $state['criterion'] ?? null),
+                ])->columns(3)->minItems(2)->maxItems(10)->collapsible()->itemLabel(fn (array $state): ?string => $state['criterion'] ?? null),
             ]);
     }
 }
-

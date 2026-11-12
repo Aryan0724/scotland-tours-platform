@@ -36,4 +36,3 @@ final class CitiesHubBlock extends PageBlock
             ]);
     }
 }
-

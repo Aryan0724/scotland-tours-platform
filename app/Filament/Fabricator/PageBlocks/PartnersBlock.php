@@ -27,8 +27,7 @@ final class PartnersBlock extends PageBlock
                     TextInput::make('name')->required()->maxLength(60),
                     TextInput::make('location')->maxLength(80),
                     TextInput::make('url')->maxLength(255),
-                ])->columns(2)->minItems(2)->maxItems(12)->collapsible()->itemLabel(fn(array $state): ?string => $state['name'] ?? null),
+                ])->columns(2)->minItems(2)->maxItems(12)->collapsible()->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
             ]);
     }
 }
-

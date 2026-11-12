@@ -33,4 +33,3 @@ final class AirportHubsBlock extends PageBlock
             ]);
     }
 }
-

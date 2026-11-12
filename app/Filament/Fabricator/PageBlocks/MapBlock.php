@@ -31,8 +31,7 @@ final class MapBlock extends PageBlock
                     TextInput::make('from_price')->maxLength(40),
                     TextInput::make('tagline')->maxLength(120),
                     TextInput::make('url')->maxLength(255),
-                ])->columns(2)->minItems(2)->maxItems(10)->collapsible()->itemLabel(fn(array $state): ?string => $state['name'] ?? null),
+                ])->columns(2)->minItems(2)->maxItems(10)->collapsible()->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
             ]);
     }
 }
-

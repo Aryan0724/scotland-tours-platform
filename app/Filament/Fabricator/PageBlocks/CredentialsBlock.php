@@ -26,8 +26,7 @@ final class CredentialsBlock extends PageBlock
                     TextInput::make('icon')->default('shield')->maxLength(30),
                     TextInput::make('label')->required()->maxLength(60),
                     TextInput::make('desc')->required()->maxLength(160),
-                ])->columns(1)->minItems(2)->maxItems(6)->collapsible()->itemLabel(fn(array $state): ?string => $state['label'] ?? null),
+                ])->columns(1)->minItems(2)->maxItems(6)->collapsible()->itemLabel(fn (array $state): ?string => $state['label'] ?? null),
             ]);
     }
 }
-

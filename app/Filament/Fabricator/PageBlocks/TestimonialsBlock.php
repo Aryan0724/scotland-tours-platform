@@ -30,8 +30,7 @@ final class TestimonialsBlock extends PageBlock
                     TextInput::make('service')->maxLength(60),
                     TextInput::make('rating')->default('5')->maxLength(5),
                     Textarea::make('text')->required()->rows(3)->maxLength(400),
-                ])->columns(2)->minItems(1)->maxItems(12)->collapsible()->itemLabel(fn(array $state): ?string => $state['name'] ?? null),
+                ])->columns(2)->minItems(1)->maxItems(12)->collapsible()->itemLabel(fn (array $state): ?string => $state['name'] ?? null),
             ]);
     }
 }
-

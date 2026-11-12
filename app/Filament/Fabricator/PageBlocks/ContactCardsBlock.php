@@ -29,8 +29,7 @@ final class ContactCardsBlock extends PageBlock
                     TextInput::make('detail')->required()->maxLength(100),
                     TextInput::make('icon')->default('phone')->maxLength(30),
                     TextInput::make('url')->maxLength(255),
-                ])->columns(2)->minItems(2)->maxItems(6)->collapsible()->itemLabel(fn(array $state): ?string => $state['title'] ?? null),
+                ])->columns(2)->minItems(2)->maxItems(6)->collapsible()->itemLabel(fn (array $state): ?string => $state['title'] ?? null),
             ]);
     }
 }
-

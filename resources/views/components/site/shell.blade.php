@@ -55,7 +55,7 @@
     <div class="wrap">
         <a class="brand" href="{{ url('/') }}" aria-label="{{ $site['name'] }} home">
             <span class="brand-crest-box">
-                <svg class="crest-svg" aria-hidden="true" width="28" height="28"><use href="#i-crest"/></svg>
+                <svg class="crest-svg" aria-hidden="true" width="26" height="26"><use href="#i-crest"/></svg>
             </span>
             <span class="name"><b>Scotland</b><small>Tours</small></span>
         </a>
@@ -72,11 +72,61 @@
                 @foreach ($navFallback as [$label, $href])<a href="{{ $href }}">{{ $label }}</a>@endforeach
             @endif
         </nav>
-        @if ($site['phone'])<a class="phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">{{ $site['phone'] }}</a>@endif
-        <a class="account-link" href="{{ auth()->check() ? route('site.account') : route('site.login') }}">{{ auth()->check() ? 'My trips' : 'Sign in' }}</a>
-        <a class="btn sm btn-sovereign" href="{{ route('site.book') }}"><span class="label">Book now</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="top-actions">
+            @if ($site['phone'])
+                <a class="phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" title="24/7 Edinburgh Dispatch Desk">
+                    <svg class="phone-svg" width="14" height="14" aria-hidden="true"><use href="#i-phone"/></svg>
+                    <span>{{ $site['phone'] }}</span>
+                </a>
+            @endif
+            <a class="account-link" href="{{ auth()->check() ? route('site.account') : route('site.login') }}">{{ auth()->check() ? 'My trips' : 'Sign in' }}</a>
+            <a class="btn sm btn-sovereign top-book-btn" href="{{ route('site.book') }}"><span class="label">Book now</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <button type="button" class="mobile-toggle" aria-label="Toggle navigation menu" id="mobileMenuBtn">
+                <svg class="icon-menu" width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg>
+            </button>
+        </div>
     </div>
 </header>
+
+{{-- Mobile Navigation Drawer --}}
+<div class="mobile-drawer" id="mobileDrawer" hidden aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer-body">
+        <div class="mobile-drawer-top">
+            <span class="brand-title">Scotland Tours</span>
+            <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">
+                <svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-drawer-links">
+            @if ($menus['header'] && count($menus['header']))
+                @foreach ($menus['header'] as $node)
+                    @if ($node->url)
+                        <a href="{{ $node->url }}" @if ($node->isActiveTrail()) class="active" @endif>{{ $node->title }}</a>
+                    @else
+                        <span class="heading">{{ $node->title }}</span>
+                    @endif
+                @endforeach
+            @else
+                @foreach ($navFallback as [$label, $href])<a href="{{ $href }}">{{ $label }}</a>@endforeach
+            @endif
+            <hr class="drawer-divider">
+            @if ($site['phone'])
+                <a class="drawer-phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">
+                    <svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg>
+                    <span>{{ $site['phone'] }} (24/7 Dispatch)</span>
+                </a>
+            @endif
+            <a href="{{ auth()->check() ? route('site.account') : route('site.login') }}" class="drawer-account">
+                {{ auth()->check() ? 'My Account / Trips' : 'Sign in to Account' }}
+            </a>
+            <a class="btn btn-sovereign drawer-book" href="{{ route('site.book') }}">
+                <span class="label">Book a Transfer or Tour</span>
+                <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+        </nav>
+    </div>
+</div>
 @endunless
 
 <main id="top">
@@ -87,23 +137,45 @@
 <footer>
     <div class="wrap">
         <div class="cols">
-            <div>
+            <div class="footer-brand-col">
                 <a class="brand" href="{{ url('/') }}">
                     <span class="brand-crest-box">
                         <svg class="crest-svg" aria-hidden="true" width="28" height="28"><use href="#i-crest"/></svg>
                     </span>
                     <span class="name"><b>Scotland</b><small>Tours</small></span>
                 </a>
-                <p style="margin-top:14px;max-width:34ch">Licensed private hire operator for airport transfers, Highland tours and corporate travel across Scotland.</p>
+                <p class="footer-desc">Scotland's definitive private hire operator for airport transfers, Highland tours and executive travel. Delivering fixed-price serenity across Edinburgh, Glasgow, St Andrews, and the Highlands.</p>
+                <div class="footer-contacts">
+                    <div class="footer-contact-item">
+                        <svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg>
+                        <span>24 Charlotte Square, New Town, Edinburgh, EH2 4ET</span>
+                    </div>
+                    @if ($site['phone'])
+                        <a class="footer-contact-item footer-phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">
+                            <svg width="15" height="15" aria-hidden="true"><use href="#i-phone"/></svg>
+                            <span>{{ $site['phone'] }} (24/7 Dispatch Desk)</span>
+                        </a>
+                    @endif
+                    <a class="footer-contact-item" href="mailto:concierge@scotlandtours.co.uk">
+                        <svg width="15" height="15" aria-hidden="true"><use href="#i-mail"/></svg>
+                        <span>concierge@scotlandtours.co.uk</span>
+                    </a>
+                </div>
+                <div class="footer-trust-chips">
+                    <span class="trust-chip">RoSPA Gold</span>
+                    <span class="trust-chip">PVG Vetted</span>
+                    <span class="trust-chip">£10M Insured</span>
+                    <span class="trust-chip">24/7 FBO Ready</span>
+                </div>
             </div>
             @foreach (['footer_services' => 'Services', 'footer_company' => 'Company'] as $key => $heading)
                 @if ($menus[$key] && count($menus[$key]))
-                    <div><h4>{{ $heading }}</h4><ul>
+                    <div class="footer-nav-col"><h4>{{ $heading }}</h4><ul>
                         @foreach ($menus[$key] as $node)<li>@if ($node->url)<a href="{{ $node->url }}">{{ $node->title }}</a>@else{{ $node->title }}@endif</li>@endforeach
                     </ul></div>
                 @endif
             @endforeach
-            <div><h4>Your booking</h4><ul>
+            <div class="footer-nav-col"><h4>Your booking</h4><ul>
                 <li><a href="{{ route('site.book') }}">Book a journey</a></li>
                 <li><a href="{{ route('site.manage') }}">Manage or cancel</a></li>
                 <li><a href="{{ route('site.account') }}">My account</a></li>

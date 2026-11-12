@@ -33,4 +33,3 @@ final class AviationBlock extends PageBlock
             ]);
     }
 }
-

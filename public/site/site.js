@@ -569,4 +569,23 @@
     $$('[data-consent]', bar).forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.consent); }); });
     $$('[data-cookie-settings]').forEach(function (b) { b.addEventListener('click', function () { bar.hidden = false; }); });
   })();
+
+  // ---------------------------------------------------------------- mobile drawer
+  (function () {
+    var btn = $('#mobileMenuBtn'), drawer = $('#mobileDrawer'), close = $('#mobileDrawerClose'), backdrop = $('#mobileDrawerBackdrop');
+    if (!btn || !drawer) return;
+    function openDrawer() {
+      drawer.hidden = false;
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      drawer.hidden = true;
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    btn.addEventListener('click', openDrawer);
+    if (close) close.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  })();
 })();

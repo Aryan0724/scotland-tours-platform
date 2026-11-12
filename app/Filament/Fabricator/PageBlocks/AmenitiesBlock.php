@@ -31,4 +31,3 @@ final class AmenitiesBlock extends PageBlock
             ]);
     }
 }
-
