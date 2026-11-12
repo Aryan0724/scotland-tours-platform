@@ -1,13 +1,27 @@
-@props(['heading' => '', 'text' => null, 'button_label' => 'Request a quote', 'button_url' => null, 'show_phone' => true])
-<section class="close">
+@props(['heading' => '', 'text' => null, 'button_label' => 'Request a tailored quote', 'button_url' => null, 'show_phone' => true])
+<section class="band conversion-hub-section" aria-label="Book or enquire">
     <div class="wrap">
-        <h2>{{ $heading }}</h2>
-        @if ($text)<p>{{ $text }}</p>@endif
-        <div class="acts">
-            <x-site.button variant="light" size="lg" :label="$button_label" :url="$button_url ?: route('site.enquiry')" />
-            @if ($show_phone && ($site['phone'] ?? null))
-                <a class="btn outline-light lg" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="label">{{ $site['phone'] }}</span></a>
-            @endif
+        <div class="conversion-box">
+            <div class="conversion-content">
+                <span class="conversion-eyebrow">Immediate Chauffeur Orchestration</span>
+                <h2 class="conversion-title">{{ $heading }}</h2>
+                @if ($text)<p class="conversion-text">{{ $text }}</p>@endif
+                <div class="conversion-acts">
+                    <a class="btn btn-sovereign lg" href="{{ $button_url ?: route('site.enquiry') }}">
+                        <span class="label">{{ $button_label }}</span>
+                        <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </a>
+                    @if ($show_phone && ($site['phone'] ?? null))
+                        <a class="btn ghost lg conversion-phone-btn" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">
+                            <svg class="phone-svg" aria-hidden="true" width="18" height="18"><use href="#i-phone"/></svg>
+                            <span class="label">{{ $site['phone'] }}</span>
+                        </a>
+                    @endif
+                </div>
+            </div>
+            <div class="conversion-crest-watermark" aria-hidden="true">
+                <svg width="220" height="220" viewBox="0 0 64 64"><use href="#i-crest"/></svg>
+            </div>
         </div>
     </div>
 </section>

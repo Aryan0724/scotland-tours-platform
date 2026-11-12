@@ -3,6 +3,7 @@
     'title' => null,     // for fixed pages (booking, account...)
     'description' => null,
     'noindex' => false,
+    'bare' => false,     // if true, skips the full website header and footer (for standalone split-auth pages)
 ])
 @php
     use RalphJSmit\Laravel\SEO\Support\SEOData;
@@ -30,7 +31,7 @@
     <link rel="icon" href="{{ asset('images/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Castoro:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{{ asset('site/site.css') }}?v={{ filemtime(public_path('site/site.css')) }}">
     <link rel="stylesheet" href="{{ asset('site/live.css') }}?v={{ filemtime(public_path('site/live.css')) }}">
     <script>
@@ -41,6 +42,7 @@
 <body>
 @include('site.partials.sprite')
 
+@unless ($bare)
 @if ($banner)
     <div class="site-banner" role="status">
         <div class="wrap">
@@ -52,7 +54,9 @@
 <header class="top">
     <div class="wrap">
         <a class="brand" href="{{ url('/') }}" aria-label="{{ $site['name'] }} home">
-            <img src="{{ asset('images/logo.png') }}" alt="" width="52" height="52">
+            <span class="brand-crest-box">
+                <svg class="crest-svg" aria-hidden="true" width="28" height="28"><use href="#i-crest"/></svg>
+            </span>
             <span class="name"><b>Scotland</b><small>Tours</small></span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -70,19 +74,26 @@
         </nav>
         @if ($site['phone'])<a class="phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">{{ $site['phone'] }}</a>@endif
         <a class="account-link" href="{{ auth()->check() ? route('site.account') : route('site.login') }}">{{ auth()->check() ? 'My trips' : 'Sign in' }}</a>
-        <a class="btn sm" href="{{ route('site.book') }}"><span class="label">Book now</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn sm btn-sovereign" href="{{ route('site.book') }}"><span class="label">Book now</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
 </header>
+@endunless
 
 <main id="top">
     {{ $slot }}
 </main>
 
+@unless ($bare)
 <footer>
     <div class="wrap">
         <div class="cols">
             <div>
-                <a class="brand" href="{{ url('/') }}"><img src="{{ asset('images/logo.png') }}" alt="" width="52" height="52"><span class="name"><b>Scotland</b><small>Tours</small></span></a>
+                <a class="brand" href="{{ url('/') }}">
+                    <span class="brand-crest-box">
+                        <svg class="crest-svg" aria-hidden="true" width="28" height="28"><use href="#i-crest"/></svg>
+                    </span>
+                    <span class="name"><b>Scotland</b><small>Tours</small></span>
+                </a>
                 <p style="margin-top:14px;max-width:34ch">Licensed private hire operator for airport transfers, Highland tours and corporate travel across Scotland.</p>
             </div>
             @foreach (['footer_services' => 'Services', 'footer_company' => 'Company'] as $key => $heading)
@@ -113,9 +124,10 @@
 <div class="cookie-bar" id="cookieBar" hidden role="dialog" aria-label="Cookies">
     <div class="wrap">
         <p>We use cookies to understand how the site is used and to measure our adverts. You can say no; the site works the same.</p>
-        <div class="acts"><button class="btn sm" type="button" data-consent="yes"><span class="label">Accept</span></button><button class="btn ghost sm" type="button" data-consent="no"><span class="label">No thanks</span></button></div>
+        <div class="acts"><button class="btn sm btn-sovereign" type="button" data-consent="yes"><span class="label">Accept</span></button><button class="btn ghost sm" type="button" data-consent="no"><span class="label">No thanks</span></button></div>
     </div>
 </div>
+@endunless
 
 <script src="{{ asset('site/scenes.js') }}" defer></script>
 <script src="{{ asset('site/site.js') }}?v={{ filemtime(public_path('site/site.js')) }}" defer></script>

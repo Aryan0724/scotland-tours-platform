@@ -17,4 +17,19 @@
   <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H6M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 16v-3.5L6 8h12l2 4.5V16z"/><circle cx="8" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/></g></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></symbol>
+
+  {{-- Caledonian Sovereign Stag & Shield Crest --}}
+  <symbol id="i-crest" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.75" opacity="0.85" fill="none"/>
+    <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="0.75" opacity="0.4" fill="none"/>
+    <path d="M32 45C29 45 27 42 27 38C27 35 28.5 32.5 30.5 30.5L29 26.5L32 28.5L35 26.5L33.5 30.5C35.5 32.5 37 35 37 38C37 42 35 45 32 45Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+    <path d="M28.5 27C23 25 18.5 20.5 18 14.5M23.5 23.5L21 17.5M26 25.5L25.5 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M35.5 27C41 25 45.5 20.5 46 14.5M40.5 23.5L43 17.5M38 25.5L38.5 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M32 10L33.2 13.4H36.8L33.9 15.5L35 19L32 16.9L29 19L30.1 15.5L27.2 13.4H30.8L32 10Z" fill="currentColor"/>
+  </symbol>
+
+  {{-- Additional Luxury Icons --}}
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-support" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></g></symbol>
 </svg>

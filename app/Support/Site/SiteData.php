@@ -105,7 +105,15 @@ final class SiteData
             return null;
         }
 
-        return str_starts_with($path, 'http') ? $path : asset('storage/'.ltrim($path, '/'));
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        if (str_starts_with($path, 'images/')) {
+            return asset($path);
+        }
+
+        return asset('storage/'.ltrim($path, '/'));
     }
 
     private static function key(string $suffix): string

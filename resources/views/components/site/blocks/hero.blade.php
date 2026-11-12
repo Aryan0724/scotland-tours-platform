@@ -1,12 +1,74 @@
 @aware(['page'])
 @props(['heading' => '', 'text' => null, 'image' => null, 'scene' => 'hero', 'caption' => null, 'show_booking' => true, 'booking_mode' => 'transfer'])
-<section class="hero" aria-label="Introduction">
-    <x-site.frame :image="$image" :scene="$scene" :caption="$caption" eager />
-    <div class="hero-copy"><div class="wrap">
-        <h1>{{ $heading }}</h1>
-        @if ($text)<p>{{ $text }}</p>@endif
-    </div></div>
+@php
+    $heroImage = $image ?: 'images/editorial/highlands-autumn.png';
+    $isHome = ($page?->slug === '/' || blank($page?->parent_id));
+@endphp
+<section class="hero sovereign-hero" aria-label="Introduction">
+    <div class="hero-media-wrap">
+        <x-site.frame :image="$heroImage" :scene="$scene" :caption="$caption" eager class="hero-frame" />
+        <div class="hero-scrim"></div>
+    </div>
+    <div class="hero-copy">
+        <div class="wrap">
+            <div class="hero-badge">
+                <span class="badge-icon-box">
+                    <svg class="badge-svg" width="13" height="13" aria-hidden="true"><use href="#i-shield"/></svg>
+                </span>
+                <span class="badge-txt">Scottish Govt Licensed Chauffeurs</span>
+            </div>
+            <h1>{!! str_replace('across Scotland', '<span class="hero-gold-text">across Scotland</span>', e($heading)) !!}</h1>
+            @if ($text)<p class="hero-desc">{{ $text }}</p>@endif
+        </div>
+    </div>
 </section>
+
 @if ($show_booking)
     <x-site.booking-panel :mode="$booking_mode" :partner="$page?->partner?->booking_slug" :location="$page?->location_id" />
+@endif
+
+@if ($isHome)
+    {{-- Marquee Credentials Ticker --}}
+    <div class="marquee-ribbon" aria-hidden="true">
+        <div class="marquee-track">
+            <span>LICENSED SCOTTISH PHV</span> <span class="sep">★</span>
+            <span>LIVE FLIGHT RADAR DISPATCH</span> <span class="sep">★</span>
+            <span>FIXED VAT-INCLUSIVE PRICING</span> <span class="sep">★</span>
+            <span>GLENEAGLES &amp; ST ANDREWS TRANSFERS</span> <span class="sep">★</span>
+            <span>SIGNATURE FBO PRIVATE AVIATION</span> <span class="sep">★</span>
+            <span>ROSPA ADVANCED CHAUFFEURS</span> <span class="sep">★</span>
+            <span>EDINBURGH &amp; GLASGOW VIP FLEET</span> <span class="sep">★</span>
+            <span>LICENSED SCOTTISH PHV</span> <span class="sep">★</span>
+            <span>LIVE FLIGHT RADAR DISPATCH</span> <span class="sep">★</span>
+            <span>FIXED VAT-INCLUSIVE PRICING</span> <span class="sep">★</span>
+            <span>GLENEAGLES &amp; ST ANDREWS TRANSFERS</span> <span class="sep">★</span>
+            <span>SIGNATURE FBO PRIVATE AVIATION</span> <span class="sep">★</span>
+            <span>ROSPA ADVANCED CHAUFFEURS</span> <span class="sep">★</span>
+            <span>EDINBURGH &amp; GLASGOW VIP FLEET</span> <span class="sep">★</span>
+        </div>
+    </div>
+
+    {{-- Live Telemetry Stats Banner --}}
+    <section class="stats-banner" aria-label="Key statistics">
+        <div class="wrap">
+            <div class="stats-grid">
+                <div class="stat-col">
+                    <span class="stat-num">15,000<small>+</small></span>
+                    <span class="stat-lbl">Journeys Completed</span>
+                </div>
+                <div class="stat-col">
+                    <span class="stat-num">98<small>%</small></span>
+                    <span class="stat-lbl">On-Time Dispatch Rate</span>
+                </div>
+                <div class="stat-col">
+                    <span class="stat-num">12</span>
+                    <span class="stat-lbl">Years Scottish Heritage</span>
+                </div>
+                <div class="stat-col">
+                    <span class="stat-num">4.9<small>/5</small></span>
+                    <span class="stat-lbl">Verified Client Score</span>
+                </div>
+            </div>
+        </div>
+    </section>
 @endif
