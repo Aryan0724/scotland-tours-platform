@@ -3378,75 +3378,111 @@ footer .legal a:hover {
 .services-portfolio-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 24px;
+    gap: 28px;
 }
 
 .discipline-card {
     background: #FFFFFF;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 14px;
-    padding: 28px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 16px;
+    overflow: hidden;
     text-decoration: none;
     color: inherit;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(13, 31, 23, 0.06);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s, box-shadow 0.3s;
 }
 
 .discipline-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
     border-color: #D4AF37;
-    box-shadow: 0 12px 28px rgba(20, 61, 43, 0.1);
+    box-shadow: 0 16px 36px rgba(13, 31, 23, 0.14);
 }
 
-.discipline-card-header {
+.discipline-card-media {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: #0D1F17;
+}
+
+.discipline-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.discipline-card:hover .discipline-card-media img {
+    transform: scale(1.08);
+}
+
+.discipline-card-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(13, 31, 23, 0.1) 0%, rgba(13, 31, 23, 0.65) 100%);
+    pointer-events: none;
+}
+
+.discipline-card-media .discipline-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: rgba(13, 31, 23, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #D4AF37;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    padding: 5px 12px;
+    border-radius: 9999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.discipline-card-body {
+    padding: 24px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
+    flex-direction: column;
+    flex: 1;
 }
 
-.discipline-icon-box {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: #143D2B;
+.discipline-crest-pill {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0D1F17;
+    border: 1px solid #D4AF37;
     color: #D4AF37;
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.discipline-icon {
-    width: 28px;
-    height: 28px;
-}
-
-.discipline-badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    background: #EDF4F0;
-    color: #143D2B;
-    padding: 4px 10px;
-    border-radius: 9999px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
 }
 
 .discipline-title {
-    font-family: var(--serif);
-    font-size: 1.3rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.32rem;
     font-weight: 600;
-    color: #0F1C16;
+    color: #0D1F17;
     margin: 0 0 10px;
+    transition: color 0.2s ease;
+}
+
+.discipline-card:hover .discipline-title {
+    color: #8A6D24;
 }
 
 .discipline-desc {
     font-size: 0.92rem;
     line-height: 1.6;
-    color: #4E6058;
+    color: #4B5A52;
     margin: 0 0 20px;
     flex: 1;
 }
@@ -3455,19 +3491,223 @@ footer .legal a:hover {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #143D2B;
+    color: #0D1F17;
     font-size: 0.88rem;
-    font-weight: 600;
-    transition: gap 0.2s;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: all 0.25s ease;
+    padding-top: 14px;
+    border-top: 1px solid rgba(13, 31, 23, 0.08);
 }
 
 .discipline-card:hover .discipline-footer {
     gap: 12px;
+    color: #8A6D24;
 }
 
 .discipline-footer svg {
     width: 16px;
     height: 16px;
+}
+
+/* =========================================================
+   FLOATING QUICK ACTION DOCK & MOBILE CAPTURE
+   ========================================================= */
+
+.floating-contact-dock {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 990;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.floating-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 9999px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    white-space: nowrap;
+}
+
+.floating-call-btn {
+    background: linear-gradient(135deg, #0D1F17 0%, #173727 100%);
+    border: 1px solid #D4AF37;
+    color: #FFFFFF;
+}
+
+.floating-call-btn svg {
+    color: #D4AF37;
+}
+
+.floating-call-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(212, 175, 55, 0.35);
+    background: linear-gradient(135deg, #173727 0%, #204C36 100%);
+}
+
+.floating-whatsapp-btn {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+}
+
+.floating-whatsapp-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
+}
+
+.floating-btn-pulse {
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background: inherit;
+    opacity: 0.4;
+    animation: floatingPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes floatingPulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1.18); opacity: 0; }
+}
+
+/* Mobile Sticky Bottom Capture Bar */
+.mobile-bottom-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 995;
+    background: rgba(10, 22, 16, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.mobile-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.mobile-bar-btn.call {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #D4AF37;
+}
+
+.mobile-bar-btn.whatsapp {
+    background: #25D366;
+    color: #FFFFFF;
+}
+
+.mobile-bar-btn.book {
+    background: linear-gradient(135deg, #D4AF37 0%, #B89025 100%);
+    color: #0D1F17;
+}
+
+@media (max-width: 640px) {
+    .floating-contact-dock {
+        display: none !important;
+    }
+    .mobile-bottom-bar {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1.3fr;
+        gap: 8px;
+    }
+    body {
+        padding-bottom: 74px !important;
+    }
+}
+
+/* Enhanced 320px-480px Mobile Precision */
+@media (max-width: 480px) {
+    .wrap {
+        padding-inline: 16px !important;
+    }
+    .sovereign-hero {
+        min-height: 420px !important;
+        padding-top: 28px !important;
+        padding-bottom: 70px !important;
+    }
+    .sovereign-hero h1 {
+        font-size: 1.45rem !important;
+        line-height: 1.22 !important;
+        word-break: break-word !important;
+    }
+    .sovereign-section-head .sovereign-title {
+        font-size: 1.55rem !important;
+        line-height: 1.2 !important;
+        word-break: break-word !important;
+    }
+    .sovereign-eyebrow {
+        font-size: 0.68rem !important;
+        letter-spacing: 0.12em !important;
+    }
+    .sovereign-subtitle {
+        font-size: 0.88rem !important;
+        line-height: 1.55 !important;
+    }
+    .section-children-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .services-portfolio-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .top-actions {
+        gap: 6px !important;
+    }
+    .top-book-btn {
+        padding: 6px 10px !important;
+        font-size: 0.74rem !important;
+    }
+    .mobile-toggle {
+        width: 34px !important;
+        height: 34px !important;
+    }
+    .top .brand .brand-crest-box {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    .top .brand .name b {
+        font-size: 0.95rem !important;
+    }
+    .tour-facts-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+    }
+    .comparison-table-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
 }
 
 /* 15. SECTION CHILDREN LISTING ENHANCEMENT */

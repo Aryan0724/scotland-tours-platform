@@ -1,9 +1,12 @@
 @props(['page'])
 @php
+    $hasHero = collect($page->blocks ?? [])->contains(fn ($b) => ($b['type'] ?? '') === 'hero');
     $children = $page->children()->where('is_published', true)->where('show_in_listings', true)->orderBy('sort_order')->orderBy('title')->get();
 @endphp
 <x-site.shell :page="$page">
-    <x-site.page-head :page="$page" />
+    @if (! $hasHero)
+        <x-site.page-head :page="$page" />
+    @endif
 
     {{-- Render CMS Blocks for this Section page --}}
     <x-filament-fabricator::page-blocks :blocks="$page->blocks ?? []" />

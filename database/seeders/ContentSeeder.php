@@ -666,7 +666,7 @@ final class ContentSeeder extends Seeder
                 PageType::Tour,
                 $tours,
                 $spec['summary'],
-                ['sort_order' => $i],
+                ['sort_order' => $i, 'hero_image' => $spec['image']],
                 [
                     $this->block('tour_facts', [
                         'duration' => $spec['duration'],
@@ -924,6 +924,176 @@ final class ContentSeeder extends Seeder
                 ]),
                 $this->block('enquiry_form', ['heading' => 'Open a Corporate Chauffeur Account', 'service' => 'corporate']),
                 $this->cta('Ready to Streamline Your Team\'s Travel?', 'Open an executive business account today and receive priority dispatch across Scotland.', 'Open business account', '/enquiry'),
+            ]
+        );
+
+        $this->page(
+            'Point-to-point transfers',
+            'point-to-point',
+            PageType::Service,
+            $services,
+            'Direct executive transfers connecting Edinburgh, Glasgow, St Andrews, Gleneagles and Highland destinations at guaranteed fixed prices.',
+            ['hero_image' => 'images/editorial/chauffeur-pickup.png'],
+            [
+                $this->block('hero', [
+                    'heading' => 'Direct Executive Point-to-Point Transfers',
+                    'text' => 'Seamless intercity chauffeur travel between Edinburgh, Glasgow, St Andrews, Gleneagles, and remote Highland destinations at guaranteed fixed rates.',
+                    'image' => 'images/editorial/chauffeur-pickup.png',
+                    'scene' => 'hero',
+                    'show_booking' => true,
+                    'booking_mode' => 'transfer',
+                ]),
+                $this->block('promises', [
+                    'heading' => 'Intercity Transfer Standards',
+                    'eyebrow' => 'Fixed-Price Serenity',
+                    'subtitle' => 'Door-to-door private transit with transparent tariffs and uncompromising punctuality.',
+                    'items' => [
+                        ['icon' => 'fare', 'title' => 'Guaranteed Fixed Tariffs', 'text' => 'All motorway tolls, bridge charges, and UK VAT are locked in before confirmation.'],
+                        ['icon' => 'clock', 'title' => '15-Minute Early Staging', 'text' => 'Your chauffeur positions quietly outside your address 15 minutes before scheduled departure.'],
+                        ['icon' => 'shield', 'title' => 'Vetted Scottish Chauffeurs', 'text' => 'Council-licensed executive chauffeurs with enhanced PVG background vetting and £10M public liability.'],
+                        ['icon' => 'plane', 'title' => 'Door-to-Door Porterage', 'text' => 'Complete assistance with heavy luggage and golf cases from your threshold into the vehicle.'],
+                        ['icon' => 'phone', 'title' => '24/7 Edinburgh Dispatch', 'text' => 'Live route monitoring from Charlotte Square ensuring proactive diversion around motorway hold-ups.'],
+                        ['icon' => 'cal', 'title' => 'Free 24-Hour Cancellation', 'text' => 'Cancel more than 24 hours prior to pickup for an immediate 100% refund with zero penalties.'],
+                    ],
+                ]),
+                $this->block('image_text', [
+                    'heading' => 'Intercity Transit Without Train Delays or Rail Strikes',
+                    'eyebrow' => 'Direct Connections',
+                    'badge' => 'Door to Door',
+                    'image' => 'images/editorial/chauffeur-pickup.png',
+                    'scene' => 'city',
+                    'image_side' => 'right',
+                    'button_label' => 'Calculate Transfer Fare',
+                    'button_url' => '/book',
+                    'body' => '<p>Connecting Scotland\'s cities shouldn\'t mean crowded train platforms, lugging heavy bags through railway stations, or worrying about rail timetable cancellations.</p><p>Step into a whisper-quiet Mercedes-Benz cabin outside your home or hotel, connect to onboard 5G Wi-Fi, and arrive refreshed directly at your destination porte-cochère.</p>',
+                ]),
+                $this->block('fleet', [
+                    'heading' => 'Executive Fleet for Intercity Journeys',
+                    'eyebrow' => 'Sovereign Fleet',
+                    'intro' => 'E-Class, S-Class, V-Class Extra-Long, and Range Rover Autobiography.',
+                    'items' => [
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                    ],
+                ]),
+                $this->map(
+                    'Popular Intercity Transfer Routes Across Scotland',
+                    'Intercity Network',
+                    'Direct connections between Edinburgh, Glasgow, St Andrews, Gleneagles, Dundee, and Inverness.'
+                ),
+                $this->amenities(
+                    'In-Cabin Amenities for Intercity Travel',
+                    'Cabin Luxury',
+                    'Chilled Deeside Scottish mineral water, high-speed 5G Wi-Fi, USB-C laptop power, and cashmere throws.'
+                ),
+                $this->timeline(
+                    'How Your Point-to-Point Journey Unfolds',
+                    'Journey Flow',
+                    'Clear protocol from chauffeur staging to arrival at your destination.'
+                ),
+                $this->comparison(
+                    'Caledonian Sovereign vs Standard Minis & Public Trains',
+                    'Benchmark Matrix',
+                    'Why discerning travellers choose dedicated private hire across Scotland.'
+                ),
+                $this->testimonials(
+                    'Intercity Passenger Feedback',
+                    'Verified Praise',
+                    'Reviews from executives, golf parties, and families travelling point-to-point.'
+                ),
+                $this->faq('Point-to-Point Transfer Questions', [
+                    ['Can we add intermediate stops or lunch pauses?', 'Yes. You can add extra stops during booking or inform your chauffeur on the day.'],
+                    ['Is the fare fixed even if motorway traffic delays the journey?', 'Yes. Our fares are strictly fixed and guaranteed. Traffic delays never incur extra waiting surcharges.'],
+                    ['Do you accommodate golf bags on transfers to St Andrews?', 'Yes. Our Mercedes V-Class Extra-Long holds up to 7 passengers and 7 full golf travel cases.'],
+                ]),
+                $this->cta('Ready to Reserve Your Intercity Chauffeur?', 'Lock in your fixed fare in under two minutes with instant email dispatch confirmation.', 'Book your transfer', '/book'),
+            ]
+        );
+
+        $this->page(
+            'Hourly chauffeur hire',
+            'chauffeur-hire',
+            PageType::Service,
+            $services,
+            'As-directed luxury chauffeur hire by the hour or full day across Edinburgh, Glasgow and Scotland with multi-stop flexibility.',
+            ['hero_image' => 'images/editorial/heritage-hq.png'],
+            [
+                $this->block('hero', [
+                    'heading' => 'By-the-Hour Directed Executive Chauffeur Hire',
+                    'text' => 'Your dedicated vehicle and suited chauffeur on standby for multi-stop meetings, retail excursions, VIP dinners, and flexible Scottish touring.',
+                    'image' => 'images/editorial/heritage-hq.png',
+                    'scene' => 'city',
+                    'show_booking' => true,
+                    'booking_mode' => 'hourly',
+                ]),
+                $this->block('promises', [
+                    'heading' => 'Hourly Directed Hire Guarantees',
+                    'eyebrow' => 'Total Flexibility',
+                    'subtitle' => 'A dedicated private car and driver at your command throughout the day.',
+                    'items' => [
+                        ['icon' => 'clock', 'title' => 'Complete Schedule Control', 'text' => 'Change stops, linger longer, or add detours spontaneously as your day unfolds.'],
+                        ['icon' => 'greet', 'title' => 'Chauffeur on Standby', 'text' => 'Your driver remains with the vehicle outside each venue, ready the moment you exit.'],
+                        ['icon' => 'fare', 'title' => 'Transparent Hourly Tariffs', 'text' => 'Agreed hourly rates with zero hidden charges. Mileage within Scotland included.'],
+                        ['icon' => 'shield', 'title' => 'Discreet & Professional', 'text' => 'Experienced Scottish chauffeurs sworn to discretion and trained in executive protocol.'],
+                        ['icon' => 'car', 'title' => 'Flagship Vehicle Models', 'text' => 'Valeted Mercedes S-Class, V-Class Extra-Long, or Range Rover at your exclusive disposal.'],
+                        ['icon' => 'phone', 'title' => 'Direct Chauffeur Telemetry', 'text' => 'Receive your chauffeur\'s direct mobile line for instant kerbside coordination.'],
+                    ],
+                ]),
+                $this->block('image_text', [
+                    'heading' => 'A Mobile Office & Lounge Ready When You Are',
+                    'eyebrow' => 'As Directed',
+                    'badge' => 'Flexible Standby',
+                    'image' => 'images/editorial/heritage-hq.png',
+                    'scene' => 'city',
+                    'image_side' => 'left',
+                    'button_label' => 'Reserve By The Hour',
+                    'button_url' => '/book?mode=hourly',
+                    'body' => '<p>Whether you have back-to-back boardroom meetings across Edinburgh and Glasgow or an afternoon of luxury shopping and private dining, having your own car on standby gives complete peace of mind.</p><p>Leave shopping bags, laptops, and coats securely in the boot while your chauffeur handles inner-city parking, traffic, and kerbside arrivals.</p>',
+                ]),
+                $this->block('fleet', [
+                    'heading' => 'Hourly Hire Fleet & Rates',
+                    'eyebrow' => 'Hourly Tariffs',
+                    'intro' => 'Minimum 3 hours booking. Full day (8 hours) discounted packages available.',
+                    'items' => [
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                    ],
+                ]),
+                $this->map(
+                    'Hourly Hire Coverage Across Scotland',
+                    'Service Radius',
+                    'Available across Edinburgh New Town, Glasgow City Centre, St Andrews, Stirling, and Perthshire.'
+                ),
+                $this->amenities(
+                    'Onboard Amenities for Directed Hire',
+                    'Executive Comfort',
+                    '5G Wi-Fi, USB-C laptop power, Scottish mineral water, daily broadsheets, and twin umbrellas.'
+                ),
+                $this->timeline(
+                    'A Typical Directed Hire Day',
+                    'Hourly Protocol',
+                    'How your chauffeur manages standby, kerbside staging, and multi-venue transitions.'
+                ),
+                $this->comparison(
+                    'Hourly Chauffeur vs Hailing Multiple Rides',
+                    'Convenience Benchmark',
+                    'Compare having one dedicated car on standby against repeatedly waiting for taxis.'
+                ),
+                $this->testimonials(
+                    'Hourly Chauffeur Hire Reviews',
+                    'Client Praise',
+                    'Testimonials from executives, visiting families, and event coordinators.'
+                ),
+                $this->faq('Hourly Chauffeur Hire Questions', [
+                    ['What is the minimum hire period for hourly service?', 'Our standard minimum hire period is 3 hours for Edinburgh and Glasgow city transit.'],
+                    ['Can we travel outside the city during hourly hire?', 'Yes. Mileage within the agreed regional zone is included, and extended Scottish touring can be accommodated.'],
+                    ['Can we leave personal belongings securely in the vehicle between stops?', 'Yes. Your vehicle is locked and supervised by your chauffeur whenever you step away.'],
+                ]),
+                $this->cta('Need a Dedicated Chauffeur on Standby Today?', 'Select your hours and preferred vehicle. Instant online confirmation with zero hassle.', 'Book hourly hire', '/book?mode=hourly'),
             ]
         );
 
@@ -1467,6 +1637,7 @@ final class ContentSeeder extends Seeder
             'layout' => $type->value,
             'parent_id' => $parent?->id,
             'excerpt' => $excerpt,
+            'hero_image' => $extra['hero_image'] ?? $extra['image'] ?? null,
             'blocks' => $blocks,
             'is_published' => true,
             'show_in_listings' => $listed,
@@ -1654,12 +1825,12 @@ final class ContentSeeder extends Seeder
             ['Manage booking', 'site.manage'],
         ]);
         $make('Services', 'footer_services', [
-            ['Edinburgh Airport', $edi],
-            ['All airport transfers', $airports],
+            ['Airport & FBO transfers', $airports],
+            ['Point-to-point transfers', '/services/point-to-point'],
+            ['Hourly chauffeur hire', '/services/chauffeur-hire'],
             ['Private Highland tours', $tours],
             ['Weddings and events', '/services/weddings-and-events'],
             ['Corporate travel', '/services/corporate-travel'],
-            ['Hotels and partners', '/partners'],
         ]);
         $make('Company', 'footer_company', [
             ['About us', $about],

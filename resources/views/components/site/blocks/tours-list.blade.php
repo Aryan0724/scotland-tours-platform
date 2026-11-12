@@ -9,9 +9,14 @@
         if (filled($page_ids)) { $pages = $pages->sortBy(fn ($p) => array_search((string) $p->id, array_map('strval', $page_ids), true)); }
         $items = $pages->map(function (Page $p) {
             $facts = SiteData::tourFacts($p);
+            $tourImage = $p->hero_image ?: match ($p->slug) {
+                'speyside-whisky-trail' => 'images/editorial/glencoe-tour.png',
+                'golf-st-andrews' => 'images/editorial/heritage-hq.png',
+                default => 'images/editorial/highlands-autumn.png',
+            };
             return [
                 'title' => $p->title,
-                'image' => $p->hero_image,
+                'image' => $tourImage,
                 'scene' => 'loch',
                 'caption' => null,
                 'tag' => null,

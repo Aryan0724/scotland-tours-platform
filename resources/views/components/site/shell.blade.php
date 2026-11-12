@@ -199,6 +199,40 @@
         <div class="acts"><button class="btn sm btn-sovereign" type="button" data-consent="yes"><span class="label">Accept</span></button><button class="btn ghost sm" type="button" data-consent="no"><span class="label">No thanks</span></button></div>
     </div>
 </div>
+
+{{-- Floating 24/7 Concierge Contact Dock --}}
+<div class="floating-contact-dock" id="floatingDock" aria-label="Direct Concierge Contact">
+    @if ($site['phone'])
+        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="floating-btn floating-call-btn" title="Call 24/7 Dispatch Desk" aria-label="Call +44 131 555 0199">
+            <span class="floating-btn-pulse"></span>
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span class="floating-btn-label">24/7 Call</span>
+        </a>
+    @endif
+    <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+        <span class="floating-btn-pulse"></span>
+        <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span class="floating-btn-label">WhatsApp</span>
+    </a>
+</div>
+
+{{-- Mobile Sticky Bottom Capture Bar (Always accessible on phones) --}}
+<div class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick actions">
+    @if ($site['phone'])
+        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="mobile-bar-btn call">
+            <svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span>Call 24/7</span>
+        </a>
+    @endif
+    <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn whatsapp">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span>WhatsApp</span>
+    </a>
+    <a href="{{ route('site.book') }}" class="mobile-bar-btn book">
+        <span>Book Now</span>
+        <svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+</div>
 @endunless
 
 <script src="{{ asset('site/scenes.js') }}" defer></script>
