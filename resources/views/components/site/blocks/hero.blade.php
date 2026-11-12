@@ -2,7 +2,7 @@
 @props(['heading' => '', 'text' => null, 'image' => null, 'scene' => 'hero', 'caption' => null, 'show_booking' => true, 'booking_mode' => 'transfer'])
 @php
     $heroImage = $image ?: 'images/editorial/highlands-autumn.png';
-    $isHome = ($page?->slug === '/' || blank($page?->parent_id));
+    $isHome = ($page?->layout === 'home' || $page?->slug === '/' || $page?->slug === '' || blank($page));
 @endphp
 <section class="hero sovereign-hero" aria-label="Introduction">
     <div class="hero-media-wrap">
@@ -19,13 +19,15 @@
             </div>
             <h1>{{ $heading }}</h1>
             @if ($text)<p class="hero-desc">{{ $text }}</p>@endif
+
+            @if ($show_booking)
+                <div class="hero-console-slot">
+                    <x-site.booking-panel :mode="$booking_mode" :partner="$page?->partner?->booking_slug" :location="$page?->location_id" />
+                </div>
+            @endif
         </div>
     </div>
 </section>
-
-@if ($show_booking)
-    <x-site.booking-panel :mode="$booking_mode" :partner="$page?->partner?->booking_slug" :location="$page?->location_id" />
-@endif
 
 @if ($isHome)
     {{-- Marquee Credentials Ticker --}}

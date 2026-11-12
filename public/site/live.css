@@ -1180,12 +1180,10 @@ dl.kv dt {
 
 .sovereign-hero {
     position: relative;
-    min-height: clamp(520px, 64vh, 660px);
-    display: flex;
-    align-items: center;
+    display: block;
     background: #0D1F17;
-    padding-top: 54px;
-    padding-bottom: 140px; /* Space for the booking card to overlay cleanly */
+    padding-top: clamp(44px, 5.5vw, 68px);
+    padding-bottom: clamp(52px, 6.5vw, 76px);
     box-sizing: border-box;
     overflow: hidden;
 }
@@ -1224,8 +1222,8 @@ dl.kv dt {
     inset: 0;
     background: linear-gradient(180deg, 
         rgba(10, 22, 16, 0.78) 0%, 
-        rgba(10, 22, 16, 0.50) 45%, 
-        rgba(10, 22, 16, 0.95) 100%
+        rgba(10, 22, 16, 0.52) 42%, 
+        rgba(10, 22, 16, 0.92) 100%
     );
     z-index: 2;
     pointer-events: none;
@@ -1276,7 +1274,7 @@ dl.kv dt {
     font-weight: 600;
     color: #FFFFFF !important;
     line-height: 1.15;
-    max-width: 19ch;
+    max-width: 20ch;
     margin: 0 0 16px;
     letter-spacing: -0.02em;
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
@@ -1286,30 +1284,62 @@ dl.kv dt {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: clamp(1rem, 1.25vw, 1.2rem);
     color: rgba(255, 255, 255, 0.92) !important;
-    max-width: 52ch;
+    max-width: 56ch;
     line-height: 1.6;
-    margin: 0;
+    margin: 0 0 28px !important;
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
 }
 
-/* Overlaid Booking Panel */
+/* Sovereign In-Flow Quick-Booking Console */
+.hero-console-slot {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.hero-console-slot .book,
 .book {
     position: relative !important;
     z-index: 10 !important;
-    margin-top: -100px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.hero-console-slot .book .wrap,
+.book .wrap {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+.hero-console-slot .panel,
+.book .panel {
+    background: #FFFFFF !important;
+    border-radius: 14px !important;
+    box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    overflow: hidden;
 }
 
 @media (max-width: 768px) {
     .sovereign-hero {
-        min-height: 480px;
-        padding-top: 40px;
-        padding-bottom: 80px;
+        padding-top: 36px !important;
+        padding-bottom: 44px !important;
+        min-height: auto !important;
     }
     .sovereign-hero h1 {
-        font-size: 1.85rem;
+        font-size: 1.85rem !important;
     }
+    .sovereign-hero .hero-desc {
+        margin: 0 0 20px !important;
+    }
+    .hero-console-slot .book,
     .book {
-        margin-top: -45px !important;
+        margin-top: 0 !important;
     }
 }
 
@@ -3653,9 +3683,13 @@ footer .legal a:hover {
         padding-inline: 16px !important;
     }
     .sovereign-hero {
-        min-height: 420px !important;
+        min-height: auto !important;
         padding-top: 28px !important;
-        padding-bottom: 70px !important;
+        padding-bottom: 36px !important;
+    }
+    .hero-console-slot .book,
+    .book {
+        margin-top: 0 !important;
     }
     .sovereign-hero h1 {
         font-size: 1.45rem !important;

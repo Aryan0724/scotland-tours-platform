@@ -100,7 +100,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:640px){.hero .frame{height:560px}.hero .frame::after{background:linear-gradient(180deg, rgba(22,33,42,.05) 0%, rgba(22,33,42,.74) 70%)}.hero-copy{bottom:150px}}
 
 /* Booking panel */
-.book{position:relative;z-index:3;margin-top:-120px}
+.book{position:relative;z-index:3;margin-top:0}
 .panel{background:var(--paper);border-radius:8px;box-shadow:0 18px 40px -18px rgba(22,33,42,.35), 0 2px 6px rgba(22,33,42,.06)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--stone);padding:0 12px;overflow-x:auto}
 .tabs button{appearance:none;background:none;border:0;font:500 .95rem var(--sans);color:var(--ink-soft);padding:16px 12px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s}

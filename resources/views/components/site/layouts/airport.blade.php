@@ -1,6 +1,11 @@
 @props(['page'])
+@php
+    $hasHero = collect($page->blocks ?? [])->contains(fn ($b) => ($b['type'] ?? '') === 'hero');
+@endphp
 <x-site.shell :page="$page">
-    <x-site.page-hero :page="$page" scene="hero" />
+    @if (! $hasHero)
+        <x-site.page-hero :page="$page" scene="hero" />
+    @endif
     @php $loc = $page->location; @endphp
     @if ($loc)
         <section class="band" style="padding-top:40px;padding-bottom:0"><div class="wrap"><div class="facts-row"><dl>
