@@ -11,7 +11,7 @@ use App\Domain\Booking\Models\Booking;
 use App\Domain\Fleet\Enums\DriverStatus;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Operations\Support\DriverPresence;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Http\Requests\Api\DriverStatusRequest;
 use App\Http\Resources\DriverJobResource;
 use Illuminate\Http\JsonResponse;
@@ -23,7 +23,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  * (on the way, arrived, passenger on board, completed). Drivers only see their own jobs
  * and can only make the moves BookingStatus::driverMayMoveTo() allows.
  */
-final class DriverJobController extends Controller
+final class DriverJobController extends BaseApiController
 {
     public function index(Request $request): AnonymousResourceCollection
     {

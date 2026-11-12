@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Pricing\Infrastructure\PlaceSearch;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /** GET /places?q=: suggestions for the pick-up and drop-off fields. */
-final class PlaceController extends Controller
+final class PlaceController extends BaseApiController
 {
     public function __invoke(Request $request, PlaceSearch $places): JsonResponse
     {

@@ -12,7 +12,7 @@ use App\Domain\Auth\Enums\VerificationChannel;
 use App\Domain\Auth\Enums\VerificationPurpose;
 use App\Domain\Auth\Exceptions\VerificationFailed;
 use App\Domain\Auth\Support\Phone;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Http\Requests\Api\IssueTokenRequest;
 use App\Http\Requests\Api\RegisterRequest;
 use App\Models\User;
@@ -31,7 +31,7 @@ use Propaganistas\LaravelPhone\Rules\Phone as PhoneRule;
  * Customers: register → code by email (and SMS if a phone is given) → verify → token.
  * Drivers: accounts are created by the office; they sign in with email and password.
  */
-final class AuthController extends Controller
+final class AuthController extends BaseApiController
 {
     public function register(RegisterRequest $request, RegisterCustomer $register): JsonResponse
     {

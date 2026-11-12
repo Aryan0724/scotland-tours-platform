@@ -6,7 +6,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Review;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Support\Site\RichText;
 use App\Support\Site\SiteData;
 use Illuminate\Http\JsonResponse;
@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use Z3d0X\FilamentFabricator\Services\PageRoutesService;
 
 /** Landing pages, reviews and legal text for the website. Read-only and cacheable. */
-final class ContentController extends Controller
+final class ContentController extends BaseApiController
 {
     /**
      * A page by its path, e.g. "airports/edinburgh-airport", for the apps. The website itself

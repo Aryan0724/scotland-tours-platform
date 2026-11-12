@@ -8,7 +8,7 @@ use App\Domain\Fleet\Enums\DriverStatus;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Fleet\Support\DriverLedger;
 use App\Domain\Operations\Support\DriverPresence;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use Bavix\Wallet\Models\Transaction;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,7 +18,7 @@ use Illuminate\Validation\Rule;
  * The driver app's own account: live position and availability for the operations
  * centre, and the driver's pay ledger (earnings, collected fares, payouts).
  */
-final class DriverAccountController extends Controller
+final class DriverAccountController extends BaseApiController
 {
     /** Sent every few seconds while the app is open. */
     public function location(Request $request, DriverPresence $presence): JsonResponse

@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Domain\Auth\Exceptions\VerificationFailed;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
+use App\Domain\Helpdesk\Exceptions\HelpdeskRuleViolation;
 use App\Domain\Pricing\Engine\Exceptions\UnquotableJourney;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -52,6 +54,25 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function (UnquotableJourney $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
+        });
+
+        $exceptions->render(function (VerificationFailed $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                    'reason' => $e->reason,
+                ], 422);
+            }
+        });
+
+        $exceptions->render(function (HelpdeskRuleViolation $e, Request $request) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return response()->json([
                     'success' => false,

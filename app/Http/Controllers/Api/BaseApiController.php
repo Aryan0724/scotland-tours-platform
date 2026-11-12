@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Domain\Customer\Models\Customer;
+use App\Domain\Fleet\Enums\DriverStatus;
+use App\Domain\Fleet\Models\Driver;
 use App\Http\Controllers\Controller;
 use App\Support\Traits\ApiResponseTrait;
 use App\Support\Traits\TransactionalTrait;
@@ -49,5 +51,18 @@ abstract class BaseApiController extends Controller
         }
 
         return $user->customer;
+    }
+
+    /**
+     * Get the active driver model for the authenticated user, or abort.
+     */
+    protected function currentDriver(): Driver
+    {
+        $user = $this->currentUser();
+        $driver = $user?->driver;
+
+        abort_if($driver === null || $driver->status !== DriverStatus::Active, 403, 'A driver account is required.');
+
+        return $driver;
     }
 }

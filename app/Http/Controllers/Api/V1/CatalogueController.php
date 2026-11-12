@@ -10,7 +10,7 @@ use App\Domain\Content\Models\Banner;
 use App\Domain\Pricing\Engine\Money;
 use App\Domain\Pricing\Infrastructure\PricingCache;
 use App\Domain\Pricing\Models\Extra;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Http\Resources\VehicleTypeResource;
 use App\Settings\BusinessSettings;
 use App\Settings\MarketingSettings;
@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Cache;
  * Everything the booking form needs in one cached call: cars, extras, known places,
  * payment options, business details and the announcement bar.
  */
-final class CatalogueController extends Controller
+final class CatalogueController extends BaseApiController
 {
     public function __invoke(BusinessSettings $business, PaymentSettings $payments, MarketingSettings $marketing, PricingCache $pricingCache): JsonResponse
     {

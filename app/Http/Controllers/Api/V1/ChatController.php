@@ -15,7 +15,7 @@ use App\Domain\Helpdesk\Actions\StartSupportChat;
 use App\Domain\Helpdesk\Exceptions\HelpdeskRuleViolation;
 use App\Domain\Helpdesk\Models\ChatThread;
 use App\Domain\Helpdesk\Support\Participants;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Http\Requests\Api\SendChatMessageRequest;
 use App\Http\Requests\Api\StartChatRequest;
 use App\Http\Resources\ChatPresenter;
@@ -33,7 +33,7 @@ use Illuminate\Http\Request;
  *
  * Who may write when is decided by SendChatMessage; this controller only works out who is asking.
  */
-final class ChatController extends Controller
+final class ChatController extends BaseApiController
 {
     public function __construct(private readonly ChatPresenter $presenter) {}
 

@@ -15,7 +15,7 @@ use App\Domain\Helpdesk\Exceptions\HelpdeskRuleViolation;
 use App\Domain\Helpdesk\Models\ChatThread;
 use App\Domain\Helpdesk\Models\Ticket;
 use App\Domain\Helpdesk\Support\Participants;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\BaseApiController;
 use App\Http\Requests\Api\RaiseTicketRequest;
 use App\Http\Requests\Api\TicketReplyRequest;
 use App\Http\Resources\TicketResource;
@@ -30,7 +30,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
  * anything else that needs following up. Needs an account, so replies can reach the person.
  * Customers and drivers only see their own tickets, and never internal notes.
  */
-final class TicketController extends Controller
+final class TicketController extends BaseApiController
 {
     public function categories(): JsonResponse
     {
