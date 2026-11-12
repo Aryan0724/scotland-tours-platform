@@ -14,9 +14,13 @@
 /.zed
 /auth.json
 /node_modules
+/package-lock.json
 /public/build
+/public/css
+/public/fonts
 /public/fonts-manifest.dev.json
 /public/hot
+/public/js
 /public/storage
 /storage/*.key
 /storage/pail
