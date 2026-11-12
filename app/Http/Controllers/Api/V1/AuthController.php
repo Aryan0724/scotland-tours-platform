@@ -45,14 +45,14 @@ final class AuthController extends BaseApiController
                 $request->ip(),
             );
         } catch (VerificationFailed $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+            return $this->unprocessable($e->getMessage());
         }
 
-        return response()->json([
+        return $this->created([
             'message' => 'We have sent you a code. Enter it to finish creating your account.',
             'codes_sent_to' => $result['sent'],
             'warnings' => $result['warnings'],
-        ], 201);
+        ]);
     }
 
     /** Verify the email (returns a token when device_name is sent) or the phone number. */
@@ -68,13 +68,13 @@ final class AuthController extends BaseApiController
         $user = $this->customer((string) $data['email']);
         $channel = $data['channel'] === 'phone' ? VerificationChannel::Sms : VerificationChannel::Mail;
         if ($user === null || ($channel === VerificationChannel::Sms && blank($user->phone))) {
-            return response()->json(['message' => 'That code has expired or was already used. Ask for a new one.'], 422);
+            return $this->unprocessable('That code has expired or was already used. Ask for a new one.');
         }
 
         try {
             $confirm->handle($user, $channel, (string) $data['code']);
         } catch (VerificationFailed $e) {
-            return response()->json(['message' => $e->getMessage(), 'reason' => $e->reason], 422);
+            return $this->unprocessable($e->getMessage(), ['reason' => $e->reason]);
         }
 
         $payload = ['message' => $channel === VerificationChannel::Mail ? 'Email confirmed.' : 'Mobile number confirmed.', 'user' => $this->profile($user->refresh())];
@@ -82,14 +82,14 @@ final class AuthController extends BaseApiController
             $payload += $this->issueToken($user, (string) $data['device_name'], ['customer']);
         }
 
-        return response()->json($payload);
+        return $this->ok($payload);
     }
 
     public function resend(Request $request, SendVerificationCode $codes): JsonResponse
     {
         $data = $request->validate(['email' => ['required', 'email'], 'channel' => ['required', Rule::in(['email', 'phone'])]]);
         $user = $this->customer((string) $data['email']);
-        $generic = response()->json(['message' => 'If there is an account waiting for this code, we have sent a new one.']);
+        $generic = $this->ok('If there is an account waiting for this code, we have sent a new one.');
 
         if ($user === null) {
             return $generic;
@@ -102,7 +102,7 @@ final class AuthController extends BaseApiController
                 $codes->handle(VerificationChannel::Mail, $user->email, VerificationPurpose::Verify, $user, $request->ip());
             }
         } catch (VerificationFailed $e) {
-            return response()->json(['message' => $e->getMessage(), 'retry_after' => $e->retryAfter], $e->reason === 'too_soon' ? 429 : 422);
+            return $this->error($e->getMessage(), $e->reason === 'too_soon' ? 429 : 422, ['retry_after' => $e->retryAfter]);
         }
 
         return $generic;
@@ -129,10 +129,10 @@ final class AuthController extends BaseApiController
         }
 
         if ($abilities === ['customer'] && $user->email_verified_at === null) {
-            return response()->json(['message' => 'Please confirm your email address first. We can send you a new code.', 'verification_required' => 'email'], 403);
+            return $this->error('Please confirm your email address first. We can send you a new code.', 403, ['verification_required' => 'email']);
         }
 
-        return response()->json($this->issueToken($user, (string) $request->validated('device_name'), $abilities) + ['user' => $this->profile($user)], 201);
+        return $this->created($this->issueToken($user, (string) $request->validated('device_name'), $abilities) + ['user' => $this->profile($user)]);
     }
 
     public function forgot(Request $request, ResetPasswordWithCode $reset): JsonResponse
@@ -144,7 +144,7 @@ final class AuthController extends BaseApiController
             // same answer either way, so the form can't be used to find out who has an account
         }
 
-        return response()->json(['message' => 'If there is an account for this email, we have sent a code to reset the password.']);
+        return $this->ok('If there is an account for this email, we have sent a code to reset the password.');
     }
 
     public function reset(Request $request, ResetPasswordWithCode $reset): JsonResponse
@@ -158,15 +158,15 @@ final class AuthController extends BaseApiController
         try {
             $reset->reset((string) $data['email'], (string) $data['code'], (string) $data['password']);
         } catch (VerificationFailed $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+            return $this->unprocessable($e->getMessage());
         }
 
-        return response()->json(['message' => 'Your password has been changed. Please sign in again.']);
+        return $this->ok('Your password has been changed. Please sign in again.');
     }
 
     public function me(Request $request): JsonResponse
     {
-        return response()->json(['user' => $this->profile($request->user())]);
+        return $this->ok(['user' => $this->profile($request->user())]);
     }
 
     /** Update name or mobile number. A new number has to be verified again. */
@@ -199,14 +199,14 @@ final class AuthController extends BaseApiController
         }
         $user->save();
 
-        return response()->json(['user' => $this->profile($user), 'warning' => $warning]);
+        return $this->ok(['user' => $this->profile($user), 'warning' => $warning]);
     }
 
     public function logout(Request $request): JsonResponse
     {
         $request->user()?->currentAccessToken()?->delete();
 
-        return response()->json(status: 204);
+        return $this->json(status: 204);
     }
 
     private function customer(string $email): ?User

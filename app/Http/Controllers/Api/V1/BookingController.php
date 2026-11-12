@@ -44,7 +44,7 @@ final class BookingController extends BaseApiController
         try {
             $booking = $create->handle($request->toBookingData($source, $customerId));
         } catch (BookingRuleViolation|UnquotableJourney $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+            return $this->unprocessable($e->getMessage());
         }
 
         $payment = null;
@@ -52,10 +52,11 @@ final class BookingController extends BaseApiController
             $result = $gateway->createPaymentIntent($booking, $booking->total_pence);
             if (! $result->successful) {
                 // The booking stays pending and is released automatically if never paid.
-                return response()->json([
-                    'message' => 'We could not start the card payment. Please try again or call us.',
-                    'booking' => ['reference' => $booking->reference],
-                ], 502);
+                return $this->error(
+                    'We could not start the card payment. Please try again or call us.',
+                    502,
+                    ['booking' => ['reference' => $booking->reference]]
+                );
             }
 
             $booking->payments()->create([
@@ -70,11 +71,11 @@ final class BookingController extends BaseApiController
             $payment = ['client_secret' => $result->clientSecret, 'amount_pence' => $booking->total_pence];
         }
 
-        return response()->json([
+        return $this->created([
             'booking' => BookingResource::make($booking->load(['vehicleType', 'returnLeg.vehicleType']))->resolve($request),
             'manage_token' => ManageToken::for($booking),
             'payment' => $payment,
-        ], 201);
+        ]);
     }
 
     /** POST /bookings/lookup: reference + email → booking and manage token. Throttled. */
@@ -87,10 +88,10 @@ final class BookingController extends BaseApiController
 
         if ($booking === null) {
             // Same answer whether the reference or the email is wrong.
-            return response()->json(['message' => 'We could not find a booking with those details.'], 404);
+            return $this->notFound('We could not find a booking with those details.');
         }
 
-        return response()->json([
+        return $this->ok([
             'booking' => BookingResource::make($booking->load(['vehicleType', 'driver', 'vehicle', 'returnLeg.vehicleType', 'returnLeg.driver', 'returnLeg.vehicle']))->resolve($request),
             'manage_token' => ManageToken::for($booking),
         ]);
@@ -100,7 +101,7 @@ final class BookingController extends BaseApiController
     {
         $booking = $this->authorised($request, $reference);
 
-        return response()->json(['booking' => BookingResource::make($booking->load(['vehicleType', 'driver', 'vehicle', 'returnLeg.vehicleType', 'returnLeg.driver', 'returnLeg.vehicle']))->resolve($request)]);
+        return $this->ok(['booking' => BookingResource::make($booking->load(['vehicleType', 'driver', 'vehicle', 'returnLeg.vehicleType', 'returnLeg.driver', 'returnLeg.vehicle']))->resolve($request)]);
     }
 
     /** What the customer would get back if they cancelled now. */
@@ -109,7 +110,7 @@ final class BookingController extends BaseApiController
         $booking = $this->authorised($request, $reference);
         $outcome = $cancel->preview($booking);
 
-        return response()->json([
+        return $this->ok([
             'can_cancel' => $booking->status->canTransitionTo(BookingStatus::Cancelled),
             'refund' => ['pence' => $outcome->refundPence, 'formatted' => Money::pence($outcome->refundPence)->format()],
             'summary' => $outcome->summary(),
@@ -124,10 +125,10 @@ final class BookingController extends BaseApiController
         try {
             $outcome = $cancel->handle($booking, CancelledBy::Customer, $reason !== '' ? $reason : 'Cancelled online by the customer', $booking->customer);
         } catch (BookingRuleViolation $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+            return $this->unprocessable($e->getMessage());
         }
 
-        return response()->json([
+        return $this->ok([
             'booking' => BookingResource::make($booking->refresh()->load('vehicleType'))->resolve($request),
             'refund' => ['pence' => $outcome->refundPence, 'formatted' => Money::pence($outcome->refundPence)->format()],
             'summary' => $outcome->summary(),
@@ -142,10 +143,10 @@ final class BookingController extends BaseApiController
         try {
             $change = $changes->handle($booking, $request->validated(), 'customer');
         } catch (BookingRuleViolation|UnquotableJourney $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+            return $this->unprocessable($e->getMessage());
         }
 
-        return response()->json([
+        return $this->json([
             'message' => 'Thanks. We will confirm the change by email shortly.',
             'new_total' => $change->new_total_pence !== null ? ['pence' => $change->new_total_pence, 'formatted' => Money::pence($change->new_total_pence)->format()] : null,
         ], 202);

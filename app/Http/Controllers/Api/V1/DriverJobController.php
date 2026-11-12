@@ -8,7 +8,6 @@ use App\Domain\Booking\Actions\TransitionBooking;
 use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
 use App\Domain\Booking\Models\Booking;
-use App\Domain\Fleet\Enums\DriverStatus;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Operations\Support\DriverPresence;
 use App\Http\Controllers\Api\BaseApiController;
@@ -27,7 +26,7 @@ final class DriverJobController extends BaseApiController
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        $driver = $this->driver($request);
+        $driver = $this->currentDriver();
 
         $jobs = Booking::query()
             ->where('driver_id', $driver->id)
@@ -42,7 +41,7 @@ final class DriverJobController extends BaseApiController
 
     public function history(Request $request): AnonymousResourceCollection
     {
-        $driver = $this->driver($request);
+        $driver = $this->currentDriver();
 
         return DriverJobResource::collection(
             Booking::query()->where('driver_id', $driver->id)->where('status', BookingStatus::Completed)
@@ -69,33 +68,25 @@ final class DriverJobController extends BaseApiController
 
     private function move(Request $request, Booking $booking, BookingStatus $to, TransitionBooking $transition, ?string $note): JsonResponse
     {
-        $driver = $this->driver($request);
+        $driver = $this->currentDriver();
         abort_unless($booking->driver_id === $driver->id, 404);
 
         if (! $booking->status->driverMayMoveTo($to)) {
-            return response()->json(['message' => "This job is {$booking->status->getLabel()} and can't be moved to {$to->getLabel()}."], 409);
+            return $this->error("This job is {$booking->status->getLabel()} and can't be moved to {$to->getLabel()}.", 409);
         }
 
         try {
             $updated = $transition->handle($booking, $to, $driver, $note);
         } catch (BookingRuleViolation $e) {
-            return response()->json(['message' => $e->getMessage()], 409);
+            return $this->error($e->getMessage(), 409);
         }
 
         app(DriverPresence::class)->refresh($driver);
 
         if ($to === BookingStatus::Confirmed) {
-            return response()->json(['message' => 'Job declined. The office has been told.']);
+            return $this->ok('Job declined. The office has been told.');
         }
 
-        return response()->json(['job' => DriverJobResource::make($updated->load(['customer', 'vehicleType', 'pickupLocation']))->resolve($request)]);
-    }
-
-    private function driver(Request $request): Driver
-    {
-        $driver = $request->user()?->driver;
-        abort_if($driver === null || $driver->status !== DriverStatus::Active, 403, 'Your driver account is not active.');
-
-        return $driver;
+        return $this->ok(['job' => DriverJobResource::make($updated->load(['customer', 'vehicleType', 'pickupLocation']))->resolve($request)]);
     }
 }

@@ -42,3 +42,6 @@ Route::name('site.')->group(function (): void {
 
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
+
+Route::get('swagger', fn () => view('swagger'))->name('swagger');
+Route::redirect('api/documentation', '/swagger');

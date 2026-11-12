@@ -55,7 +55,7 @@ final class CatalogueController extends BaseApiController
             ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))
             ->latest()->first(['message', 'link_url']);
 
-        return response()->json([
+        return $this->ok([
             ...$data,
             'payment_methods' => $payments->accepted_methods,
             'business' => [

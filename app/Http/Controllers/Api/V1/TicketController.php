@@ -36,7 +36,7 @@ final class TicketController extends BaseApiController
     {
         $categories = Category::query()->visible()->orderBy('id')->get(['slug', 'name']);
 
-        return response()->json(['data' => $categories->map(fn (Category $c): array => ['slug' => $c->slug, 'name' => $c->name])->all()]);
+        return $this->ok(['data' => $categories->map(fn (Category $c): array => ['slug' => $c->slug, 'name' => $c->name])->all()]);
     }
 
     public function index(Request $request): AnonymousResourceCollection
@@ -61,7 +61,7 @@ final class TicketController extends BaseApiController
             $booking = Booking::query()->where('reference', strtoupper((string) $data['booking_reference']))->first();
             $mine = $booking !== null && ($party instanceof Customer ? $booking->customer_id === $party->id : $booking->driver_id === $party->id);
             if (! $mine) {
-                return response()->json(['message' => 'We could not find that booking.', 'errors' => ['booking_reference' => ['We could not find that booking.']]], 422);
+                return $this->unprocessable('We could not find that booking.', ['errors' => ['booking_reference' => ['We could not find that booking.']]]);
             }
         }
 
@@ -69,7 +69,7 @@ final class TicketController extends BaseApiController
         if (filled($data['chat_id'] ?? null)) {
             $thread = ChatThread::query()->find((int) $data['chat_id']);
             if ($thread === null || ! Participants::canUse($thread, $party)) {
-                return response()->json(['message' => 'We could not find that chat.', 'errors' => ['chat_id' => ['We could not find that chat.']]], 422);
+                return $this->unprocessable('We could not find that chat.', ['errors' => ['chat_id' => ['We could not find that chat.']]]);
             }
         }
 
@@ -86,17 +86,17 @@ final class TicketController extends BaseApiController
                 thread: $thread,
             );
         } catch (HelpdeskRuleViolation $e) {
-            return response()->json(['message' => $e->getMessage()], 422);
+            return $this->unprocessable($e->getMessage());
         }
 
-        return response()->json(['ticket' => TicketResource::make($ticket->load(['category', 'booking', 'publicReplies']))->resolve($request)], 201);
+        return $this->created(['ticket' => TicketResource::make($ticket->load(['category', 'booking', 'publicReplies']))->resolve($request)]);
     }
 
     public function show(Request $request, string $reference): JsonResponse
     {
         $ticket = $this->find($request, $reference);
 
-        return response()->json(['ticket' => TicketResource::make($ticket->load(['category', 'booking', 'publicReplies']))->resolve($request)]);
+        return $this->ok(['ticket' => TicketResource::make($ticket->load(['category', 'booking', 'publicReplies']))->resolve($request)]);
     }
 
     public function reply(TicketReplyRequest $request, string $reference, ReplyToTicket $reply): JsonResponse
@@ -107,10 +107,10 @@ final class TicketController extends BaseApiController
         try {
             $reply->handle($ticket, $request->user(), $party instanceof Customer ? Party::Customer : Party::Driver, (string) $request->validated('body'));
         } catch (HelpdeskRuleViolation $e) {
-            return response()->json(['message' => $e->getMessage()], 409);
+            return $this->error($e->getMessage(), 409);
         }
 
-        return response()->json(['ticket' => TicketResource::make($ticket->refresh()->load(['category', 'booking', 'publicReplies']))->resolve($request)], 201);
+        return $this->created(['ticket' => TicketResource::make($ticket->refresh()->load(['category', 'booking', 'publicReplies']))->resolve($request)]);
     }
 
     private function find(Request $request, string $reference): Ticket

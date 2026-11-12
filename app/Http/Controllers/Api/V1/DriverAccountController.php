@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
-use App\Domain\Fleet\Enums\DriverStatus;
 use App\Domain\Fleet\Models\Driver;
 use App\Domain\Fleet\Support\DriverLedger;
 use App\Domain\Operations\Support\DriverPresence;
@@ -32,14 +31,14 @@ final class DriverAccountController extends BaseApiController
             'availability' => ['nullable', Rule::in(DriverPresence::AVAILABILITY)],
         ]);
 
-        $snapshot = $presence->update($this->driver($request), $data);
+        $snapshot = $presence->update($this->currentDriver(), $data);
 
-        return response()->json(['state' => $snapshot['state'], 'availability' => $snapshot['availability'], 'job' => $snapshot['job']]);
+        return $this->ok(['state' => $snapshot['state'], 'availability' => $snapshot['availability'], 'job' => $snapshot['job']]);
     }
 
     public function earnings(Request $request, DriverLedger $ledger): JsonResponse
     {
-        $driver = $this->driver($request);
+        $driver = $this->currentDriver();
         $summary = $ledger->summary($driver);
 
         $entries = $ledger->entries($driver)->latest('id')->limit(100)->get()->map(fn (Transaction $t): array => [
@@ -53,18 +52,10 @@ final class DriverAccountController extends BaseApiController
             'status' => $t->confirmed ? 'approved' : 'awaiting_approval',
         ]);
 
-        return response()->json([
+        return $this->ok([
             'balance_pence' => $summary['balance_pence'],
             'awaiting_approval_pence' => $summary['pending_pence'],
             'entries' => $entries,
         ]);
-    }
-
-    private function driver(Request $request): Driver
-    {
-        $driver = $request->user()?->driver;
-        abort_if($driver === null || $driver->status !== DriverStatus::Active, 403, 'Your driver account is not active.');
-
-        return $driver;
     }
 }

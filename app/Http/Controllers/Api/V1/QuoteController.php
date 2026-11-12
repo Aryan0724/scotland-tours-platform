@@ -47,14 +47,14 @@ final class QuoteController extends BaseApiController
         }
 
         if ($results === []) {
-            return response()->json([
-                'message' => $problem ?? 'No car is available for this group size. Send us an enquiry and we will quote.',
-                'quotes' => [],
-            ], 422);
+            return $this->unprocessable(
+                $problem ?? 'No car is available for this group size. Send us an enquiry and we will quote.',
+                ['quotes' => []]
+            );
         }
 
         usort($results, fn (array $a, array $b): int => $a['quote']->total->pence <=> $b['quote']->total->pence);
 
-        return response()->json(['quotes' => QuoteResource::collection($results)->resolve($request)]);
+        return $this->ok(['quotes' => QuoteResource::collection($results)->resolve($request)]);
     }
 }

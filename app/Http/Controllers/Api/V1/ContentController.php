@@ -26,7 +26,7 @@ final class ContentController extends BaseApiController
         abort_unless($page instanceof Page && $page->is_published, 404);
         $page->loadMissing(['route', 'location']);
 
-        return response()->json([
+        return $this->ok([
             'url' => $page->getUrl(),
             'type' => $page->layout,
             'title' => $page->title,
@@ -44,7 +44,7 @@ final class ContentController extends BaseApiController
 
     public function pages(): JsonResponse
     {
-        return response()->json([
+        return $this->ok([
             'pages' => Page::query()->published()->orderBy('title')->get()
                 ->map(fn (Page $p): array => ['url' => $p->getUrl(), 'type' => $p->layout, 'title' => $p->title, 'summary' => $p->excerpt, 'updated_at' => $p->updated_at?->toIso8601String()])
                 ->all(),
@@ -57,7 +57,7 @@ final class ContentController extends BaseApiController
             ->limit(min(50, max(1, $request->integer('limit', 12))))
             ->get(['author_name', 'author_location', 'rating', 'body', 'source', 'reviewed_on']);
 
-        return response()->json([
+        return $this->ok([
             'average' => round((float) Review::query()->where('is_published', true)->avg('rating'), 1),
             'count' => Review::query()->where('is_published', true)->count(),
             'reviews' => $reviews,
@@ -73,7 +73,7 @@ final class ContentController extends BaseApiController
 
         $html = collect($page->blocks ?? [])->where('type', 'rich_text')->map(fn (array $b): string => RichText::render($b['data']['body'] ?? ''))->implode("\n");
 
-        return response()->json(['document' => $document, 'title' => $page->title, 'body' => $html, 'updated_at' => $page->updated_at?->toIso8601String()])
+        return $this->ok(['document' => $document, 'title' => $page->title, 'body' => $html, 'updated_at' => $page->updated_at?->toIso8601String()])
             ->setPublic()->setMaxAge(600);
     }
 }

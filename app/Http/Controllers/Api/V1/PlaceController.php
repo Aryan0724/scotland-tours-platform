@@ -16,6 +16,6 @@ final class PlaceController extends BaseApiController
     {
         $q = (string) $request->validate(['q' => ['required', 'string', 'max:120']])['q'];
 
-        return response()->json(['places' => $places->search($q)]);
+        return $this->ok(['places' => $places->search($q)]);
     }
 }

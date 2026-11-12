@@ -17,6 +17,6 @@ final class LeadController extends BaseApiController
         $data = $request->safe()->except(['website']);
         $capture->handle($data);
 
-        return $this->createdResponse(null, 'Thank you. We will be in touch within a few hours.');
+        return $this->created('Thank you. We will be in touch within a few hours.');
     }
 }
