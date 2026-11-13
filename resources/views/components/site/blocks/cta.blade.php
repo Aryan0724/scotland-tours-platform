@@ -4,11 +4,11 @@
         <div class="conversion-box">
             <div class="conversion-content">
                 <span class="conversion-eyebrow">Immediate Chauffeur Orchestration</span>
-                <h2 class="conversion-title">{{ $heading }}</h2>
-                @if ($text)<p class="conversion-text">{{ $text }}</p>@endif
+                <h2 class="conversion-title">{{ html_entity_decode((string) $heading, ENT_QUOTES, 'UTF-8') }}</h2>
+                @if ($text)<p class="conversion-text">{{ html_entity_decode((string) $text, ENT_QUOTES, 'UTF-8') }}</p>@endif
                 <div class="conversion-acts">
                     <a class="btn btn-sovereign lg" href="{{ $button_url ?: route('site.enquiry') }}">
-                        <span class="label">{{ $button_label }}</span>
+                        <span class="label">{{ html_entity_decode((string) $button_label, ENT_QUOTES, 'UTF-8') }}</span>
                         <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
                     </a>
                     @if ($show_phone && ($site['phone'] ?? null))

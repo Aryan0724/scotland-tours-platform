@@ -2250,12 +2250,14 @@ footer .legal a:hover {
 }
 
 .conversion-box {
-    background: linear-gradient(135deg, #0E231A 0%, #143D2B 100%);
+    background: linear-gradient(135deg, #0A1C14 0%, #113424 50%, #16422F 100%);
+    border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 20px;
-    padding: clamp(36px, 6vw, 64px);
+    padding: clamp(32px, 5vw, 60px);
     position: relative;
     overflow: hidden;
     color: #FFFFFF;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
 .conversion-content {
@@ -2294,17 +2296,50 @@ footer .legal a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
+    align-items: center;
+}
+
+.conversion-acts .btn {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.conversion-acts .btn-sovereign {
+    background: linear-gradient(135deg, #F4D375 0%, #D4AF37 50%, #B89025 100%) !important;
+    border: 1px solid #FFE494 !important;
+    color: #0A1910 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.38) !important;
+}
+
+.conversion-acts .btn-sovereign:hover {
+    background: linear-gradient(135deg, #FFE494 0%, #E5C365 50%, #C5A03A 100%) !important;
+    box-shadow: 0 6px 24px rgba(212, 175, 55, 0.5) !important;
+    transform: translateY(-2px);
+}
+
+.conversion-acts .btn-sovereign .arrow,
+.conversion-acts .btn-sovereign svg {
+    stroke: #0A1910 !important;
+    color: #0A1910 !important;
 }
 
 .conversion-phone-btn {
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #FFFFFF;
+    border-color: rgba(212, 175, 55, 0.45) !important;
+    color: #F5D77F !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    font-weight: 700 !important;
+}
+
+.conversion-phone-btn svg {
+    color: #D4AF37 !important;
 }
 
 .conversion-phone-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: #FFFFFF;
-    color: #FFFFFF;
+    background: rgba(212, 175, 55, 0.16) !important;
+    border-color: #D4AF37 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
 }
 
 .conversion-crest-watermark {
@@ -2313,6 +2348,52 @@ footer .legal a:hover {
     bottom: -40px;
     color: rgba(212, 175, 55, 0.08);
     pointer-events: none;
+    z-index: 1;
+}
+
+@media (max-width: 640px) {
+    .conversion-box {
+        padding: 28px 18px !important;
+        border-radius: 16px !important;
+    }
+
+    .conversion-acts {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 12px !important;
+    }
+
+    .conversion-acts .btn {
+        width: 100% !important;
+        min-height: 48px !important;
+        height: auto !important;
+        padding: 12px 16px !important;
+        font-size: 0.92rem !important;
+        white-space: normal !important;
+        word-break: normal !important;
+        text-align: center !important;
+        justify-content: center !important;
+    }
+
+    .conversion-acts .btn .label {
+        white-space: normal !important;
+        word-break: normal !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .conversion-box {
+        padding: 22px 14px !important;
+    }
+
+    .conversion-acts .btn {
+        font-size: 0.86rem !important;
+        padding: 10px 12px !important;
+    }
+}
     z-index: 1;
 }
 

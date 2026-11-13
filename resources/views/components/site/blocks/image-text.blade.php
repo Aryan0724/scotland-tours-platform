@@ -35,7 +35,7 @@
             @if ($button_label && $button_url)
                 <div style="margin-top: 28px;">
                     <a href="{{ $button_url }}" class="btn btn-sovereign">
-                        <span>{{ $button_label }}</span>
+                        <span>{{ html_entity_decode((string) $button_label, ENT_QUOTES, 'UTF-8') }}</span>
                         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </a>
                 </div>
