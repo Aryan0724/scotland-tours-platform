@@ -144,27 +144,23 @@
                                 <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
                             </a>
                             <div class="nav-dropdown-menu nav-dropdown-services">
-                                <div class="dropdown-header">
+                                <div class="dropdown-header compact">
                                     <div class="dropdown-eyebrow">Chauffeur Disciplines</div>
                                     <div class="dropdown-title">Executive Chauffeur Services</div>
-                                    <p class="dropdown-sub">Council-licensed fleet and RoSPA-vetted drivers across Edinburgh, Glasgow, St Andrews, and the Highlands.</p>
                                 </div>
-                                <div class="dropdown-services-grid">
+                                <div class="dropdown-services-list">
                                     @foreach ($serviceNavItems as $s)
-                                        <a href="{{ $s['url'] }}" class="dropdown-service-card">
-                                            <div class="service-card-top">
-                                                <span class="service-card-title">{{ $s['title'] }}</span>
-                                                @if (!empty($s['badge']))
-                                                    <span class="service-card-badge">{{ $s['badge'] }}</span>
-                                                @endif
-                                            </div>
-                                            <p class="service-card-desc">{{ $s['desc'] }}</p>
+                                        <a href="{{ $s['url'] }}" class="dropdown-service-item">
+                                            <span class="service-item-title">{{ $s['title'] }}</span>
+                                            @if (!empty($s['badge']))
+                                                <span class="service-item-badge">{{ $s['badge'] }}</span>
+                                            @endif
                                         </a>
                                     @endforeach
                                 </div>
                                 <div class="dropdown-footer">
                                     <a href="{{ url('/services') }}" class="dropdown-all-link">
-                                        <span>Explore all chauffeur disciplines &amp; standards</span>
+                                        <span>View all services</span>
                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                                     </a>
                                 </div>
@@ -263,27 +259,23 @@
                         <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
                     </a>
                     <div class="nav-dropdown-menu nav-dropdown-services">
-                        <div class="dropdown-header">
+                        <div class="dropdown-header compact">
                             <div class="dropdown-eyebrow">Chauffeur Disciplines</div>
                             <div class="dropdown-title">Executive Chauffeur Services</div>
-                            <p class="dropdown-sub">Council-licensed fleet and RoSPA-vetted drivers across Edinburgh, Glasgow, St Andrews, and the Highlands.</p>
                         </div>
-                        <div class="dropdown-services-grid">
+                        <div class="dropdown-services-list">
                             @foreach ($serviceNavItems as $s)
-                                <a href="{{ $s['url'] }}" class="dropdown-service-card">
-                                    <div class="service-card-top">
-                                        <span class="service-card-title">{{ $s['title'] }}</span>
-                                        @if (!empty($s['badge']))
-                                            <span class="service-card-badge">{{ $s['badge'] }}</span>
-                                        @endif
-                                    </div>
-                                    <p class="service-card-desc">{{ $s['desc'] }}</p>
+                                <a href="{{ $s['url'] }}" class="dropdown-service-item">
+                                    <span class="service-item-title">{{ $s['title'] }}</span>
+                                    @if (!empty($s['badge']))
+                                        <span class="service-item-badge">{{ $s['badge'] }}</span>
+                                    @endif
                                 </a>
                             @endforeach
                         </div>
                         <div class="dropdown-footer">
                             <a href="{{ url('/services') }}" class="dropdown-all-link">
-                                <span>Explore all chauffeur disciplines &amp; standards</span>
+                                <span>View all services</span>
                                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                             </a>
                         </div>
