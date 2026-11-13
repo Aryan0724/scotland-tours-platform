@@ -1403,6 +1403,80 @@ dl.kv dt {
     color: var(--ink);
 }
 
+/* Quick Booking Precision Grid & Label Balancing */
+.panel .field {
+    min-width: 0;
+}
+
+.panel .field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.panel .field input,
+.panel .field select {
+    font-size: 0.95rem;
+    height: 48px;
+    box-sizing: border-box;
+}
+
+.panel .field input[type="datetime-local"] {
+    font-size: 0.92rem;
+    min-width: 190px;
+    padding-inline: 8px 10px;
+}
+
+@media (min-width: 1000px) {
+    .panel .fields {
+        display: grid !important;
+        grid-template-columns: 1.2fr 1.3fr minmax(215px, 1.2fr) minmax(115px, 0.85fr) auto !important;
+        gap: 12px !important;
+        align-items: flex-end !important;
+        padding: 18px 20px !important;
+    }
+
+    .panel[data-mode="hourly"] .fields,
+    .panel[data-mode="tour"] .fields {
+        grid-template-columns: 1.5fr minmax(215px, 1.2fr) minmax(140px, 0.8fr) auto !important;
+    }
+
+    .panel[data-mode="p2p"] .fields {
+        grid-template-columns: 1.35fr 1.45fr minmax(215px, 1.2fr) auto !important;
+    }
+
+    .panel .fields .go {
+        align-self: flex-end !important;
+    }
+
+    .panel .fields .go .btn {
+        height: 48px !important;
+        white-space: nowrap !important;
+    }
+}
+
+.panel .row2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+.panel .check {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--ink);
+}
+
 @media (max-width: 768px) {
     .sovereign-hero {
         padding-top: 36px !important;
@@ -2972,7 +3046,7 @@ footer .legal a:hover {
 
 .protocol-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
     gap: 20px;
 }
 

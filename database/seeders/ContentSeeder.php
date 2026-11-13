@@ -815,6 +815,7 @@ final class ContentSeeder extends Seeder
                         ['time' => '11:00', 'title' => 'Bridal Party Collection', 'desc' => 'Chauffeur arrives 30 mins early at bridal dressing residence or hotel.'],
                         ['time' => '12:30', 'title' => 'Ceremony Venue Arrival', 'desc' => 'Graceful door presentation and photography window before ceremony.'],
                         ['time' => '14:30', 'title' => 'Reception Estate Transfer', 'desc' => 'Couple\'s private champagne transit to castle reception venue.'],
+                        ['time' => '18:00', 'title' => 'Golden Hour & Castle Portraits', 'desc' => 'Chauffeur positions flagship car on estate grounds for sunset photography.'],
                         ['time' => 'Midnight', 'title' => 'Guest Shuttles Return', 'desc' => 'Scheduled shuttles delivering guests safely back to city hotels.'],
                     ]
                 ),
