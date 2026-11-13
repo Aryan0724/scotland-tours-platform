@@ -1780,18 +1780,15 @@ footer .legal a:hover {
 }
 
 /* Dark-Themed Sections Inversion */
-.aviation-section .sovereign-eyebrow,
-.gallery-section .sovereign-eyebrow {
+.aviation-section .sovereign-eyebrow {
     color: #D4AF37;
 }
 
-.aviation-section .sovereign-title,
-.gallery-section .sovereign-title {
+.aviation-section .sovereign-title {
     color: #FFFFFF !important;
 }
 
-.aviation-section .sovereign-subtitle,
-.gallery-section .sovereign-subtitle {
+.aviation-section .sovereign-subtitle {
     color: rgba(226, 236, 229, 0.84) !important;
 }
 
@@ -2327,6 +2324,18 @@ footer .legal a:hover {
 /* 1. EDITORIAL GALLERY */
 .gallery-section {
     padding-block: 72px;
+}
+
+.gallery-section .sovereign-eyebrow {
+    color: #B89025 !important;
+}
+
+.gallery-section .sovereign-title {
+    color: #0D1F17 !important;
+}
+
+.gallery-section .sovereign-subtitle {
+    color: #53675E !important;
 }
 
 .gallery-grid {
