@@ -15,18 +15,35 @@ unescaped user HTML — are **not present**. What remains is mostly **deployment
 configuration hardening**, plus a few small code tidy-ups. One item (debug mode in
 production) is high priority and should be fixed today.
 
-| # | Finding | Severity |
-|---|---------|----------|
-| 1 | `APP_DEBUG=true` on the production server | High |
-| 2 | No security headers (frame, nosniff, referrer, CSP) | Medium |
-| 3 | No app-level HTTPS enforcement / HSTS | Medium |
-| 4 | Sanctum API tokens never expire | Medium |
-| 5 | Trusted proxies unset → IP rate-limits and logged IPs are wrong behind Nginx | Medium |
-| 6 | Session cookie not forced `Secure` | Low–Medium |
-| 7 | Password reset skips the breach-database check that registration uses | Low |
-| 8 | No `composer audit` in CI | Low |
-| 9 | CORS `allowed_methods` omits `PATCH` | Low (functional) |
-| 10 | `Page` model uses `$guarded = ['id']` | Informational |
+| # | Finding | Severity | Status |
+|---|---------|----------|--------|
+| 1 | `APP_DEBUG=true` on the production server | High | **Before go-live** (debug wanted in dev) |
+| 2 | No security headers (frame, nosniff, referrer, CSP) | Medium | Fixed (CSP still before go-live) |
+| 3 | No app-level HTTPS enforcement / HSTS | Medium | **Before go-live** (no dev TLS cert) |
+| 4 | Sanctum API tokens never expire | Medium | Fixed |
+| 5 | Trusted proxies unset → IP rate-limits and logged IPs are wrong behind Nginx | Medium | **Before go-live** (prod env var) |
+| 6 | Session cookie not forced `Secure` | Low–Medium | **Before go-live** (prod env var) |
+| 7 | Password reset skips the breach-database check that registration uses | Low | Fixed |
+| 8 | No `composer audit` in CI | Low | Fixed |
+| 9 | CORS `allowed_methods` omits `PATCH` | Low (functional) | Fixed |
+| 10 | `Page` model carried a redundant `$guarded = ['id']` | Informational | Fixed |
+
+**Fixed in this PR (code):** #2 (baseline security-headers middleware — `X-Frame-Options`,
+`X-Content-Type-Options`, `Referrer-Policy`, `X-Permitted-Cross-Domain-Policies`; CSP + HSTS
+deferred to go-live), #4 (Sanctum tokens now expire — 30-day default via
+`SANCTUM_TOKEN_EXPIRATION_MINUTES`), #7 (`->uncompromised()` on password reset), #8
+(`composer audit` step in CI), #9 (`PATCH`/`PUT` added to CORS), #10 (removed the dead
+`$guarded` — `$fillable` already governed mass assignment).
+
+**Before go-live — production `.env` / infra (not code):**
+- **#1** set `APP_DEBUG=false` and `APP_ENV=production`, then `php artisan optimize`.
+- **#3** terminate HTTPS everywhere, add `URL::forceScheme('https')` for production, and send
+  an HSTS header (and a tuned Content-Security-Policy) from the `SecurityHeaders` middleware.
+- **#5** set `TRUSTED_PROXIES` to the reverse-proxy address so rate limits and the audit log see
+  real client IPs.
+- **#6** set `SESSION_SECURE_COOKIE=true` once the site is HTTPS-only.
+
+The `.env.example` now documents each of these env settings inline.
 
 ---
 
@@ -157,14 +174,13 @@ aren't subject to CORS, so this bites only a browser-based client of the API.
 
 **Fix:** add `PATCH` (and `PUT` if used) to `allowed_methods`.
 
-### 10. `Page` model uses `$guarded = ['id']` — **Informational**
+### 10. `Page` model carried a redundant `$guarded = ['id']` — **Informational**
 
-Every other model uses an explicit `$fillable` allowlist; `Content\Models\Page` guards only
-`id`, so every other column is mass-assignable. Page content is authored only by staff through
-the Fabricator page builder, so the risk is limited to a compromised/over-broad staff account.
+`Content\Models\Page` declared **both** an explicit `$fillable` allowlist and `$guarded = ['id']`.
+Laravel uses `$fillable` whenever it is non-empty, so the `$guarded` line was dead and
+misleading — mass assignment was already constrained to the allowlist.
 
-**Fix (optional):** switch to an explicit `$fillable` for consistency with the rest of the
-domain.
+**Fix (done):** removed the redundant `$guarded` line.
 
 ---
 

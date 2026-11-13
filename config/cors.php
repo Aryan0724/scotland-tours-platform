@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 return [
     'paths' => ['api/*'],
-    'allowed_methods' => ['GET', 'POST', 'DELETE', 'OPTIONS'],
+    'allowed_methods' => ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
     'allowed_origins' => array_values(array_filter(explode(',', (string) env('API_ALLOWED_ORIGINS', '')))),
     'allowed_origins_patterns' => [],
     'allowed_headers' => ['Content-Type', 'Accept', 'Authorization', 'X-Manage-Token', 'X-Requested-With'],
