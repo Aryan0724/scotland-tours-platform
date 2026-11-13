@@ -5,11 +5,14 @@
    ========================================================= */
 
 /* Universal Reset */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     margin: 0 !important;
     padding: 0;
     width: 100% !important;
@@ -45,6 +48,7 @@ html, body {
     .drivers {
         grid-template-columns: 1fr 1fr;
     }
+
     .drivers.flip .frame {
         order: 2;
     }
@@ -205,7 +209,8 @@ html, body {
     font-weight: 600;
     color: #0D1F17 !important;
     text-decoration: none !important;
-    white-space: nowrap !important; /* CRITICAL: NEVER BREAKS PHONE NUMBER ACROSS 2 LINES */
+    white-space: nowrap !important;
+    /* CRITICAL: NEVER BREAKS PHONE NUMBER ACROSS 2 LINES */
     padding: 7px 12px;
     border-radius: 6px;
     background: rgba(13, 31, 23, 0.04);
@@ -380,10 +385,12 @@ html, body {
     .top .nav {
         gap: 12px !important;
     }
+
     .top .nav a {
         font-size: 0.82rem;
         padding: 6px 2px;
     }
+
     .top .phone {
         font-size: 0.8rem;
         padding: 6px 8px;
@@ -394,9 +401,11 @@ html, body {
     .top .nav {
         display: none !important;
     }
+
     .mobile-toggle {
         display: inline-flex;
     }
+
     .top .account-link {
         display: none;
     }
@@ -407,9 +416,11 @@ html, body {
         padding: 0 16px !important;
         min-height: 64px !important;
     }
+
     .top .phone {
         display: none !important;
     }
+
     .top .brand .name small {
         display: none;
     }
@@ -619,7 +630,7 @@ html, body {
     background: var(--paper);
 }
 
-.sum dl > div {
+.sum dl>div {
     display: contents;
 }
 
@@ -630,7 +641,7 @@ dl.kv {
     margin: 0;
 }
 
-dl.kv > div {
+dl.kv>div {
     display: contents;
 }
 
@@ -666,7 +677,7 @@ dl.kv dt {
     margin: 0;
 }
 
-#flow legend + * {
+#flow legend+* {
     clear: both;
 }
 
@@ -698,6 +709,7 @@ dl.kv dt {
     .extra {
         flex-wrap: wrap;
     }
+
     .extra .xr {
         width: 100%;
         justify-content: space-between;
@@ -1233,11 +1245,10 @@ dl.kv dt {
 .sovereign-hero .hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, 
-        rgba(10, 22, 16, 0.78) 0%, 
-        rgba(10, 22, 16, 0.52) 42%, 
-        rgba(10, 22, 16, 0.92) 100%
-    );
+    background: linear-gradient(180deg,
+            rgba(10, 22, 16, 0.78) 0%,
+            rgba(10, 22, 16, 0.52) 42%,
+            rgba(10, 22, 16, 0.92) 100%);
     z-index: 2;
     pointer-events: none;
 }
@@ -1422,12 +1433,15 @@ dl.kv dt {
         padding-bottom: 44px !important;
         min-height: auto !important;
     }
+
     .sovereign-hero h1 {
         font-size: 1.85rem !important;
     }
+
     .sovereign-hero .hero-desc {
         margin: 0 0 20px !important;
     }
+
     .hero-console-slot .book,
     .book {
         margin-top: 0 !important;
@@ -1651,6 +1665,7 @@ footer .legal a:hover {
     0% {
         transform: translateX(0);
     }
+
     100% {
         transform: translateX(-50%);
     }
@@ -1742,7 +1757,8 @@ footer .legal a:hover {
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #B89025; /* Caledonian Sovereign Gold */
+    color: #B89025;
+    /* Caledonian Sovereign Gold */
     margin-bottom: 14px;
 }
 
@@ -2407,8 +2423,6 @@ footer .legal a:hover {
         padding: 10px 12px !important;
     }
 }
-    z-index: 1;
-}
 
 
 /* =========================================================
@@ -2630,6 +2644,7 @@ footer .legal a:hover {
         r: 6;
         opacity: 0.9;
     }
+
     100% {
         r: 16;
         opacity: 0;
@@ -2648,7 +2663,7 @@ footer .legal a:hover {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.04em;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
 }
 
 .map-visual-footer {
@@ -3984,9 +3999,20 @@ footer .legal a:hover {
 }
 
 @keyframes floatingPulse {
-    0% { transform: scale(1); opacity: 0.5; }
-    50% { transform: scale(1.18); opacity: 0; }
-    100% { transform: scale(1.18); opacity: 0; }
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.18);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.18);
+        opacity: 0;
+    }
 }
 
 /* =========================================================
@@ -4140,69 +4166,85 @@ footer .legal a:hover {
     .wrap {
         padding-inline: 16px !important;
     }
+
     .sovereign-hero {
         min-height: auto !important;
         padding-top: 28px !important;
         padding-bottom: 36px !important;
     }
+
     .hero-console-slot .book,
     .book {
         margin-top: 0 !important;
     }
+
     .sovereign-hero h1 {
         font-size: 1.45rem !important;
         line-height: 1.22 !important;
         word-break: break-word !important;
     }
+
     .sovereign-section-head .sovereign-title {
         font-size: 1.55rem !important;
         line-height: 1.2 !important;
         word-break: break-word !important;
     }
+
     .sovereign-eyebrow {
         font-size: 0.68rem !important;
         letter-spacing: 0.12em !important;
         gap: 8px !important;
     }
+
     .sovereign-eyebrow::before,
     .sovereign-eyebrow::after,
     .section-eyebrow::before,
     .section-eyebrow::after {
         width: 18px !important;
     }
+
     .sovereign-subtitle {
         font-size: 0.88rem !important;
         line-height: 1.55 !important;
     }
+
     .section-children-grid {
         grid-template-columns: 1fr !important;
     }
+
     .services-portfolio-grid {
         grid-template-columns: 1fr !important;
     }
+
     .top-actions {
         gap: 6px !important;
     }
+
     .top-book-btn {
         padding: 6px 10px !important;
         font-size: 0.74rem !important;
     }
+
     .mobile-toggle {
         width: 34px !important;
         height: 34px !important;
     }
+
     .top .brand .brand-crest-box {
         width: 32px !important;
         height: 32px !important;
     }
+
     .top .brand .name b {
         font-size: 0.95rem !important;
     }
+
     .tour-facts-bar {
         flex-direction: column !important;
         align-items: flex-start !important;
         gap: 6px !important;
     }
+
     .comparison-table-wrap {
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch !important;
@@ -4362,7 +4404,7 @@ footer .legal a:hover {
     color: #4E6058;
 }
 
-.editorial-body p + p {
+.editorial-body p+p {
     margin-top: 14px;
 }
 
@@ -4530,7 +4572,7 @@ footer .legal a:hover {
         height: auto !important;
         min-height: 200px !important;
     }
-    
+
     .tour-frame-box .frame {
         aspect-ratio: 16/10 !important;
         height: 100% !important;
@@ -5060,8 +5102,8 @@ footer .legal a:hover {
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                visibility 0.22s;
+        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.22s;
     z-index: 1000;
 }
 
@@ -5486,9 +5528,20 @@ footer .legal a:hover {
 }
 
 @keyframes beaconPulse {
-    0% { transform: scale(0.9); opacity: 1; }
-    50% { transform: scale(1.4); opacity: 0.6; }
-    100% { transform: scale(0.9); opacity: 1; }
+    0% {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 1;
+    }
 }
 
 .hud-status-label {
@@ -5577,8 +5630,15 @@ footer .legal a:hover {
 }
 
 @keyframes hubRadar {
-    0% { transform: translateY(-50%) scale(0.6); opacity: 1; }
-    100% { transform: translateY(-50%) scale(2); opacity: 0; }
+    0% {
+        transform: translateY(-50%) scale(0.6);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-50%) scale(2);
+        opacity: 0;
+    }
 }
 
 .pin-center-core {
@@ -5641,8 +5701,13 @@ footer .legal a:hover {
 }
 
 @keyframes gpsPulse {
-    from { opacity: 0.4; }
-    to { opacity: 1; }
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .vehicle-svg {
@@ -5808,13 +5873,15 @@ footer .legal a:hover {
    ========================================================================== */
 
 /* Universal Overflow Lock */
-html, body {
+html,
+body {
     overflow-x: clip !important;
     max-width: 100vw !important;
     width: 100% !important;
 }
 
 @media (max-width: 768px) {
+
     /* Base Container */
     .wrap {
         padding-inline: 14px !important;
