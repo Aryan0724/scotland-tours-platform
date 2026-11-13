@@ -6,6 +6,7 @@ use App\Domain\Auth\Exceptions\VerificationFailed;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
 use App\Domain\Helpdesk\Exceptions\HelpdeskRuleViolation;
 use App\Domain\Pricing\Engine\Exceptions\UnquotableJourney;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -34,6 +35,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'abilities' => CheckAbilities::class,
             'ability' => CheckForAnyAbility::class,
         ]);
+
+        // Baseline security headers on both the website/admin (HTML) and the API.
+        $middleware->web(append: [SecurityHeaders::class]);
+        $middleware->api(append: [SecurityHeaders::class]);
 
         // Behind a load balancer the client IP (used for rate limits and the audit log)
         // comes from X-Forwarded-For. Set TRUSTED_PROXIES to the balancer's addresses.
