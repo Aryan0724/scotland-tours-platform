@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Customers;
 
 use App\Domain\Booking\Enums\BookingStatus;
+use App\Domain\Customer\Actions\EraseCustomerData;
+use App\Domain\Customer\Actions\ExportCustomerData;
 use App\Domain\Customer\Actions\MergeCustomers;
 use App\Domain\Customer\Enums\CustomerTag;
 use App\Domain\Customer\Models\Customer;
@@ -40,6 +42,7 @@ use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use InvalidArgumentException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use UnitEnum;
 
 /** Customer records with booking history, tags, merge and block (admin guide section 8). */
@@ -203,6 +206,46 @@ class CustomerResource extends Resource
                     ? ['blocked_at' => null, 'blocked_reason' => null]
                     : ['blocked_at' => now(), 'blocked_reason' => $data['reason']])->save();
                 Notification::make()->success()->title($record->isBlocked() ? 'Customer blocked' : 'Customer unblocked')->send();
+            });
+    }
+
+    /** GDPR subject-access request: download everything held about this customer. */
+    public static function exportDataAction(): Action
+    {
+        return Action::make('exportData')
+            ->label('Export personal data')
+            ->icon(Heroicon::OutlinedArrowDownTray)
+            ->color('gray')
+            ->authorize(fn (): bool => auth()->user()->can('export', Customer::class))
+            ->action(function (Customer $record): StreamedResponse {
+                $data = app(ExportCustomerData::class)->handle($record);
+                activity('security')->performedOn($record)->causedBy(auth()->user())->log('Exported personal data (GDPR)');
+
+                return response()->streamDownload(
+                    fn () => print (json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)),
+                    'customer-'.$record->id.'-data.json',
+                    ['Content-Type' => 'application/json'],
+                );
+            });
+    }
+
+    /** GDPR erasure: scrub personal data but keep the (now anonymised) booking history. */
+    public static function eraseDataAction(): Action
+    {
+        return Action::make('eraseData')
+            ->label('Erase personal data')
+            ->icon(Heroicon::OutlinedTrash)
+            ->color('danger')
+            ->authorize(fn (Customer $record): bool => auth()->user()->can('update', $record))
+            ->modalHeading('Erase personal data')
+            ->modalDescription('Removes this customer\'s name, email, phone and notes for a GDPR erasure request. Their bookings stay for accounting but are anonymised, and any online login is switched off. This cannot be undone.')
+            ->schema([
+                TextInput::make('confirm')->label('Type ERASE to confirm')->required()->rule('in:ERASE'),
+            ])
+            ->requiresConfirmation()
+            ->action(function (Customer $record): void {
+                app(EraseCustomerData::class)->handle($record, auth()->user());
+                Notification::make()->success()->title('Personal data erased')->send();
             });
     }
 
