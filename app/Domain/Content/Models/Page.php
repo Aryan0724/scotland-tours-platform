@@ -38,8 +38,6 @@ class Page extends FabricatorPage implements MenuLinkable
         'show_in_listings', 'sort_order', 'updated_by',
     ];
 
-    protected $guarded = ['id'];
-
     protected function casts(): array
     {
         return array_merge(parent::casts(), [

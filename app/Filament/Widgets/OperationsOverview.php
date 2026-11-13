@@ -7,9 +7,14 @@ namespace App\Filament\Widgets;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Crm\Models\Lead;
 use App\Domain\Fleet\Models\Document;
+use App\Domain\Helpdesk\Models\Ticket;
+use App\Domain\Payments\Enums\PaymentRecordStatus;
+use App\Domain\Payments\Models\Payment;
 use App\Domain\Pricing\Engine\Money;
 use App\Filament\Pages\Dispatch;
 use App\Filament\Resources\Leads\LeadResource;
+use App\Filament\Resources\Payments\PaymentResource;
+use App\Filament\Resources\Tickets\TicketResource;
 use App\Support\Auth\Permission;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -43,6 +48,23 @@ class OperationsOverview extends StatsOverviewWidget
                 ->description(Document::query()->expired()->count().' already expired')
                 ->color(Document::query()->expired()->exists() ? 'danger' : 'warning'),
         ];
+
+        if ($user?->can(Permission::ReportsFinancial)) {
+            $failed = Payment::query()->where('status', PaymentRecordStatus::Failed)->where('created_at', '>=', now()->subDays(7))->count();
+            $stats[] = Stat::make('Failed payments', (string) $failed)
+                ->description('In the last 7 days')
+                ->color($failed > 0 ? 'danger' : 'success')
+                ->url($failed > 0 ? PaymentResource::getUrl('index') : null);
+        }
+
+        if ($user?->can(Permission::HelpdeskView)) {
+            $awaiting = Ticket::query()->needsReply()->count();
+            $overdue = Ticket::query()->needsReply()->where('created_at', '<=', now()->subDay())->count();
+            $stats[] = Stat::make('Tickets to answer', (string) $awaiting)
+                ->description($overdue.' waiting over 24 hours')
+                ->color($overdue > 0 ? 'danger' : ($awaiting > 0 ? 'warning' : 'success'))
+                ->url(TicketResource::getUrl('index'));
+        }
 
         if ($user?->can(Permission::CrmView)) {
             $leads = Lead::query()->visibleTo($user);

@@ -12,6 +12,7 @@ enum MessageChannel: string implements HasColor, HasLabel
     case Mail = 'mail';
     case Sms = 'sms';
     case WhatsApp = 'whatsapp';
+    case Push = 'push';
 
     public function getLabel(): string
     {
@@ -19,6 +20,7 @@ enum MessageChannel: string implements HasColor, HasLabel
             self::Mail => 'Email',
             self::Sms => 'SMS',
             self::WhatsApp => 'WhatsApp',
+            self::Push => 'Push',
         };
     }
 
@@ -28,6 +30,7 @@ enum MessageChannel: string implements HasColor, HasLabel
             self::Mail => 'info',
             self::Sms => 'success',
             self::WhatsApp => 'success',
+            self::Push => 'warning',
         };
     }
 

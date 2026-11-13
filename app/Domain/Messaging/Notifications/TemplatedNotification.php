@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Domain\Messaging\Notifications;
 
 use App\Domain\Documents\Support\DocumentAttachments;
+use App\Domain\Messaging\Channels\PushChannel;
 use App\Domain\Messaging\Channels\SmsChannel;
 use App\Domain\Messaging\Enums\MessageChannel;
 use App\Domain\Messaging\Models\MessageTemplate;
+use App\Domain\Messaging\Push\PushMessage;
 use App\Domain\Messaging\Support\TemplateRenderer;
 use App\Settings\NotificationSettings;
 use Illuminate\Bus\Queueable;
@@ -49,9 +51,14 @@ final class TemplatedNotification extends Notification implements ShouldQueue
             $channels[] = 'mail';
         }
 
-        $smsOn = app(NotificationSettings::class)->sms_enabled;
-        if ($smsOn && isset($templates[MessageChannel::Sms->value]) && filled($notifiable->routeNotificationFor('sms', $this))) {
+        $settings = app(NotificationSettings::class);
+
+        if ($settings->sms_enabled && isset($templates[MessageChannel::Sms->value]) && filled($notifiable->routeNotificationFor('sms', $this))) {
             $channels[] = SmsChannel::class;
+        }
+
+        if ($settings->push_enabled && isset($templates[MessageChannel::Push->value])) {
+            $channels[] = PushChannel::class;
         }
 
         return $channels;
@@ -90,6 +97,23 @@ final class TemplatedNotification extends Notification implements ShouldQueue
         $renderer = app(TemplateRenderer::class);
 
         return $renderer->render($template->body, $renderer->contextFor($this->subject, $this->extra));
+    }
+
+    public function toPush(object $notifiable): PushMessage
+    {
+        $template = $this->templates()[MessageChannel::Push->value];
+        $renderer = app(TemplateRenderer::class);
+        $context = $renderer->contextFor($this->subject, $this->extra);
+
+        return new PushMessage(
+            title: $renderer->render((string) $template->subject, $context),
+            body: $renderer->render($template->body, $context),
+            data: array_filter([
+                'template_key' => $this->templateKey,
+                'subject_type' => $this->subject?->getMorphClass(),
+                'subject_id' => $this->subject?->getKey() !== null ? (string) $this->subject->getKey() : null,
+            ]),
+        );
     }
 
     /** @return array<string, MessageTemplate> */

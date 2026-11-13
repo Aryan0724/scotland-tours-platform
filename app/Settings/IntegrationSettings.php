@@ -52,6 +52,13 @@ final class IntegrationSettings extends Settings
 
     public ?string $vonage_api_secret;
 
+    // ---- Push (FCM) ----
+    public string $fcm_provider;              // fcm | log
+
+    public ?string $fcm_project_id;
+
+    public ?string $fcm_credentials_json;     // Service-account JSON, encrypted
+
     // ---- Verification codes ----
     public int $code_length;
 
@@ -71,6 +78,6 @@ final class IntegrationSettings extends Settings
     /** @return list<string> */
     public static function encrypted(): array
     {
-        return ['smtp_password', 'postmark_token', 'mailgun_secret', 'twilio_auth_token', 'vonage_api_secret'];
+        return ['smtp_password', 'postmark_token', 'mailgun_secret', 'twilio_auth_token', 'vonage_api_secret', 'fcm_credentials_json'];
     }
 }

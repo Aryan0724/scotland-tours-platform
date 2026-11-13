@@ -32,6 +32,8 @@ class ViewCustomer extends ViewRecord
             ActionGroup::make([
                 CustomerResource::mergeAction(),
                 CustomerResource::blockAction(),
+                CustomerResource::exportDataAction(),
+                CustomerResource::eraseDataAction(),
             ]),
         ]);
     }

@@ -16,6 +16,8 @@ class NotificationSettings extends Settings
 
     public bool $whatsapp_enabled;
 
+    public bool $push_enabled;
+
     public bool $alert_on_new_booking;
 
     public bool $alert_on_new_lead;

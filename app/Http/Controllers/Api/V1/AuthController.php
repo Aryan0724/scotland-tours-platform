@@ -152,7 +152,7 @@ final class AuthController extends Controller
         $data = $request->validate([
             'email' => ['required', 'email'],
             'code' => ['required', 'string', 'max:10'],
-            'password' => ['required', 'confirmed', Password::min(10)->letters()->numbers()],
+            'password' => ['required', 'confirmed', Password::min(10)->letters()->numbers()->uncompromised()],
         ]);
 
         try {
