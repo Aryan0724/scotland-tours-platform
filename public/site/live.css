@@ -4526,3 +4526,385 @@ footer .legal a:hover {
     font-size: 1.25rem;
     color: #143D2B;
 }
+
+/* =========================================================
+   SOVEREIGN EXECUTIVE CONCIERGE ENQUIRY SUITE
+   ========================================================= */
+
+.sovereign-enquiry-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px -15px rgba(13, 31, 23, 0.10), 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: clamp(24px, 4vw, 44px);
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.enquiry-card-header {
+    text-align: center;
+    max-width: 48rem;
+    margin: 0 auto clamp(24px, 3.5vw, 36px);
+}
+
+.enquiry-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .enquiry-layout-grid {
+        grid-template-columns: 1.55fr 1fr;
+        gap: 40px;
+    }
+}
+
+/* Form Fields */
+.enquiry-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.enquiry-fields-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 640px) {
+    .enquiry-fields-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}
+
+.enquiry-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.enquiry-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.enquiry-field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #143D2B;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.enquiry-field label .req {
+    color: #B83A3A;
+    font-weight: 700;
+}
+
+.enquiry-field .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.enquiry-field .field-icon {
+    position: absolute;
+    left: 14px;
+    width: 17px;
+    height: 17px;
+    color: #7D9287;
+    pointer-events: none;
+    transition: color 0.2s;
+    z-index: 2;
+}
+
+.enquiry-field input,
+.enquiry-field select,
+.enquiry-field textarea {
+    width: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.94rem;
+    color: #0D1F17;
+    background: #F8FAF9;
+    border: 1px solid rgba(20, 61, 43, 0.18);
+    border-radius: 10px;
+    padding: 0 14px 0 42px;
+    height: 48px;
+    box-sizing: border-box;
+    transition: all 0.2s ease-in-out;
+}
+
+.enquiry-field textarea {
+    height: auto;
+    min-height: 110px;
+    padding: 14px 16px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.enquiry-field input::placeholder,
+.enquiry-field textarea::placeholder {
+    color: #8CA095;
+    font-size: 0.88rem;
+}
+
+.enquiry-field input:focus,
+.enquiry-field select:focus,
+.enquiry-field textarea:focus {
+    background: #FFFFFF;
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+    outline: none;
+}
+
+.enquiry-field .input-wrap:focus-within .field-icon {
+    color: #B89025;
+}
+
+/* Button & SLA Badge */
+.enquiry-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(20, 61, 43, 0.08);
+}
+
+.btn-sovereign-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #0D1F17 0%, #173727 100%);
+    color: #FFFFFF !important;
+    border: 1px solid #D4AF37;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(13, 31, 23, 0.2);
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-sovereign-submit:hover {
+    background: linear-gradient(135deg, #173727 0%, #204C36 100%);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+    transform: translateY(-2px);
+}
+
+.btn-sovereign-submit svg.arrow {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s;
+}
+
+.btn-sovereign-submit:hover svg.arrow {
+    transform: translateX(4px);
+}
+
+.enquiry-sla-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: #4E6058;
+}
+
+.enquiry-sla-badge svg {
+    width: 16px;
+    height: 16px;
+    color: #D4AF37;
+}
+
+/* Success Notice */
+.enquiry-success-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #EDF7F2;
+    border: 1px solid rgba(20, 61, 43, 0.25);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 12px;
+}
+
+.enquiry-success-notice .success-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #143D2B;
+    color: #D4AF37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.enquiry-success-notice h4 {
+    margin: 0 0 6px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    color: #0D1F17;
+}
+
+.enquiry-success-notice p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #385145;
+    line-height: 1.55;
+}
+
+/* Sidebar Channels & Credentials Card */
+.concierge-trust-card {
+    background: #0D1F17;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 16px;
+    padding: clamp(22px, 3vw, 32px);
+    color: #E2ECE5;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.concierge-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #D4AF37;
+    background: rgba(212, 175, 55, 0.15);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.concierge-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 8px;
+    line-height: 1.25;
+}
+
+.concierge-subtitle {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #9EB0A5;
+    margin: 0 0 20px;
+}
+
+.concierge-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.concierge-channel-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+}
+
+.concierge-channel-item:hover:not(.static) {
+    background: rgba(212, 175, 55, 0.12);
+    border-color: #D4AF37;
+    transform: translateX(4px);
+}
+
+.channel-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.channel-icon-box.phone {
+    background: rgba(212, 175, 55, 0.18);
+    color: #D4AF37;
+}
+
+.channel-icon-box.whatsapp {
+    background: rgba(37, 211, 102, 0.2);
+    color: #25D366;
+}
+
+.channel-icon-box.pin {
+    background: rgba(255, 255, 255, 0.1);
+    color: #E2ECE5;
+}
+
+.channel-icon-box svg {
+    width: 18px;
+    height: 18px;
+}
+
+.channel-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.channel-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #D4AF37;
+}
+
+.channel-value {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.channel-note {
+    font-size: 0.75rem;
+    color: #9EB0A5;
+}
+
+.concierge-guarantees-list {
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.guarantee-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: #C8D6CF;
+}
+
+.guarantee-row .check-bullet {
+    color: #D4AF37;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
