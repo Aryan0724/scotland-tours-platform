@@ -27,7 +27,7 @@
                     <div class="field"><label for="b-from">Pick up</label><input id="b-from" data-place="pickup" list="b-places" autocomplete="off" placeholder="Airport, hotel, address or postcode"><span class="help" data-place-help="pickup"></span></div>
                     <div class="field" id="b-toF"><label for="b-to">Drop off</label><input id="b-to" data-place="dropoff" list="b-places" autocomplete="off" placeholder="Hotel, address or postcode"><span class="help" data-place-help="dropoff"></span></div>
                     <datalist id="b-places"></datalist>
-                    <div class="field"><label for="b-when">Pick-up date and time (UK time)</label><input id="b-when" type="datetime-local"></div>
+                    <div class="field"><label for="b-when">Date &amp; time</label><input id="b-when" type="datetime-local"></div>
                     <div class="field" id="b-flightF"><label for="b-flight">Flight number</label><input id="b-flight" placeholder="e.g. BA1442" autocomplete="off"><span class="help">We track it and adjust if you land early or late.</span></div>
                     <div class="field" id="b-hoursF" hidden><label for="b-hours">Hours</label><select id="b-hours"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option value="8">Full day (8 hours)</option></select></div>
                 </div>
@@ -37,7 +37,7 @@
                     <label class="check" for="b-ret" id="b-retL"><input type="checkbox" id="b-ret"> Add a return journey</label>
                 </div>
                 <div class="grid2" id="b-retF" hidden>
-                    <div class="field"><label for="b-retWhen">Return pick-up (UK time)</label><input id="b-retWhen" type="datetime-local"></div>
+                    <div class="field"><label for="b-retWhen">Return date &amp; time</label><input id="b-retWhen" type="datetime-local"></div>
                     <div class="field"><label for="b-retFlight">Return flight number</label><input id="b-retFlight" placeholder="Optional"></div>
                 </div>
                 <p class="notice warn" data-msg="0" hidden></p>
