@@ -17,8 +17,78 @@
         'tracking' => array_filter($tracking ?? []),
     ];
     $navFallback = [
-        ['Airports', url('/airports')], ['Tours', url('/tours')], ['Weddings & events', route('site.enquiry')],
+        ['Airports', url('/airports')], ['Services', url('/services')], ['Tours', url('/tours')],
         ['Partners', url('/partners')], ['Manage booking', route('site.manage')],
+    ];
+
+    $serviceNavItems = [
+        [
+            'title' => 'Airport & FBO Transfers',
+            'desc' => 'Commercial & private jet apron meets across EDI, GLA, ABZ & INV with flight radar',
+            'url' => url('/airports'),
+            'badge' => 'Most Popular',
+        ],
+        [
+            'title' => 'Point-to-Point Transfers',
+            'desc' => 'Direct executive routes connecting Edinburgh, Glasgow, St Andrews & Gleneagles',
+            'url' => url('/services/point-to-point'),
+            'badge' => 'Fixed Tariff',
+        ],
+        [
+            'title' => 'Hourly Chauffeur Hire',
+            'desc' => 'Directed vehicle and suited chauffeur on standby for multi-stop meetings & dining',
+            'url' => url('/services/chauffeur-hire'),
+            'badge' => 'As-Directed',
+        ],
+        [
+            'title' => 'Corporate Roadshows',
+            'desc' => 'NDA-protected financial roadshows, VIP logistics & monthly consolidated billing',
+            'url' => url('/services/corporate-travel'),
+            'badge' => 'Corporate Account',
+        ],
+        [
+            'title' => 'Castles & Wedding Fleets',
+            'desc' => 'Ribbon-dressed ceremonial saloons & coordinated guest shuttles across Scottish estates',
+            'url' => url('/services/weddings-and-events'),
+            'badge' => 'Ceremonial',
+        ],
+        [
+            'title' => 'Private Highland Tours',
+            'desc' => 'Tailored Glen Coe, Isle of Skye, NC500 & Speyside whisky expeditions in Range Rover',
+            'url' => url('/tours'),
+            'badge' => 'Curated',
+        ],
+    ];
+
+    $tourNavItems = [
+        [
+            'title' => 'Loch Ness & Inverness',
+            'desc' => 'Urquhart Castle, Great Glen & Highland capital',
+            'url' => url('/tours/loch-ness-and-inverness'),
+        ],
+        [
+            'title' => 'Speyside Whisky Trail',
+            'desc' => 'Single malt distilleries & private cask tastings',
+            'url' => url('/tours/speyside-whisky-trail'),
+        ],
+        [
+            'title' => 'Golf in St Andrews & East Neuk',
+            'desc' => 'Old Course transfers with tour bag capacity',
+            'url' => url('/tours/golf-st-andrews'),
+        ],
+    ];
+
+    $airportNavItems = [
+        [
+            'title' => 'Edinburgh Airport (EDI)',
+            'desc' => 'Terminal meet & greet & Signature FBO handling',
+            'url' => url('/airports/edinburgh-airport'),
+        ],
+        [
+            'title' => 'Glasgow Airport (GLA)',
+            'desc' => 'Executive arrivals & West Coast transfers',
+            'url' => url('/airports/glasgow-airport'),
+        ],
     ];
 @endphp
 <!DOCTYPE html>
@@ -62,14 +132,187 @@
         <nav class="nav" aria-label="Main">
             @if ($menus['header'] && count($menus['header']))
                 @foreach ($menus['header'] as $node)
-                    @if ($node->url)
-                        <a href="{{ $node->url }}" @if ($node->isActiveTrail()) aria-current="page" @endif @if ($node->target) target="{{ $node->target }}" rel="noopener" @endif>{{ $node->title }}</a>
+                    @php
+                        $titleLower = strtolower(trim((string) $node->title));
+                        $isActive = $node->isActiveTrail();
+                    @endphp
+
+                    @if ($titleLower === 'services')
+                        <div class="nav-item-dropdown" data-dropdown="services">
+                            <a href="{{ $node->url ?: url('/services') }}" class="nav-link has-dropdown @if ($isActive || request()->is('services*') || request()->is('weddings-and-events*')) active @endif" @if ($isActive || request()->is('services*')) aria-current="page" @endif aria-haspopup="true">
+                                <span>Services</span>
+                                <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
+                            </a>
+                            <div class="nav-dropdown-menu nav-dropdown-services">
+                                <div class="dropdown-header">
+                                    <div class="dropdown-eyebrow">Chauffeur Disciplines</div>
+                                    <div class="dropdown-title">Executive Chauffeur Services</div>
+                                    <p class="dropdown-sub">Council-licensed fleet and RoSPA-vetted drivers across Edinburgh, Glasgow, St Andrews, and the Highlands.</p>
+                                </div>
+                                <div class="dropdown-services-grid">
+                                    @foreach ($serviceNavItems as $s)
+                                        <a href="{{ $s['url'] }}" class="dropdown-service-card">
+                                            <div class="service-card-top">
+                                                <span class="service-card-title">{{ $s['title'] }}</span>
+                                                @if (!empty($s['badge']))
+                                                    <span class="service-card-badge">{{ $s['badge'] }}</span>
+                                                @endif
+                                            </div>
+                                            <p class="service-card-desc">{{ $s['desc'] }}</p>
+                                        </a>
+                                    @endforeach
+                                </div>
+                                <div class="dropdown-footer">
+                                    <a href="{{ url('/services') }}" class="dropdown-all-link">
+                                        <span>Explore all chauffeur disciplines &amp; standards</span>
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    @elseif ($titleLower === 'airports')
+                        <div class="nav-item-dropdown" data-dropdown="airports">
+                            <a href="{{ $node->url ?: url('/airports') }}" class="nav-link has-dropdown @if ($isActive || request()->is('airports*')) active @endif" @if ($isActive || request()->is('airports*')) aria-current="page" @endif aria-haspopup="true">
+                                <span>Airports</span>
+                                <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
+                            </a>
+                            <div class="nav-dropdown-menu nav-dropdown-airports">
+                                <div class="dropdown-header compact">
+                                    <div class="dropdown-eyebrow">Aviation Gateways</div>
+                                    <div class="dropdown-title">Scottish Terminals &amp; FBOs</div>
+                                </div>
+                                <div class="dropdown-simple-list">
+                                    @foreach ($airportNavItems as $ap)
+                                        <a href="{{ $ap['url'] }}" class="dropdown-simple-item">
+                                            <span class="simple-item-title">{{ $ap['title'] }}</span>
+                                            <span class="simple-item-desc">{{ $ap['desc'] }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                                <div class="dropdown-footer">
+                                    <a href="{{ url('/airports') }}" class="dropdown-all-link">
+                                        <span>View all airport hubs &amp; meet protocol</span>
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    @elseif ($titleLower === 'tours')
+                        <div class="nav-item-dropdown" data-dropdown="tours">
+                            <a href="{{ $node->url ?: url('/tours') }}" class="nav-link has-dropdown @if ($isActive || request()->is('tours*')) active @endif" @if ($isActive || request()->is('tours*')) aria-current="page" @endif aria-haspopup="true">
+                                <span>Tours</span>
+                                <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
+                            </a>
+                            <div class="nav-dropdown-menu nav-dropdown-tours">
+                                <div class="dropdown-header compact">
+                                    <div class="dropdown-eyebrow">Curated Expeditions</div>
+                                    <div class="dropdown-title">Private Highland Routes</div>
+                                </div>
+                                <div class="dropdown-simple-list">
+                                    @foreach ($tourNavItems as $tour)
+                                        <a href="{{ $tour['url'] }}" class="dropdown-simple-item">
+                                            <span class="simple-item-title">{{ $tour['title'] }}</span>
+                                            <span class="simple-item-desc">{{ $tour['desc'] }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                                <div class="dropdown-footer">
+                                    <a href="{{ url('/tours') }}" class="dropdown-all-link">
+                                        <span>View all curated Scottish tours</span>
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
                     @else
-                        <span>{{ $node->title }}</span>
+                        @if ($node->url)
+                            <a href="{{ $node->url }}" class="nav-link @if ($isActive) active @endif" @if ($isActive) aria-current="page" @endif @if ($node->target) target="{{ $node->target }}" rel="noopener" @endif>{{ $node->title }}</a>
+                        @else
+                            <span class="nav-link">{{ $node->title }}</span>
+                        @endif
                     @endif
                 @endforeach
             @else
-                @foreach ($navFallback as [$label, $href])<a href="{{ $href }}">{{ $label }}</a>@endforeach
+                <div class="nav-item-dropdown" data-dropdown="airports">
+                    <a href="{{ url('/airports') }}" class="nav-link has-dropdown {{ request()->is('airports*') ? 'active' : '' }}">
+                        <span>Airports</span>
+                        <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
+                    </a>
+                    <div class="nav-dropdown-menu nav-dropdown-airports">
+                        <div class="dropdown-header compact">
+                            <div class="dropdown-eyebrow">Aviation Gateways</div>
+                            <div class="dropdown-title">Scottish Terminals &amp; FBOs</div>
+                        </div>
+                        <div class="dropdown-simple-list">
+                            @foreach ($airportNavItems as $ap)
+                                <a href="{{ $ap['url'] }}" class="dropdown-simple-item">
+                                    <span class="simple-item-title">{{ $ap['title'] }}</span>
+                                    <span class="simple-item-desc">{{ $ap['desc'] }}</span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item-dropdown" data-dropdown="services">
+                    <a href="{{ url('/services') }}" class="nav-link has-dropdown {{ (request()->is('services*') || request()->is('weddings-and-events*')) ? 'active' : '' }}">
+                        <span>Services</span>
+                        <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
+                    </a>
+                    <div class="nav-dropdown-menu nav-dropdown-services">
+                        <div class="dropdown-header">
+                            <div class="dropdown-eyebrow">Chauffeur Disciplines</div>
+                            <div class="dropdown-title">Executive Chauffeur Services</div>
+                            <p class="dropdown-sub">Council-licensed fleet and RoSPA-vetted drivers across Edinburgh, Glasgow, St Andrews, and the Highlands.</p>
+                        </div>
+                        <div class="dropdown-services-grid">
+                            @foreach ($serviceNavItems as $s)
+                                <a href="{{ $s['url'] }}" class="dropdown-service-card">
+                                    <div class="service-card-top">
+                                        <span class="service-card-title">{{ $s['title'] }}</span>
+                                        @if (!empty($s['badge']))
+                                            <span class="service-card-badge">{{ $s['badge'] }}</span>
+                                        @endif
+                                    </div>
+                                    <p class="service-card-desc">{{ $s['desc'] }}</p>
+                                </a>
+                            @endforeach
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="{{ url('/services') }}" class="dropdown-all-link">
+                                <span>Explore all chauffeur disciplines &amp; standards</span>
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item-dropdown" data-dropdown="tours">
+                    <a href="{{ url('/tours') }}" class="nav-link has-dropdown {{ request()->is('tours*') ? 'active' : '' }}">
+                        <span>Tours</span>
+                        <svg class="nav-caret" width="9" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1L5 5L9 1"/></svg>
+                    </a>
+                    <div class="nav-dropdown-menu nav-dropdown-tours">
+                        <div class="dropdown-header compact">
+                            <div class="dropdown-eyebrow">Curated Expeditions</div>
+                            <div class="dropdown-title">Private Highland Routes</div>
+                        </div>
+                        <div class="dropdown-simple-list">
+                            @foreach ($tourNavItems as $tour)
+                                <a href="{{ $tour['url'] }}" class="dropdown-simple-item">
+                                    <span class="simple-item-title">{{ $tour['title'] }}</span>
+                                    <span class="simple-item-desc">{{ $tour['desc'] }}</span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ url('/partners') }}" class="nav-link {{ request()->is('partners*') ? 'active' : '' }}">Partners</a>
+                <a href="{{ route('site.manage') }}" class="nav-link {{ request()->routeIs('site.manage') ? 'active' : '' }}">Manage booking</a>
             @endif
         </nav>
         <div class="top-actions">
@@ -99,17 +342,32 @@
             </button>
         </div>
         <nav class="mobile-drawer-links">
-            @if ($menus['header'] && count($menus['header']))
-                @foreach ($menus['header'] as $node)
-                    @if ($node->url)
-                        <a href="{{ $node->url }}" @if ($node->isActiveTrail()) class="active" @endif>{{ $node->title }}</a>
-                    @else
-                        <span class="heading">{{ $node->title }}</span>
-                    @endif
-                @endforeach
-            @else
-                @foreach ($navFallback as [$label, $href])<a href="{{ $href }}">{{ $label }}</a>@endforeach
-            @endif
+            <a href="{{ url('/airports') }}" class="drawer-main-link {{ request()->is('airports*') ? 'active' : '' }}">Airports</a>
+
+            <details class="drawer-accordion" @if(request()->is('services*') || request()->is('weddings-and-events*')) open @endif>
+                <summary class="drawer-accordion-summary">
+                    <span>Services</span>
+                    <svg class="drawer-accordion-arrow" width="12" height="7" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1L5 5L9 1"/></svg>
+                </summary>
+                <div class="drawer-accordion-content">
+                    <a href="{{ url('/services') }}" class="drawer-sublink overview {{ request()->is('services') ? 'active' : '' }}">
+                        <span>All Services Overview</span>
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    @foreach ($serviceNavItems as $s)
+                        <a href="{{ $s['url'] }}" class="drawer-sublink {{ request()->fullUrlIs($s['url']) ? 'active' : '' }}">
+                            <span class="sublink-title">{{ $s['title'] }}</span>
+                            @if (!empty($s['badge']))
+                                <span class="sublink-badge">{{ $s['badge'] }}</span>
+                            @endif
+                        </a>
+                    @endforeach
+                </div>
+            </details>
+
+            <a href="{{ url('/tours') }}" class="drawer-main-link {{ request()->is('tours*') ? 'active' : '' }}">Tours</a>
+            <a href="{{ url('/partners') }}" class="drawer-main-link {{ request()->is('partners*') ? 'active' : '' }}">Partners</a>
+            <a href="{{ route('site.manage') }}" class="drawer-main-link {{ request()->routeIs('site.manage') ? 'active' : '' }}">Manage booking</a>
             <hr class="drawer-divider">
             @if ($site['phone'])
                 <a class="drawer-phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">

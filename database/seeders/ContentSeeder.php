@@ -1820,8 +1820,8 @@ final class ContentSeeder extends Seeder
 
         $make('Main menu', 'header', [
             ['Airports', $airports],
+            ['Services', $services],
             ['Tours', $tours],
-            ['Weddings & events', $services],
             ['Partners', '/partners'],
             ['Manage booking', 'site.manage'],
         ]);
