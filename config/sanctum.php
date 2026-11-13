@@ -52,7 +52,9 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Tokens expire so a leaked device token cannot be used forever. The apps re-authenticate on
+    // a 401. Default 30 days; override with SANCTUM_TOKEN_EXPIRATION_MINUTES.
+    'expiration' => (int) env('SANCTUM_TOKEN_EXPIRATION_MINUTES', 60 * 24 * 30),
 
     /*
     |--------------------------------------------------------------------------
