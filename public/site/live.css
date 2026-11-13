@@ -4,6 +4,19 @@
    Matches C:\Users\bipin\Desktop\scotlandtour visual standards
    ========================================================= */
 
+/* Universal Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+}
+
 .frame img {
     display: block;
     width: 100%;
@@ -4011,7 +4024,8 @@ footer .legal a:hover {
     }
 
     body {
-        padding-bottom: 76px !important;
+        padding-bottom: 0 !important;
+        margin: 0 !important;
     }
 }
 
@@ -5908,7 +5922,30 @@ html, body {
     }
 
     body {
-        padding-bottom: 76px !important;
+        padding-bottom: 0 !important;
+        margin: 0 !important;
+    }
+
+    footer {
+        padding-bottom: 84px !important;
+        margin: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    footer .wrap {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        box-sizing: border-box !important;
+    }
+
+    footer .cols {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 28px 16px !important;
+    }
+
+    .footer-brand-col {
+        grid-column: 1 / -1 !important;
     }
 
     /* Booking Panel Vertical Stack on Mobile */
