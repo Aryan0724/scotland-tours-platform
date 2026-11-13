@@ -23,11 +23,7 @@ final class ContentSeeder extends Seeder
 {
     public function run(): void
     {
-        if (Page::query()->exists()) {
-            $this->command?->info('Pages already exist; content seeder skipped.');
-
-            return;
-        }
+        // Seed or update content pages cleanly
 
         $route = fn (string $slug): ?int => TransferRoute::query()->where('slug', $slug)->value('id');
         $location = fn (string $slug): ?int => Location::query()->where('slug', $slug)->value('id');
@@ -697,6 +693,8 @@ final class ContentSeeder extends Seeder
                         'eyebrow' => 'Sovereign Fleet',
                         'intro' => 'Panoramic glass roofs and acoustic cabin serenity across Scotland\'s scenic routes.',
                         'items' => [
+                            ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Direct golf transfer for duos with standard luggage and club sets.', 'specs' => ['3 passengers', '2 large cases']],
+                            ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
                             ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
                             ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                         ],
@@ -784,8 +782,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Flagship Mercedes S-Class for bride and groom; Mercedes V-Class for wedding party and guests.',
                     'items' => [
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Groom & Parents', 'rate' => 'from £45/hr', 'text' => 'Understated executive saloon for parents of the bride and close party members.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'Bridal Car', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Guest Shuttles', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Castle Estate SUV', 'rate' => 'from £110/hr', 'text' => 'Highland baronial estate vehicle designed for grand gravel driveways and castle grounds.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->block('steps', [
@@ -885,6 +885,7 @@ final class ContentSeeder extends Seeder
                         ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'VIP Board SUV', 'rate' => 'from £110/hr', 'text' => 'Highland board retreat transportation with all-wheel drive stability and commanding presence.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->amenities(
@@ -1145,8 +1146,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Maintained in immaculate showroom condition with bottled spring water and guest Wi-Fi.',
                     'items' => [
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Understated executive saloon for private hotel transfers and dinner departures.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Highland Estate SUV', 'rate' => 'from £110/hr', 'text' => 'Chauffeured estate vehicle suited for Perthshire, Fife, and Highland sporting estates.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->block('steps', [
@@ -1242,8 +1245,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Every vehicle maintained below 36 months of age and inspected before every dispatch.',
                     'items' => [
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->gallery(
@@ -1255,6 +1260,8 @@ final class ContentSeeder extends Seeder
                         ['title' => 'Private Jet Apron Standby', 'caption' => 'Signature FBO Edinburgh tarmac coordination', 'image_url' => 'images/editorial/edinburgh-fbo.png', 'link_url' => '/airports'],
                         ['title' => 'Castle Wedding Fleet Dressing', 'caption' => 'Silver ribbon dressing for Scottish baronial celebrations', 'image_url' => 'images/editorial/baronial-wedding.png', 'link_url' => '/services/weddings-and-events'],
                         ['title' => 'Charlotte Square Headquarters', 'caption' => 'Edinburgh New Town operations active 24/7', 'image_url' => 'images/editorial/heritage-hq.png', 'link_url' => '/about'],
+                        ['title' => 'Highland Autumn Majesty', 'caption' => 'Dramatic heather sweeps across Rannoch Moor', 'image_url' => 'images/editorial/highlands-autumn.png', 'link_url' => '/tours'],
+                        ['title' => 'First Class Terminal Arrival', 'caption' => 'Discreet chauffeur meet & greet at Edinburgh arrivals', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'link_url' => '/airports'],
                     ]
                 ),
                 $this->partners(
@@ -1329,6 +1336,8 @@ final class ContentSeeder extends Seeder
                         ['icon' => 'clock', 'title' => '15-Minute Response Time', 'text' => 'Enquiries submitted online receive prompt detailed written proposals.'],
                         ['icon' => 'shield', 'title' => 'Licensed Dispatch Operations', 'text' => 'Operating under strict City Council private hire booking office licensing.'],
                         ['icon' => 'fare', 'title' => 'No Obligation Quotes', 'text' => 'All quotes are 100% transparent and valid for 14 days without pressure.'],
+                        ['icon' => 'greet', 'title' => 'Dedicated Route Controller', 'text' => 'One assigned operations manager for your entire booking sequence.'],
+                        ['icon' => 'card', 'title' => 'VAT-Compliant Invoicing', 'text' => 'Immediate digital VAT receipts and monthly corporate accounting statements.'],
                     ],
                 ]),
                 $this->credentials(
@@ -1632,18 +1641,20 @@ final class ContentSeeder extends Seeder
      */
     private function page(string $title, string $slug, PageType $type, ?Page $parent, ?string $excerpt, array $extra = [], array $blocks = [], bool $listed = true): Page
     {
-        return Page::query()->create([
-            'title' => $title,
-            'slug' => $slug,
-            'layout' => $type->value,
-            'parent_id' => $parent?->id,
-            'excerpt' => $excerpt,
-            'hero_image' => $extra['hero_image'] ?? $extra['image'] ?? null,
-            'blocks' => $blocks,
-            'is_published' => true,
-            'show_in_listings' => $listed,
-            ...$extra,
-        ]);
+        return Page::query()->updateOrCreate(
+            ['slug' => $slug],
+            [
+                'title' => $title,
+                'layout' => $type->value,
+                'parent_id' => $parent?->id,
+                'excerpt' => $excerpt,
+                'hero_image' => $extra['hero_image'] ?? $extra['image'] ?? null,
+                'blocks' => $blocks,
+                'is_published' => true,
+                'show_in_listings' => $listed,
+                ...$extra,
+            ]
+        );
     }
 
     /** @param array<string, mixed> $data @return array<string, mixed> */
@@ -1804,6 +1815,10 @@ final class ContentSeeder extends Seeder
     /** @param array<string, Page> $legal */
     private function menus(Page $airports, Page $tours, Page $services, Page $about, array $legal, Page $edi): void
     {
+        if (Menu::query()->exists()) {
+            return;
+        }
+
         $make = function (string $name, string $location, array $items): void {
             $menu = Menu::query()->create(['name' => $name, 'is_visible' => true]);
             MenuLocation::query()->create(['menu_id' => $menu->id, 'location' => $location]);

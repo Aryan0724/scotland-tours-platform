@@ -466,7 +466,7 @@
 .listing {
     display: grid;
     gap: 28px;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 
 .listing-item {
@@ -1961,7 +1961,7 @@ footer .legal a:hover {
 
 @media (min-width: 1024px) {
     .fleet-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     }
 }
 
@@ -2106,7 +2106,7 @@ footer .legal a:hover {
 
 @media (min-width: 1024px) {
     .routes-matrix-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
@@ -2218,9 +2218,9 @@ footer .legal a:hover {
     gap: 24px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .steps-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     }
 }
 
@@ -2405,8 +2405,20 @@ footer .legal a:hover {
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
+}
+
+@media (min-width: 640px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .gallery-card {
@@ -2753,8 +2765,20 @@ footer .legal a:hover {
 
 .testimonials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: 1fr;
     gap: 24px;
+}
+
+@media (min-width: 640px) {
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .testimonial-card {
@@ -2860,8 +2884,20 @@ footer .legal a:hover {
 
 .partners-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
+}
+
+@media (min-width: 540px) {
+    .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .partners-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .partner-card {
@@ -3046,8 +3082,20 @@ footer .legal a:hover {
 
 .protocol-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
+}
+
+@media (min-width: 600px) {
+    .protocol-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .protocol-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
 }
 
 .protocol-card {
@@ -3096,8 +3144,20 @@ footer .legal a:hover {
 
 .amenities-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
+}
+
+@media (min-width: 640px) {
+    .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .amenities-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .amenity-card {
@@ -3162,8 +3222,14 @@ footer .legal a:hover {
 
 .aviation-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: 1fr;
     gap: 24px;
+}
+
+@media (min-width: 900px) {
+    .aviation-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .aviation-card {
@@ -3231,8 +3297,20 @@ footer .legal a:hover {
 
 .credentials-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
+}
+
+@media (min-width: 640px) {
+    .credentials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .credentials-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .credential-card {
@@ -3375,8 +3453,20 @@ footer .legal a:hover {
 
 .cities-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
+}
+
+@media (min-width: 640px) {
+    .cities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .cities-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .city-card {
@@ -3468,8 +3558,20 @@ footer .legal a:hover {
 
 .journal-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: 1fr;
     gap: 24px;
+}
+
+@media (min-width: 640px) {
+    .journal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .journal-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .journal-card {
@@ -3556,8 +3658,20 @@ footer .legal a:hover {
 
 .contact-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: 1fr;
     gap: 20px;
+}
+
+@media (min-width: 640px) {
+    .contact-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .contact-cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .contact-card {
@@ -3625,8 +3739,20 @@ footer .legal a:hover {
 
 .services-portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    grid-template-columns: 1fr;
     gap: 28px;
+}
+
+@media (min-width: 640px) {
+    .services-portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .services-portfolio-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .discipline-card {
@@ -4180,7 +4306,7 @@ footer .legal a:hover {
 
 .section-children-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 28px;
 }
 
