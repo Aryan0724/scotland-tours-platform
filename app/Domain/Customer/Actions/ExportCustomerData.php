@@ -21,7 +21,8 @@ final class ExportCustomerData
         foreach ($customer->bookings()->orderBy('id')->get() as $booking) {
             $bookings[] = [
                 'reference' => $booking->reference,
-                'status' => $booking->status->value,
+                // A backed enum (or plain string) — JSON-encoded to its scalar value either way.
+                'status' => $booking->status,
                 'pickup_at' => $booking->pickup_at?->toIso8601String(),
                 'total' => Money::pence($booking->total_pence)->format(),
             ];
@@ -31,7 +32,7 @@ final class ExportCustomerData
         foreach (MessageLog::query()->where('recipient', $customer->email)->orderBy('id')->get() as $message) {
             $messages[] = [
                 'sent_at' => $message->created_at?->toIso8601String(),
-                'channel' => $message->channel->value,
+                'channel' => $message->channel,
                 'template' => $message->template_key,
                 'status' => $message->status,
             ];
