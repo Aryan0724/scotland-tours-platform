@@ -4564,7 +4564,7 @@ footer .legal a:hover {
     display: grid;
     grid-template-columns: 1fr;
     gap: 28px;
-    align-items: center;
+    align-items: stretch !important;
     background: #F6F8F7;
     border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 16px;
@@ -4576,6 +4576,7 @@ footer .legal a:hover {
         grid-template-columns: 5fr 6fr;
         padding: 28px;
         gap: 40px;
+        align-items: stretch !important;
     }
 
     .tour-item-card:nth-child(even) .tour-frame-box {
@@ -4586,8 +4587,43 @@ footer .legal a:hover {
 .tour-frame-box {
     border-radius: 12px;
     overflow: hidden;
-    aspect-ratio: 4/3;
     border: 1px solid #DCE5DF;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 240px;
+    position: relative;
+}
+
+.tour-frame-box .frame {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 100% !important;
+    aspect-ratio: auto !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.tour-frame-box .frame img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+@media (max-width: 859px) {
+    .tour-frame-box {
+        aspect-ratio: 16/10 !important;
+        height: auto !important;
+        min-height: 200px !important;
+    }
+    
+    .tour-frame-box .frame {
+        aspect-ratio: 16/10 !important;
+        height: 100% !important;
+    }
 }
 
 .tour-info-box {
