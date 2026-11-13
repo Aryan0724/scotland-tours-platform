@@ -21,7 +21,7 @@
                 <div class="step"><span class="lbl">Passengers</span><span class="ctl"><button type="button" data-step="pax" data-d="-1" aria-label="Fewer passengers">−</button><output data-out="pax">2</output><button type="button" data-step="pax" data-d="1" aria-label="More passengers">+</button></span></div>
                 <div class="step"><span class="lbl">Luggage</span><span class="ctl"><button type="button" data-step="bags" data-d="-1" aria-label="Fewer bags">−</button><output data-out="bags">2</output><button type="button" data-step="bags" data-d="1" aria-label="More bags">+</button></span></div>
                 <label class="check"><input type="checkbox" name="return"> Add return journey</label>
-                <div class="estimate" aria-live="polite"><span>From</span><b data-estimate>–</b></div>
+                <div class="estimate" aria-live="polite" style="display:none"><b data-estimate></b></div>
             </div>
             <div class="hint">
                 <span><svg aria-hidden="true"><use href="#i-fare"/></svg>Fixed price, agreed when you book</span>

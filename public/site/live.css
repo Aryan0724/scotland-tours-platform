@@ -1390,6 +1390,10 @@ dl.kv dt {
     gap: 12px 24px;
 }
 
+.panel .estimate {
+    display: none !important;
+}
+
 .panel .check {
     white-space: nowrap;
     display: inline-flex;
