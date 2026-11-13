@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Domain\Customer\Actions;
 
-use App\Domain\Booking\Models\Booking;
 use App\Domain\Customer\Models\Customer;
 use App\Domain\Messaging\Models\MessageLog;
 use App\Domain\Pricing\Engine\Money;
@@ -18,7 +17,25 @@ final class ExportCustomerData
     /** @return array<string, mixed> */
     public function handle(Customer $customer): array
     {
-        $customer->loadMissing('bookings');
+        $bookings = [];
+        foreach ($customer->bookings()->orderBy('id')->get() as $booking) {
+            $bookings[] = [
+                'reference' => $booking->reference,
+                'status' => $booking->status->value,
+                'pickup_at' => $booking->pickup_at?->toIso8601String(),
+                'total' => Money::pence($booking->total_pence)->format(),
+            ];
+        }
+
+        $messages = [];
+        foreach (MessageLog::query()->where('recipient', $customer->email)->orderBy('id')->get() as $message) {
+            $messages[] = [
+                'sent_at' => $message->created_at?->toIso8601String(),
+                'channel' => $message->channel->value,
+                'template' => $message->template_key,
+                'status' => $message->status,
+            ];
+        }
 
         return [
             'exported_at' => now()->toIso8601String(),
@@ -34,22 +51,8 @@ final class ExportCustomerData
                 'marketing_opt_in' => $customer->marketing_opt_in,
                 'created_at' => $customer->created_at?->toIso8601String(),
             ],
-            'bookings' => $customer->bookings->map(fn (Booking $b): array => [
-                'reference' => $b->reference,
-                'status' => $b->status->value,
-                'pickup_at' => $b->pickup_at?->toIso8601String(),
-                'total' => Money::pence($b->total_pence)->format(),
-            ])->all(),
-            'messages' => MessageLog::query()
-                ->where('recipient', $customer->email)
-                ->orderBy('id')
-                ->get()
-                ->map(fn (MessageLog $m): array => [
-                    'sent_at' => $m->created_at?->toIso8601String(),
-                    'channel' => $m->channel->value,
-                    'template' => $m->template_key,
-                    'status' => $m->status,
-                ])->all(),
+            'bookings' => $bookings,
+            'messages' => $messages,
         ];
     }
 }
