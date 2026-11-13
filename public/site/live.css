@@ -5291,3 +5291,357 @@ footer .legal a:hover {
     background: rgba(138, 109, 36, 0.12);
     color: #8A6D24;
 }
+
+
+/* ==========================================================================
+   Real Interactive Scottish Chauffeur Map & GPS Radar Telemetry
+   ========================================================================== */
+
+.real-map-card {
+    padding: 0 !important;
+    background: #0B1912 !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    box-shadow: 0 16px 40px rgba(11, 25, 18, 0.35) !important;
+}
+
+.map-hud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(14, 35, 26, 0.95);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    gap: 12px;
+}
+
+.hud-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hud-live-beacon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00E676;
+    box-shadow: 0 0 10px #00E676;
+    animation: beaconPulse 1.8s infinite;
+}
+
+@keyframes beaconPulse {
+    0% { transform: scale(0.9); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+    100% { transform: scale(0.9); opacity: 1; }
+}
+
+.hud-status-label {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #E2ECE5;
+    text-transform: uppercase;
+}
+
+.hud-controls-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hud-fleet-counter {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #D4AF37;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.btn-reset-map {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-reset-map:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: #D4AF37;
+    color: #D4AF37;
+}
+
+.scotland-map-frame {
+    width: 100%;
+    height: 480px;
+    position: relative;
+    background: #0A1410;
+}
+
+.scotland-leaflet-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* Custom Hub Pins on Leaflet Map */
+.hub-pin-container {
+    background: none !important;
+    border: none !important;
+}
+
+.sovereign-hub-pin {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.pin-radar-ring {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.25);
+    border: 1.5px solid #D4AF37;
+    position: absolute;
+    left: -3px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: hubRadar 2s infinite ease-out;
+}
+
+@keyframes hubRadar {
+    0% { transform: translateY(-50%) scale(0.6); opacity: 1; }
+    100% { transform: translateY(-50%) scale(2); opacity: 0; }
+}
+
+.pin-center-core {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #F5D77F;
+    border: 2px solid #0B1912;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 6px rgba(245, 215, 127, 0.8);
+}
+
+.pin-label-pill {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(14, 35, 26, 0.88);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    padding: 2px 7px;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s;
+}
+
+.sovereign-hub-pin:hover .pin-label-pill {
+    background: #D4AF37;
+    color: #0B1912;
+    border-color: #FFFFFF;
+}
+
+/* Vehicle Pins (Moving Chauffeurs) */
+.vehicle-pin-container {
+    background: none !important;
+    border: none !important;
+}
+
+.fleet-vehicle-pin {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(10, 24, 18, 0.92);
+    border: 1.5px solid #00E676;
+    padding: 3px 6px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 230, 118, 0.45);
+    cursor: pointer;
+}
+
+.vehicle-gps-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00E676;
+    box-shadow: 0 0 8px #00E676;
+    animation: gpsPulse 1s infinite alternate;
+}
+
+@keyframes gpsPulse {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.vehicle-svg {
+    width: 14px;
+    height: 14px;
+}
+
+.vehicle-code {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+}
+
+/* Custom Popups on Leaflet Map */
+.leaflet-popup-content-wrapper {
+    background: #0E231A !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+    padding: 0 !important;
+}
+
+.leaflet-popup-content {
+    margin: 12px 14px !important;
+    line-height: 1.4 !important;
+}
+
+.leaflet-popup-tip {
+    background: #0E231A !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+}
+
+.sovereign-map-popup {
+    min-width: 170px;
+}
+
+.popup-eyebrow {
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #D4AF37;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.popup-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 4px;
+}
+
+.popup-desc {
+    font-size: 0.74rem;
+    color: #B4C4BA;
+    margin: 0 0 8px;
+}
+
+.popup-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #E2ECE5;
+    margin-bottom: 8px;
+}
+
+.popup-fare {
+    color: #F5D77F;
+    font-weight: 700;
+}
+
+.popup-cta {
+    display: block;
+    text-align: center;
+    background: #1E4A3B;
+    border: 1px solid #D4AF37;
+    color: #FFFFFF !important;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background 0.18s;
+}
+
+.popup-cta:hover {
+    background: #D4AF37;
+    color: #0B1912 !important;
+}
+
+.vehicle-popup {
+    min-width: 180px;
+}
+
+.v-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #00E676;
+    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.vehicle-popup h5 {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 4px;
+}
+
+.v-status {
+    font-size: 0.74rem;
+    color: #D4AF37;
+    margin: 0 0 6px;
+}
+
+.v-telemetry {
+    font-size: 0.68rem;
+    color: #A0B2A7;
+}
+
+/* Telemetry Ticker Footer */
+.telemetry-ticker-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(14, 35, 26, 0.95);
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.telemetry-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #D4AF37;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px #D4AF37;
+}
+
+.telemetry-ticker-text {
+    font-size: 0.74rem;
+    color: #C0D0C6;
+    line-height: 1.4;
+}
+
+.telemetry-ticker-text strong {
+    color: #D4AF37;
+    letter-spacing: 0.04em;
+}
