@@ -328,7 +328,12 @@
     <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
     <div class="mobile-drawer-body">
         <div class="mobile-drawer-top">
-            <span class="brand-title">Scotland Tours</span>
+            <div class="drawer-brand">
+                <span class="brand-crest-box">
+                    <svg class="crest-svg" aria-hidden="true" width="24" height="24"><use href="#i-crest"/></svg>
+                </span>
+                <span class="brand-title">Scotland Tours</span>
+            </div>
             <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">
                 <svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg>
             </button>
@@ -469,18 +474,18 @@
 {{-- Mobile Sticky Bottom Capture Bar (Always accessible on phones) --}}
 <div class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick actions">
     @if ($site['phone'])
-        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="mobile-bar-btn call">
-            <svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>
-            <span>Call 24/7</span>
+        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="mobile-bar-btn bar-call" aria-label="Call Scotland Tours 24/7">
+            <svg class="bar-icon" width="17" height="17" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span class="bar-label">Call 24/7</span>
         </a>
     @endif
-    <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn whatsapp">
-        <svg width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-        <span>WhatsApp</span>
+    <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn bar-whatsapp" aria-label="Chat on WhatsApp">
+        <svg class="bar-icon" width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <span class="bar-label">WhatsApp</span>
     </a>
-    <a href="{{ route('site.book') }}" class="mobile-bar-btn book">
-        <span>Book Now</span>
-        <svg width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg>
+    <a href="{{ route('site.book') }}" class="mobile-bar-btn bar-book" aria-label="Book a transfer or tour online">
+        <span class="bar-label">Book Now</span>
+        <svg class="bar-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 </div>
 @endunless
