@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\CatalogueController;
 use App\Http\Controllers\Api\V1\ChatController;
 use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\CustomerBookingController;
+use App\Http\Controllers\Api\V1\DeviceTokenController;
 use App\Http\Controllers\Api\V1\DriverAccountController;
 use App\Http\Controllers\Api\V1\DriverJobController;
 use App\Http\Controllers\Api\V1\LeadController;
@@ -78,6 +79,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::middleware(['abilities:customer', 'throttle:lookups'])->group(function (): void {
             Route::get('me/bookings', CustomerBookingController::class)->name('me.bookings');
         });
+
+        // Push notification device tokens: both customer and driver apps.
+        Route::post('me/device-tokens', [DeviceTokenController::class, 'store'])->name('me.device-tokens.store');
+        Route::delete('me/device-tokens', [DeviceTokenController::class, 'destroy'])->name('me.device-tokens.destroy');
 
         // Private Reverb channels (chats) for app tokens. Staff use the panel's /broadcasting/auth.
         Route::match(['get', 'post'], 'broadcasting/auth', [BroadcastController::class, 'authenticate'])
