@@ -53,7 +53,7 @@ class DriverPayouts extends Page implements HasTable
 
     protected static ?string $navigationLabel = 'Payouts';
 
-    protected static string $view = 'filament.pages.driver-payouts';
+    protected string $view = 'filament.pages.driver-payouts';
 
     public static function canAccess(): bool
     {
