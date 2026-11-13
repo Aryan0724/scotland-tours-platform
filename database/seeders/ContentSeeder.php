@@ -118,6 +118,11 @@ final class ContentSeeder extends Seeder
                     ['Are airport drop-off fees and tolls included?', 'Yes. Every fixed quote is 100% inclusive of all airport terminal barrier fees, bridge tolls, and UK VAT.'],
                     ['Can you provide child safety seats for airport pickups?', 'Yes. Complimentary sanitised Isofix baby and booster seats are installed ahead of your flight upon request.'],
                 ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Enquire About Airport Meet & Greet',
+                    'intro' => 'Provide your flight numbers and passenger requirements. Our Edinburgh dispatch team replies within 60 minutes.',
+                    'service' => 'airport',
+                ]),
                 $this->cta('Flying into a Scottish Airport Soon?', 'Calculate your fixed fare in two minutes. Complimentary flight radar tracking and 60 minutes free waiting included.', 'Book your airport transfer', '/book'),
             ]
         );
@@ -200,6 +205,11 @@ final class ContentSeeder extends Seeder
                     ['Are tolls, parking fees, and VAT included?', 'Yes. The quoted price is completely all-inclusive with zero surprise extras.'],
                     ['Can we make a quick coffee or viewpoint stop on the route?', 'Yes. Our chauffeurs will gladly accommodate brief stops on scenic stretches such as the Queensferry Crossing or Perthshire.'],
                     ['Can I book a return journey at the same time?', 'Yes. Add a return journey during online booking to receive seamless return coordination.'],
+                ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Request a Custom Scottish Route Quote',
+                    'intro' => 'Travelling between Scottish cities, golf courses or private estates? Tell us your pickup location.',
+                    'service' => 'transfer',
                 ]),
                 $this->cta('Need a Route Not Listed Here?', 'Our quote engine calculates bespoke door-to-door fares across any Scottish address instantly.', 'Calculate your route quote', '/book'),
             ]
@@ -288,6 +298,11 @@ final class ContentSeeder extends Seeder
                     ['How many passengers can fit on a private tour?', 'Our Mercedes-Benz V-Class comfortably seats up to 7 adults with ample space for bags, coats, and purchases; our Range Rover Autobiography is ideal for up to 4 adults.'],
                     ['Can we include distillery tastings on the tour?', 'Absolutely. Because your chauffeur handles all driving, everyone in your party can safely enjoy Scotland\'s single malts.'],
                     ['Do you arrange multi-day Highland tours?', 'Yes. We routinely arrange 2 to 7-day tours covering the North Coast 500, Isle of Skye, Cairngorms, and the West Coast with driver accommodation included.'],
+                ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Design Your Private Highland Expedition',
+                    'intro' => 'Tell us the castles, distilleries or scenery you wish to visit. We tailor private Range Rover itineraries.',
+                    'service' => 'tour',
                 ]),
                 $this->cta('Plan Your Custom Scottish Highland Tour', 'Tell us your dates, party size, and what you would like to explore. We reply with a detailed bespoke plan and quote.', 'Request a tour itinerary', '/enquiry'),
             ]
@@ -384,6 +399,11 @@ final class ContentSeeder extends Seeder
                     ['Are drivers bound by confidentiality and non-disclosure agreements?', 'Yes. All our chauffeurs sign rigorous confidentiality agreements protecting corporate discussions and passenger privacy.'],
                     ['Do you offer hourly as-directed chauffeur hire?', 'Yes. As-directed hourly hire gives you a vehicle and driver on standby for multi-stop meetings, shopping, or evening engagements.'],
                 ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Enquire Across All Chauffeur Disciplines',
+                    'intro' => 'Specify your preferred vehicle class and date. Our senior operations desk will confirm availability and fixed pricing.',
+                    'service' => 'chauffeur',
+                ]),
                 $this->cta('Planning an Event, Wedding, or Corporate Trip?', 'Tell us your dates, passenger requirements, and itinerary. We reply with a detailed logistical plan and transparent quote.', 'Request a tailored quote', '/enquiry'),
             ]
         );
@@ -464,6 +484,11 @@ final class ContentSeeder extends Seeder
                     ['Can you take golf bags to St Andrews or Gleneagles?', 'Yes. Our Mercedes V-Class easily takes up to 7 passengers with 7 hard golf travel bags.'],
                     ['Where do you meet private jet charter passengers?', 'At Signature Flight Support FBO on the apron side of Edinburgh Airport, with direct airside luggage assistance.'],
                 ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Enquire About Edinburgh Airport Transfers',
+                    'intro' => 'Provide your flight numbers and passenger requirements. Our Edinburgh dispatch team replies within 60 minutes.',
+                    'service' => 'airport',
+                ]),
                 $this->cta('Landing at Edinburgh Airport Soon?', 'Book your fixed-fare chauffeur in two minutes. Complimentary radar tracking and 60 minutes free waiting included.', 'Book your EDI transfer', '/book'),
             ]
         );
@@ -533,6 +558,11 @@ final class ContentSeeder extends Seeder
                     ['Can you transfer us from Glasgow Airport directly to Edinburgh?', 'Yes. The drive takes approximately 55 to 60 minutes door-to-door at a guaranteed fixed fare.'],
                     ['How far is Loch Lomond from Glasgow Airport?', 'Loch Lomond and Cameron House are approximately 35 minutes scenic drive north via the A82.'],
                     ['Do you service private jets at Glasgow Airport?', 'Yes. We provide direct tarmac and FBO transfers at the Glasgow Jet Centre.'],
+                ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Enquire About Glasgow Airport Transfers',
+                    'intro' => 'Executive arrivals and private Jet Centre handling across Greater Glasgow, Edinburgh, and Loch Lomond.',
+                    'service' => 'airport',
                 ]),
                 $this->cta('Flying into Glasgow Airport Soon?', 'Fixed price agreed before booking, live flight tracking, and your suited chauffeur waiting inside arrivals.', 'Book your GLA transfer', '/book'),
             ]
@@ -609,6 +639,11 @@ final class ContentSeeder extends Seeder
                     ['Can we stop for a coffee or photo at the Forth Bridges?', 'Yes. Your chauffeur will happily pause at South Queensferry for photos of the historic Forth Bridge.'],
                     ['Can I book a return journey for the end of our golf trip?', 'Yes. You can add a return journey when booking online to receive guaranteed round-trip chauffeur allocation.'],
                     ['What happens if our flight into Edinburgh is delayed?', 'We track all commercial flights live. Your driver will be waiting when you touch down regardless of delay.'],
+                ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Enquire About St Andrews Golf Transfers',
+                    'intro' => 'Provide your flight numbers, golf bag count, and tee-off times. We reply with guaranteed vehicle arrangements.',
+                    'service' => 'transfer',
                 ]),
                 $this->cta('Heading to St Andrews for Golf?', 'Reserve your fixed-fare chauffeur transfer now with guaranteed vehicle space for all your clubs.', 'Book this route now', '/book?route='.$route('edinburgh-airport-to-st-andrews')),
             ]
@@ -1010,6 +1045,11 @@ final class ContentSeeder extends Seeder
                     ['Is the fare fixed even if motorway traffic delays the journey?', 'Yes. Our fares are strictly fixed and guaranteed. Traffic delays never incur extra waiting surcharges.'],
                     ['Do you accommodate golf bags on transfers to St Andrews?', 'Yes. Our Mercedes V-Class Extra-Long holds up to 7 passengers and 7 full golf travel cases.'],
                 ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Request a Point-to-Point Tariff Quote',
+                    'intro' => 'Tell us your departure and destination postcodes. We provide an all-inclusive locked price within one hour.',
+                    'service' => 'transfer',
+                ]),
                 $this->cta('Ready to Reserve Your Intercity Chauffeur?', 'Lock in your fixed fare in under two minutes with instant email dispatch confirmation.', 'Book your transfer', '/book'),
             ]
         );
@@ -1094,6 +1134,11 @@ final class ContentSeeder extends Seeder
                     ['What is the minimum hire period for hourly service?', 'Our standard minimum hire period is 3 hours for Edinburgh and Glasgow city transit.'],
                     ['Can we travel outside the city during hourly hire?', 'Yes. Mileage within the agreed regional zone is included, and extended Scottish touring can be accommodated.'],
                     ['Can we leave personal belongings securely in the vehicle between stops?', 'Yes. Your vehicle is locked and supervised by your chauffeur whenever you step away.'],
+                ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Enquire for Directed Hourly Standby',
+                    'intro' => 'Multi-stop meetings, shopping excursions, or evening events with a dedicated chauffeur on standby.',
+                    'service' => 'chauffeur',
                 ]),
                 $this->cta('Need a Dedicated Chauffeur on Standby Today?', 'Select your hours and preferred vehicle. Instant online confirmation with zero hassle.', 'Book hourly hire', '/book?mode=hourly'),
             ]
@@ -1181,6 +1226,7 @@ final class ContentSeeder extends Seeder
                     'intro' => 'Tell us about your hotel or resort to receive preferred partner terms.',
                     'service' => 'corporate',
                 ]),
+                $this->cta('Join Our Scottish Hotel Partner Network', 'Equip your concierge desk with dedicated QR booking links, preferred partner tariffs, and monthly statements.', 'Apply for partnership', '/enquiry?service=corporate'),
             ]
         );
 
@@ -1284,6 +1330,12 @@ final class ContentSeeder extends Seeder
                     'Always On Duty',
                     'Direct contact details for our dispatch supervisors and corporate concierge.'
                 ),
+                $this->block('enquiry_form', [
+                    'heading' => 'Direct Message to Our Edinburgh Operations Desk',
+                    'intro' => 'Have questions about our fleet standards, licensing, or corporate accounts? We reply within one hour.',
+                    'service' => 'about',
+                ]),
+                $this->cta('Experience Scotland\'s Sovereign Chauffeur Fleet', 'Lock your fixed quote online or speak with our Edinburgh dispatch supervisors 24/7.', 'Book your chauffeur', '/book'),
             ]
         );
 
@@ -1621,6 +1673,11 @@ final class ContentSeeder extends Seeder
                     'Vetted Governance'
                 ),
 
+                $this->block('enquiry_form', [
+                    'heading' => 'Request a Tailored Chauffeur Itinerary',
+                    'intro' => 'Highland tours, airport arrivals, or ceremonial wedding fleets—receive an itemised locked quote within 60 minutes.',
+                    'service' => 'transfer',
+                ]),
                 // 24. Direct Dispatch Final Conversion CTA
                 $this->cta(
                     'Reserve Your Chauffeur in Under Two Minutes',
@@ -1641,6 +1698,17 @@ final class ContentSeeder extends Seeder
      */
     private function page(string $title, string $slug, PageType $type, ?Page $parent, ?string $excerpt, array $extra = [], array $blocks = [], bool $listed = true): Page
     {
+        $defaultHeroImage = match ($slug) {
+            'airports', 'edinburgh-airport' => 'images/editorial/edinburgh-fbo.png',
+            'glasgow-airport' => 'images/editorial/glasgow-terminal.png',
+            'tours', 'edinburgh-airport-to-st-andrews' => 'images/editorial/glencoe-tour.png',
+            'services', 'weddings-and-events' => 'images/editorial/baronial-wedding.png',
+            'point-to-point' => 'images/editorial/chauffeur-pickup.png',
+            'corporate-travel', 'chauffeur-hire', 'partners', 'about', 'legal' => 'images/editorial/heritage-hq.png',
+            'contact' => 'images/editorial/glencoe-tour.png',
+            default => 'images/editorial/highlands-autumn.png',
+        };
+
         return Page::query()->updateOrCreate(
             ['slug' => $slug],
             [
@@ -1648,7 +1716,7 @@ final class ContentSeeder extends Seeder
                 'layout' => $type->value,
                 'parent_id' => $parent?->id,
                 'excerpt' => $excerpt,
-                'hero_image' => $extra['hero_image'] ?? $extra['image'] ?? null,
+                'hero_image' => $extra['hero_image'] ?? $extra['image'] ?? $defaultHeroImage,
                 'blocks' => $blocks,
                 'is_published' => true,
                 'show_in_listings' => $listed,
