@@ -8,9 +8,10 @@
 @php
     if (empty($items)) {
         $items = [
-            ['code' => 'EDI', 'name' => 'Edinburgh Airport', 'subtitle' => 'Main Terminal & Signature FBO', 'from_price' => '£65', 'url' => '/edinburgh-airport'],
-            ['code' => 'GLA', 'name' => 'Glasgow Airport', 'subtitle' => 'Main Terminal & Jet Centre', 'from_price' => '£55', 'url' => '/glasgow-airport'],
-            ['code' => 'ABZ', 'name' => 'Aberdeen Airport', 'subtitle' => 'Dyce International & Offshore Heliports', 'from_price' => '£260', 'url' => '/airports'],
+            ['code' => 'EDI', 'name' => 'Edinburgh Airport', 'subtitle' => 'Main Terminal & Signature FBO', 'from_price' => '£65', 'url' => '/airports/edinburgh-airport'],
+            ['code' => 'GLA', 'name' => 'Glasgow Airport', 'subtitle' => 'Main Terminal & Jet Centre', 'from_price' => '£55', 'url' => '/airports/glasgow-airport'],
+            ['code' => 'DND', 'name' => 'Dundee Airport', 'subtitle' => 'St Andrews Links & Private Charter', 'from_price' => '£95', 'url' => '/airports'],
+            ['code' => 'ABZ', 'name' => 'Aberdeen Airport', 'subtitle' => 'Dyce International & Heliports', 'from_price' => '£260', 'url' => '/airports'],
             ['code' => 'INV', 'name' => 'Inverness Airport', 'subtitle' => 'Dalcross Highland Gateway', 'from_price' => '£320', 'url' => '/airports'],
         ];
     }
