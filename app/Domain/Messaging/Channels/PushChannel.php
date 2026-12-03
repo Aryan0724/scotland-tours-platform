@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Domain\Messaging\Channels;
 
+use App\Domain\Customer\Models\Customer;
+use App\Domain\Fleet\Models\Driver;
 use App\Domain\Messaging\Models\DeviceToken;
 use App\Domain\Messaging\Models\MessageLog;
 use App\Domain\Messaging\Push\PushFailed;
 use App\Domain\Messaging\Push\PushManager;
 use App\Domain\Messaging\Push\PushMessage;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notification;
 
@@ -27,7 +30,11 @@ final readonly class PushChannel
             return;
         }
 
-        $userId = method_exists($notifiable, 'getKey') ? $notifiable->getKey() : null;
+        $userId = match (true) {
+            $notifiable instanceof User => $notifiable->getKey(),
+            $notifiable instanceof Customer, $notifiable instanceof Driver => $notifiable->user_id,
+            default => null,
+        };
         if ($userId === null) {
             return;
         }

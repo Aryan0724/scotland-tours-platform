@@ -1,4 +1,4 @@
-@props(['heading' => 'Uncompromising Poise on Every Mile', 'eyebrow' => 'The Caledonian Standard', 'subtitle' => 'Every detail—from tyre tread checks to chilled glass Deeside water—is governed by strict dispatch protocol.', 'items' => []])
+@props(['heading' => 'Uncompromising Poise on Every Mile', 'eyebrow' => 'Scotland Tours Standard', 'subtitle' => 'Every detail—from tyre tread checks to chilled glass Deeside water—is governed by strict dispatch protocol.', 'items' => []])
 <section class="band sovereign-standards" aria-label="What you can count on">
     <div class="wrap">
         <div class="section-header-center">

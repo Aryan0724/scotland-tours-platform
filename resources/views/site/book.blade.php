@@ -1,4 +1,4 @@
-<x-site.shell title="Book a car" description="Book an airport transfer or chauffeur car in Scotland with a fixed price.">
+<x-site.shell title="Book Executive Chauffeur & Airport Transfer | Fixed Fare Scotland" description="Book luxury airport transfers, private chauffeur hire, and Highland day tours across Scotland with instant quotes and guaranteed fixed prices.">
 <section class="pagehead">
     <div class="wrap">
         <x-site.crumbs :items="[['Home', url('/')], ['Book a journey', route('site.book')]]" />
@@ -14,7 +14,7 @@
 
 <section class="band" style="padding-top:36px">
     <div class="wrap split">
-        <form id="flow" class="stack-lg" novalidate
+        <form id="flow" class="stack-lg" novalidate onsubmit="return false;"
               data-prefill='@json($prefill)' data-partner="{{ $partner['slug'] ?? '' }}" data-max-pax="{{ $maxPassengers }}" data-customer='@json($customer)'>
 
             <fieldset class="card card-pad stack" data-step="0">
@@ -24,8 +24,8 @@
                     <button type="button" class="chip" data-mode="hourly" aria-pressed="false">By the hour</button>
                 </div>
                 <div class="grid2">
-                    <div class="field"><label for="b-from">Pick up</label><input id="b-from" data-place="pickup" list="b-places" autocomplete="off" placeholder="Airport, hotel, address or postcode"><span class="help" data-place-help="pickup"></span></div>
-                    <div class="field" id="b-toF"><label for="b-to">Drop off</label><input id="b-to" data-place="dropoff" list="b-places" autocomplete="off" placeholder="Hotel, address or postcode"><span class="help" data-place-help="dropoff"></span></div>
+                    <div class="field qb-place-wrap"><label for="b-from">Pick up</label><div class="qb-combo"><input id="b-from" data-place="pickup" autocomplete="off" placeholder="Airport, hotel, address or postcode"><ul id="b-from-list" class="qb-dropdown" role="listbox" hidden></ul></div><span class="help" data-place-help="pickup"></span></div>
+                    <div class="field qb-place-wrap" id="b-toF"><label for="b-to">Drop off</label><div class="qb-combo"><input id="b-to" data-place="dropoff" autocomplete="off" placeholder="Hotel, address or postcode"><ul id="b-to-list" class="qb-dropdown" role="listbox" hidden></ul></div><span class="help" data-place-help="dropoff"></span></div>
                     <datalist id="b-places"></datalist>
                     <div class="field"><label for="b-when">Date &amp; time</label><input id="b-when" type="datetime-local"></div>
                     <div class="field" id="b-flightF"><label for="b-flight">Flight number</label><input id="b-flight" placeholder="e.g. BA1442" autocomplete="off"><span class="help">We track it and adjust if you land early or late.</span></div>
@@ -78,6 +78,10 @@
                     <span class="msg" id="p-msg" aria-live="polite"></span></div>
                 <div class="choices" id="pay"></div>
                 <div id="stripe-element" hidden></div>
+                <div style="padding:12px 14px;background:#F9FAF8;border:1px solid #ECEEEA;border-radius:8px;font-size:0.80rem;line-height:1.45;color:#4A5660;margin-block:12px">
+                    <strong style="color:#16212A;display:block;margin-bottom:4px">Cancellation &amp; Fare Terms:</strong>
+                    <span>• <strong>Free cancellation</strong> with a 100% refund up to 24 hours prior to pick-up.<br>• Guaranteed fixed fare including VAT, tolls, and flight tracking.<br>• 60 minutes free waiting time for airport arrivals.</span>
+                </div>
                 <label class="check"><input type="checkbox" id="p-terms"> I agree to the <a href="{{ url('/legal/terms') }}" target="_blank" rel="noopener">booking terms</a> and cancellation policy</label>
                 <p class="notice err" data-msg="4" hidden></p>
                 <div class="btnrow"><button class="btn ghost" type="button" data-back><svg aria-hidden="true"><use href="#i-back"/></svg><span class="label">Back</span></button><button class="btn lg" type="button" id="payBtn"><span class="label">Confirm booking</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
@@ -93,6 +97,13 @@
             <div class="total"><span>Total</span><b id="sumTotal">–</b></div>
             <div class="vatline" id="sumVat"></div>
             <p class="small muted" style="margin-top:14px">Fixed price. The fare you see is the fare you pay.</p>
+            <div style="margin-top:16px;padding:12px;background:#F9FAF8;border-top:1px solid #ECEEEA;font-size:0.75rem;line-height:1.45;color:#5A6860">
+                <span style="font-weight:600;color:#1E4A3B;display:flex;align-items:center;gap:5px;margin-bottom:4px">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    24h Cancellation Guarantee
+                </span>
+                Cancel free up to 24 hours prior for a full refund.
+            </div>
         </aside>
     </div>
 </section>

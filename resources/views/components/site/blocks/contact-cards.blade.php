@@ -7,36 +7,42 @@
 
 @php
     if (empty($cards)) {
-        $cards = [
+        $phone = !empty($site['phone']) ? $site['phone'] : '+44 131 555 0199';
+        $phoneTel = preg_replace('/[^0-9+]/', '', (string) $phone);
+        $email = !empty($site['email']) ? $site['email'] : 'concierge@scotlandtours.co.uk';
+        $address = !empty($site['address']) ? $site['address'] : '24 Charlotte Square, Edinburgh, EH2 4ET';
+        $waClean = $site['whatsapp_clean'] ?? null;
+
+        $cards = array_values(array_filter([
             [
                 'title' => '24/7 Dispatch Control',
                 'subtitle' => 'Immediate Flight & Booking Assistance',
-                'detail' => '+44 131 555 0199',
+                'detail' => $phone,
                 'icon' => 'phone',
-                'url' => 'tel:+441315550199',
+                'url' => 'tel:' . $phoneTel,
             ],
             [
                 'title' => 'VIP Concierge & Enquiries',
                 'subtitle' => 'Tailored Tours, Weddings & Accounts',
-                'detail' => 'concierge@scotlandtours.co.uk',
+                'detail' => $email,
                 'icon' => 'mail',
-                'url' => 'mailto:concierge@scotlandtours.co.uk',
+                'url' => 'mailto:' . $email,
             ],
             [
                 'title' => 'Edinburgh Operations HQ',
                 'subtitle' => 'Stationed in New Town Diplomatic Quarter',
-                'detail' => '24 Charlotte Square, Edinburgh, EH2 4ET',
+                'detail' => $address,
                 'icon' => 'map-pin',
-                'url' => 'https://maps.google.com/?q=24+Charlotte+Square+Edinburgh',
+                'url' => 'https://maps.google.com/?q=' . urlencode((string) $address),
             ],
-            [
+            $waClean ? [
                 'title' => 'Instant WhatsApp Chauffeur Link',
                 'subtitle' => 'Live Flight Telemetry Updates',
                 'detail' => 'Start Chauffeur Chat',
                 'icon' => 'chat',
-                'url' => 'https://wa.me/441315550199',
-            ],
-        ];
+                'url' => 'https://wa.me/' . $waClean,
+            ] : null,
+        ]));
     }
 @endphp
 

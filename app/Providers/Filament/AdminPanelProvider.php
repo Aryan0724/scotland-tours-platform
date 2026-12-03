@@ -6,6 +6,7 @@ namespace App\Providers\Filament;
 
 use App\Domain\Content\Models\Page;
 use App\Filament\Support\NavigationGroup;
+use App\Settings\BusinessSettings;
 use Datlechin\FilamentMenuBuilder\FilamentMenuBuilderPlugin;
 use Datlechin\FilamentMenuBuilder\ItemTypes\LinkItemType;
 use Datlechin\FilamentMenuBuilder\ItemTypes\ModelItemType;
@@ -21,6 +22,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Database\Eloquent\Builder;
@@ -29,6 +31,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Throwable;
 use Z3d0X\FilamentFabricator\FilamentFabricatorPlugin;
 
 /**
@@ -50,9 +53,28 @@ class AdminPanelProvider extends PanelProvider
                 AppAuthentication::make()->recoverable(),
             ])
             ->brandName('Scotland Tours')
-            ->brandLogo(asset('images/logo.png'))
-            ->brandLogoHeight('2.25rem')
-            ->favicon(asset('images/favicon.png'))
+            ->brandLogo(fn () => view('filament.brand'))
+            ->brandLogoHeight('2.6rem')
+            ->favicon(function (): string {
+                try {
+                    $path = app(BusinessSettings::class)->favicon_path;
+                    if (filled($path)) {
+                        return asset('storage/'.$path);
+                    }
+                } catch (Throwable) {
+                    // Settings may not be migrated yet.
+                }
+
+                return asset('images/favicon.png');
+            })
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn () => view('filament.admin-theme')
+            )
+            ->renderHook(
+                PanelsRenderHook::SIDEBAR_FOOTER,
+                fn () => view('filament.sidebar-footer')
+            )
             ->colors([
                 'primary' => [
                     50 => 'oklch(0.97 0.02 165)',

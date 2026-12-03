@@ -14,7 +14,7 @@ use Datlechin\FilamentMenuBuilder\Models\MenuLocation;
 use Illuminate\Database\Seeder;
 
 /**
- * Starter website: the luxury Caledonian Sovereign website with 20-25 sections on
+ * Starter website: the luxury Scotland Tours website with 20-25 sections on
  * main pages, 10+ sections on all destination, service, and airport pages,
  * interactive network maps, editorial photography, testimonials, fleet showcases,
  * and comprehensive conversion CTAs.
@@ -60,7 +60,7 @@ final class ContentSeeder extends Seeder
                 ),
                 $this->block('promises', [
                     'heading' => 'Uncompromising Airport Standards',
-                    'eyebrow' => 'The Caledonian Standard',
+                    'eyebrow' => 'Scotland Tours Standard',
                     'subtitle' => 'Every detail—from ATC radar tracking to terminal baggage escort—is governed by strict dispatch protocol.',
                     'items' => [
                         ['icon' => 'plane', 'title' => 'Live Radar ATC Telemetry', 'text' => 'We track commercial airline and private tail numbers continuously. Diversions or delays never incur waiting fees.'],
@@ -264,7 +264,7 @@ final class ContentSeeder extends Seeder
                         ['title' => 'Speyside Single Malt Circuit', 'caption' => 'Safe private distillery tastings', 'image_url' => 'images/editorial/heritage-hq.png', 'link_url' => '/tours'],
                         ['title' => 'Private Jet Apron Transfer', 'caption' => 'Direct FBO airside link to Highland estates', 'image_url' => 'images/editorial/edinburgh-fbo.png', 'link_url' => '/airports'],
                         ['title' => 'Baronial Scottish Castle Arrival', 'caption' => 'Historic estate collections and wedding tours', 'image_url' => 'images/editorial/baronial-wedding.png', 'link_url' => '/services/weddings-and-events'],
-                        ['title' => 'Edinburgh New Town Headquarters', 'caption' => 'Stationed in Charlotte Square since 2012', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'link_url' => '/about'],
+                        ['title' => 'Edinburgh New Town Headquarters', 'caption' => 'Stationed in Charlotte Square, Edinburgh', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'link_url' => '/about'],
                     ]
                 ),
                 $this->map(
@@ -379,9 +379,9 @@ final class ContentSeeder extends Seeder
                     ]
                 ),
                 $this->comparison(
-                    'Caledonian Sovereign vs Ordinary Hire',
+                    'Scotland Tours vs Standard Taxi & App Hailing',
                     'Benchmark Matrix',
-                    'Why diplomatic missions, event organizers, and five-star concierges partner with us exclusively.'
+                    'Why corporate clients, event organizers, and five-star concierges choose Scotland Tours.'
                 ),
                 $this->map(
                     'Operational Coverage Across Scotland',
@@ -649,6 +649,78 @@ final class ContentSeeder extends Seeder
             ]
         );
 
+        $this->page(
+            'Edinburgh Airport to Gleneagles',
+            'edinburgh-airport-to-gleneagles',
+            PageType::Route,
+            $routes,
+            'Direct executive transfer from Edinburgh Airport to the five-star Gleneagles Hotel and golf estate in Auchterarder, Perthshire. Typical travel time 50 minutes.',
+            ['route_id' => $route('edinburgh-airport-to-gleneagles')],
+            [
+                $this->block('fares_table', [
+                    'heading' => 'Fixed fares: Edinburgh Airport to Gleneagles',
+                    'intro' => 'Fixed prices per car class including Queensferry Crossing bridge tolls and airport terminal charges.',
+                ]),
+                $this->block('image_text', [
+                    'heading' => 'Door-to-Door Chauffeur Journey to Gleneagles',
+                    'eyebrow' => 'Perthshire Scenic Route',
+                    'badge' => 'Five-Star Sporting Estate',
+                    'image' => 'images/editorial/glencoe-tour.png',
+                    'scene' => 'glen',
+                    'image_side' => 'right',
+                    'body' => '<p>The drive from Edinburgh Airport to Gleneagles crosses the Firth of Forth via the Queensferry Crossing and heads north into picturesque Perthshire via the M90 and A823.</p><p>Relax in whisper-quiet executive saloons or spacious Mercedes-Benz V-Class passenger lounges as your chauffeur delivers you directly to the hotel reception, Auchterarder estate lodges, or golf clubhouse.</p>',
+                ]),
+                $this->block('steps', [
+                    'heading' => 'How Your Gleneagles Transfer Works',
+                    'eyebrow' => 'Seamless Transit',
+                    'items' => [
+                        ['title' => 'Live Flight Telemetry', 'text' => 'We track commercial flights and private FBO arrivals into EDI with zero surcharge for delays.'],
+                        ['title' => 'Inside Terminal Meet & Greet', 'text' => 'Your suited chauffeur awaits in arrivals with a personalized digital nameboard and porterage assistance.'],
+                        ['title' => 'Perthshire Countryside Drive', 'text' => 'Direct 43-mile journey through Perthshire countryside with complimentary Wi-Fi and chilled water.'],
+                        ['title' => 'Gleneagles Concierge Drop-Off', 'text' => 'Smooth arrival at the Main Hotel entrance, Dormy Clubhouse, or PGA Centenary Course.'],
+                    ],
+                ]),
+                $this->block('fleet', [
+                    'heading' => 'Executive Fleet for Gleneagles Travel',
+                    'eyebrow' => 'Executive Fleet',
+                    'intro' => 'Mercedes-Benz and Range Rover vehicles tailored for couples, business retreats, and golf foursomes.',
+                    'items' => [
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined executive transit for up to 3 passengers and 2 large suitcases.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship saloon with reclining Nappa leather seating, privacy blinds, and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding up to 7 passengers and 7 golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive luxury tailored for Perthshire country estates and sporting retreats.', 'specs' => ['4 passengers', '4 large cases']],
+                    ],
+                ]),
+                $this->amenities(
+                    'Estate Amenities & Cabin Hospitality',
+                    'Onboard Inclusions',
+                    'Complimentary high-speed Wi-Fi, bottled Scottish mineral water, device chargers, and umbrella service.'
+                ),
+                $this->map(
+                    'EDI to Gleneagles Route Map (43 Miles · 50 Mins)',
+                    'Route Overview',
+                    'Direct highway and Perthshire passage connecting Edinburgh Airport to Auchterarder.'
+                ),
+                $this->partners(
+                    'Gleneagles Concierge Coordination',
+                    'Estate Coordination',
+                    'Direct daily chauffeur coordination with the Gleneagles Hotel concierge desk and resort activities team.'
+                ),
+                $this->faq('Edinburgh Airport to Gleneagles Questions', [
+                    ['How long does the journey take from Edinburgh Airport to Gleneagles?', 'The 43-mile journey typically takes 45 to 55 minutes via the Queensferry Crossing and M90/A823, subject to motorway traffic.'],
+                    ['Can the vehicle accommodate golf travel bags?', 'Yes. Our Mercedes-Benz V-Class Extra-Long comfortably holds up to 7 passengers and 7 full-size golf bags.'],
+                    ['What if my flight into Edinburgh is delayed?', 'We track commercial flights live. Your complimentary 60 minutes waiting time starts from your actual touchdown time.'],
+                    ['Can we book a round-trip return journey?', 'Yes. You can add a return transfer when booking online to ensure guaranteed chauffeur collection at the end of your stay.'],
+                ]),
+                $this->block('enquiry_form', [
+                    'heading' => 'Enquire About Gleneagles Transfers',
+                    'intro' => 'Provide your travel dates, flight number, and luggage details. We reply with guaranteed vehicle availability and a fixed quotation.',
+                    'service' => 'transfer',
+                ]),
+                $this->cta('Travelling to Gleneagles Soon?', 'Book your fixed-fare chauffeur transfer now with guaranteed vehicle space and flight tracking.', 'Book this route now', '/book?route='.$route('edinburgh-airport-to-gleneagles')),
+            ]
+        );
+
         // =========================================================================
         // 4. TOURS DETAIL PAGES (10+ sections each)
         // =========================================================================
@@ -661,7 +733,7 @@ final class ContentSeeder extends Seeder
                 'duration' => 'Full day, bespoke',
                 'area' => 'Central Belt to Inverness',
                 'price' => 'from £495',
-                'summary' => 'A custom itinerary through the Highlands to Loch Ness, with Urquhart Castle, whisky tastings and quiet viewpoints on the way.',
+                'summary' => 'A custom chauffeur itinerary through the Highlands to Loch Ness, taking in dramatic mountain passes, Urquhart Castle views, and scenic stops. Admissions and tasting fees booked separately.',
                 'image' => 'images/editorial/highlands-autumn.png',
                 'badge' => 'Highland Classic',
             ],
@@ -672,7 +744,7 @@ final class ContentSeeder extends Seeder
                 'duration' => 'Full day, bespoke',
                 'area' => 'Speyside distilleries',
                 'price' => 'from £450',
-                'summary' => 'Private tastings at Speyside\'s world-renowned single malt distilleries. Your designated chauffeur drives so everyone in your party tastes safely.',
+                'summary' => 'Dedicated chauffeur travel connecting Speyside\'s world-renowned single malt distilleries. Your chauffeur navigates so everyone in your party tastes safely. Tasting tours booked separately.',
                 'image' => 'images/editorial/glencoe-tour.png',
                 'badge' => 'Whisky Specialist',
             ],
@@ -683,7 +755,7 @@ final class ContentSeeder extends Seeder
                 'duration' => 'Single or multi-day',
                 'area' => 'St Andrews, Kingsbarns, Carnoustie',
                 'price' => 'from £380',
-                'summary' => 'Door-to-door travel between Scotland\'s championship links, with space for every bag, tournament flight cases, and post-round dinners.',
+                'summary' => 'Door-to-door chauffeur travel between Scotland\'s championship links. Our Mercedes-Benz V-Class accommodates up to 7 golfers with 7 tour bags. Course green fees booked separately.',
                 'image' => 'images/editorial/heritage-hq.png',
                 'badge' => 'Championship Golf',
             ],
@@ -702,8 +774,8 @@ final class ContentSeeder extends Seeder
                     $this->block('tour_facts', [
                         'duration' => $spec['duration'],
                         'area' => $spec['area'],
-                        'price_label' => $spec['price'],
-                        'highlights' => ['Private executive chauffeur', 'Flexible itinerary & pacing', 'Door-to-door hotel collection', 'Chilled Deeside water & 5G Wi-Fi'],
+                        'price_label' => $spec['price'].' (Vehicle & chauffeur)',
+                        'highlights' => ['Dedicated executive vehicle & chauffeur', 'Flexible itinerary & pacing', 'Door-to-door hotel collection', 'Admissions & tastings booked separately'],
                     ]),
                     $this->block('image_text', [
                         'heading' => 'A Private Day Planned Around Your Party',
@@ -931,7 +1003,7 @@ final class ContentSeeder extends Seeder
                 $this->comparison(
                     'Corporate Account Benchmark vs Ride-Hailing Apps',
                     'Corporate Quality',
-                    'Why financial directors and executive assistants switch from unregulated apps to Caledonian Sovereign.'
+                    'Why financial directors and executive assistants choose Scotland Tours for corporate travel.'
                 ),
                 $this->timeline(
                     'Corporate Roadshow Protocol',
@@ -1031,7 +1103,7 @@ final class ContentSeeder extends Seeder
                     'Clear protocol from chauffeur staging to arrival at your destination.'
                 ),
                 $this->comparison(
-                    'Caledonian Sovereign vs Standard Minis & Public Trains',
+                    'Scotland Tours Chauffeur vs Standard Taxi & Rail',
                     'Benchmark Matrix',
                     'Why discerning travellers choose dedicated private hire across Scotland.'
                 ),
@@ -1239,26 +1311,26 @@ final class ContentSeeder extends Seeder
             'about',
             PageType::Standard,
             null,
-            'Twelve years defining Scottish chauffeur craftsmanship.',
+            'Professional Scottish chauffeur craftsmanship, transparent fixed pricing, and luxury private hire.',
             [],
             [
                 $this->block('hero', [
-                    'heading' => 'Twelve Years Defining Scottish Chauffeur Craftsmanship',
-                    'text' => 'Founded in Edinburgh\'s New Town in 2012, Caledonian Sovereign bridges traditional Scottish hospitality with modern dispatch telemetry and cryptographic pricing clarity.',
+                    'heading' => 'Scottish Chauffeur Craftsmanship & Fixed-Price Serenity',
+                    'text' => 'Based in Edinburgh\'s New Town, Scotland Tours bridges traditional Scottish hospitality with modern dispatch efficiency and transparent fixed pricing.',
                     'image' => 'images/editorial/heritage-hq.png',
                     'scene' => 'hero',
                     'show_booking' => false,
                 ]),
                 $this->block('promises', [
-                    'heading' => 'Our Core Operational Philosophy',
-                    'eyebrow' => 'The Caledonian Standard',
+                    'heading' => 'Our Core Operational Standards',
+                    'eyebrow' => 'Scotland Tours Standard',
                     'subtitle' => 'Uncompromising standards that govern every vehicle, chauffeur, and journey across Scotland.',
                     'items' => [
-                        ['icon' => 'shield', 'title' => 'Salaried Professional Chauffeurs', 'text' => 'We employ and contract vetted career drivers—never rotating gig-economy gig workers.'],
-                        ['icon' => 'plane', 'title' => 'Radar Flight Synchronization', 'text' => 'Automated telemetry tracking commercial and private tail numbers from takeoff.'],
-                        ['icon' => 'fare', 'title' => 'Transparent Fixed Fares', 'text' => 'Guaranteed pricing inclusive of all bridge tolls, airport drop-off fees, and VAT.'],
-                        ['icon' => 'phone', 'title' => '24/7 Edinburgh Dispatch Centre', 'text' => 'Real human route controllers stationed in Charlotte Square active 365 days a year.'],
-                        ['icon' => 'greet', 'title' => 'Formal Terminal Meet & Greet', 'text' => 'Bespoke digital nameboards, umbrella standby, and complete luggage porterage.'],
+                        ['icon' => 'shield', 'title' => 'Licensed Professional Chauffeurs', 'text' => 'We employ and contract vetted career drivers—never rotating casual gig-economy workers.'],
+                        ['icon' => 'plane', 'title' => 'Live Flight Synchronization', 'text' => 'Automated flight radar tracking commercial airline flights and private arrivals from touchdown.'],
+                        ['icon' => 'fare', 'title' => 'Guaranteed Fixed Fares', 'text' => 'Transparent pricing inclusive of all bridge tolls, airport drop-off barrier fees, and VAT.'],
+                        ['icon' => 'phone', 'title' => 'Edinburgh Operations Desk', 'text' => 'Dedicated route controllers stationed in Edinburgh coordinating your journeys.'],
+                        ['icon' => 'greet', 'title' => 'Terminal Meet & Greet', 'text' => 'Personalized digital nameboards, umbrella service, and complete luggage porterage.'],
                         ['icon' => 'cal', 'title' => 'Free 24-Hour Cancellation', 'text' => 'Complete peace of mind with automatic 100% card refunds when plans change.'],
                     ],
                 ]),
@@ -1269,21 +1341,21 @@ final class ContentSeeder extends Seeder
                     'image' => 'images/editorial/heritage-hq.png',
                     'scene' => 'city',
                     'image_side' => 'right',
-                    'body' => '<p>Caledonian Sovereign was established in 2012 to address a clear gap in Scottish executive travel: the need for modern fixed-price transparency delivered with traditional British chauffeur poise.</p><p>Stationed in the heart of Edinburgh\'s diplomatic quarter, our dispatch operations manage commercial airport transfers, private aviation apron links, castle weddings, and multi-day Highland expeditions across all 32 Scottish council regions.</p>',
+                    'body' => '<p>Scotland Tours was established to provide reliable, fixed-price executive travel and Highland tours across Scotland.</p><p>Stationed in Edinburgh\'s historic New Town, our dispatch operations coordinate airport transfers, golf travel to St Andrews and Gleneagles, castle weddings, and bespoke Highland tours across all Scottish regions.</p>',
                 ]),
                 $this->credentials(
                     'Vetted Governance & Chauffeur Credentials',
                     'Governance'
                 ),
                 $this->timeline(
-                    'Our Twelve-Year Scottish Journey',
-                    'Company Milestones',
-                    'How Caledonian Sovereign grew into Scotland\'s foremost executive chauffeur provider.',
+                    'Our Operational Milestones',
+                    'Company Journey',
+                    'How Scotland Tours developed into a trusted Scottish executive chauffeur provider.',
                     [
-                        ['time' => '2012', 'title' => 'Foundation in Edinburgh New Town', 'desc' => 'Commenced executive operations with flagship Mercedes-Benz saloons serving Edinburgh Airport and corporate accounts.'],
-                        ['time' => '2016', 'title' => 'Signature Flight Support FBO Partnership', 'desc' => 'Airside apron clearance achieved, connecting private jet guests directly to St Andrews links and Highland estates.'],
-                        ['time' => '2020', 'title' => 'Automated Radar Telemetry Platform', 'desc' => 'Launched proprietary quote and ATC tracking engine delivering cryptographic fixed fares without surge pricing.'],
-                        ['time' => 'Present', 'title' => '15,000+ Completed Scottish Journeys', 'desc' => 'Operating Scotland\'s premier LWB Mercedes and Range Rover fleet with 98% on-time dispatch rate.'],
+                        ['time' => 'Phase 1', 'title' => 'Foundation in Edinburgh New Town', 'desc' => 'Commenced executive operations with flagship Mercedes-Benz saloons serving Edinburgh Airport and corporate accounts.'],
+                        ['time' => 'Phase 2', 'title' => 'Golf & Highland Expansion', 'desc' => 'Introduced luxury extra-long Mercedes V-Class MPVs and Range Rovers for St Andrews golf and Highland tours.'],
+                        ['time' => 'Phase 3', 'title' => 'Live Flight Telemetry Platform', 'desc' => 'Implemented automated flight tracking delivering guaranteed fixed fares without surge pricing.'],
+                        ['time' => 'Present', 'title' => 'Dedicated Scottish Fleet', 'desc' => 'Operating Scotland\'s premier Mercedes-Benz and Range Rover fleet with council-licensed professional chauffeurs.'],
                     ]
                 ),
                 $this->block('fleet', [
@@ -1320,7 +1392,7 @@ final class ContentSeeder extends Seeder
                     'Operational Network',
                     'Dispatch centre situated at 24 Charlotte Square, Edinburgh, serving destinations across all Scotland.'
                 ),
-                $this->faq('About Caledonian Sovereign', [
+                $this->faq('About Scotland Tours', [
                     ['Are your chauffeurs directly vetted by Scottish authorities?', 'Yes. Every chauffeur holds valid Council Private Hire licensing and enhanced PVG (Protecting Vulnerable Groups) background vetting.'],
                     ['What insurance coverage is in place?', 'We maintain £10,000,000 in comprehensive hire and reward public liability insurance covering every passenger.'],
                     ['How are your fixed fares calculated?', 'Our pricing engine calculates locked fares based on exact route mileage, vehicle class, and terminal charges, with zero surge multipliers.'],
@@ -1412,21 +1484,145 @@ final class ContentSeeder extends Seeder
 
         // ---- Legal pages
         $legalPages = [];
-        foreach (['terms' => 'Terms and conditions', 'privacy' => 'Privacy policy', 'cookies' => 'Cookie policy'] as $slug => $title) {
-            $legalPages[$slug] = $this->page(
-                $title,
-                $slug,
-                PageType::Standard,
-                $legal,
-                null,
-                ['show_in_listings' => true],
-                [
-                    $this->block('rich_text', ['body' => '<h2>'.$title.'</h2><p>Welcome to Caledonian Sovereign. These '.$title.' govern your booking and use of our executive chauffeur and airport transfer services across Scotland. We are licensed under City Council Private Hire regulations and maintain full £10M commercial passenger liability underwriting.</p><p>For inquiries regarding booking terms, cancellations, or data privacy, contact our Edinburgh headquarters at 24 Charlotte Square, Edinburgh, EH2 4ET.</p>']),
-                    $this->credentials('Governance & Underwriting', 'Regulatory Compliance'),
-                    $this->contactCards('Legal & Concierge Inquiries', 'Charlotte Square Office', 'Contact our Edinburgh compliance team.'),
-                ]
-            );
-        }
+
+        // 1. Terms and Conditions
+        $legalPages['terms'] = $this->page(
+            'Terms and conditions',
+            'terms',
+            PageType::Standard,
+            $legal,
+            'Official booking terms, fixed fare guarantees, cancellation rules, and passenger conditions for Scotland Tours.',
+            ['show_in_listings' => true],
+            [
+                $this->block('rich_text', ['body' => '<h2>Terms and Conditions of Service</h2>
+<p>These terms and conditions govern your booking and use of executive chauffeur, airport transfer, and private tour services provided by <strong>Scotland Tours</strong> ("we", "us", "our"). We operate as a licensed Scottish private hire vehicle operator under local City Council regulations, maintaining full £10M commercial passenger liability underwriting.</p>
+
+<h3>1. Contract Formation &amp; Bookings</h3>
+<p>A legally binding contract between you and Scotland Tours is formed when we issue a booking reference and confirmation email upon successful online reservation or written quote acceptance. All reservations are subject to vehicle and chauffeur availability. We reserve the right to decline any booking request at our discretion.</p>
+
+<h3>2. Guaranteed Fixed Pricing &amp; Surcharges</h3>
+<p>Every journey booked with Scotland Tours is subject to a guaranteed fixed-fare quotation agreed before travel. Quoted fares are inclusive of standard route navigation, VAT (where applicable), motorway tolls, Queensferry Crossing bridge passage, and airport entry barrier fees.</p>
+<p>Fares are calculated based on the specified pickup point, destination, and travel date. Any unscheduled route diversions, unbooked passenger pickups, or additional stops requested en route will be charged at our published extra-stop rate (£10.00 per stop).</p>
+<p>Night transfers operating between 23:00 and 06:00 are subject to a 20% night-rate surcharge, which is transparently itemised prior to payment.</p>
+
+<h3>3. Free Airport Waiting Time &amp; Flight Radar Tracking</h3>
+<p>For all commercial airport collections (including Edinburgh EDI and Glasgow GLA), your fare includes <strong>60 minutes of complimentary waiting time</strong> commencing from the aircraft\'s confirmed landing time. We track commercial flights and private FBO charters continuously via flight radar telemetry; if your flight arrives early or is delayed, your chauffeur\'s arrival time adjusts automatically at no additional fee.</p>
+<p>For non-airport transfers (hotels, offices, or private residences), 15 minutes of complimentary waiting time is included from the agreed collection time. Overstay waiting time beyond the complimentary period is billed at £10.00 per 15-minute increment.</p>
+
+<h3>4. Cancellation &amp; Refund Policy</h3>
+<p>We provide a transparent, customer-first cancellation guarantee:</p>
+<ul>
+    <li><strong>Cancellations made 24 hours or more before scheduled pick-up:</strong> You will receive a <strong>100% full refund</strong> processed immediately to your original payment card.</li>
+    <li><strong>Cancellations made with less than 24 hours\' notice:</strong> Non-refundable, as chauffeur staging and dedicated vehicle allocation will have already commenced.</li>
+</ul>
+
+<h3>5. Vehicle Allocation &amp; Luggage Capacities</h3>
+<p>Passengers must ensure that their chosen vehicle category accommodates all travellers and luggage:</p>
+<ul>
+    <li><strong>Executive &amp; First Class Saloons (Mercedes-Benz E-Class &amp; S-Class):</strong> Maximum 3 passengers and 2 large suitcases.</li>
+    <li><strong>Executive MPVs (Mercedes-Benz V-Class Extra-Long):</strong> Maximum 7 passengers and 7 large suitcases, or 7 golf travel flight bags.</li>
+</ul>
+<p>If excess luggage cannot be safely secured in the vehicle luggage compartment without obstructing passenger vision or comfort, carriage may be refused in accordance with UK road safety regulations.</p>
+
+<h3>6. Passenger Safety, Conduct &amp; Vehicle Care</h3>
+<p>In accordance with UK transport law, smoking, vaping, and the consumption of open alcoholic beverages in our vehicles is strictly prohibited. Passengers are expected to conduct themselves respectfully. We reserve the right to terminate a journey without refund if a passenger exhibits dangerous or abusive behaviour. Any soiling or vehicle damage requiring professional valeting will incur a cleaning charge of up to £150.</p>
+
+<h3>7. Limitation of Liability &amp; Scots Law</h3>
+<p>While every reasonable precaution and scheduling buffer is maintained, Scotland Tours cannot accept liability for missed flights or appointments caused by severe Highland weather conditions, major road closures, or external traffic incidents beyond our operational control. These terms are governed exclusively by and construed in accordance with the laws of Scotland.</p>']),
+                $this->credentials('Governance & Underwriting', 'Regulatory Compliance'),
+                $this->contactCards('Legal & Dispatch Support', 'Edinburgh Operations Desk', 'Contact our Edinburgh compliance team for contractual queries.'),
+            ]
+        );
+
+        // 2. Privacy Policy
+        $legalPages['privacy'] = $this->page(
+            'Privacy policy',
+            'privacy',
+            PageType::Standard,
+            $legal,
+            'How Scotland Tours protects, collects, and processes your personal travel data under UK GDPR and the Data Protection Act 2018.',
+            ['show_in_listings' => true],
+            [
+                $this->block('rich_text', ['body' => '<h2>Privacy Policy &amp; Data Protection</h2>
+<p><strong>Scotland Tours</strong> ("we", "us", "our") is dedicated to protecting the privacy, confidentiality, and security of all clients. This Privacy Policy details how we handle personal data in accordance with the <strong>UK General Data Protection Regulation (UK GDPR)</strong> and the <strong>Data Protection Act 2018</strong>.</p>
+
+<h3>1. Who We Are (Data Controller)</h3>
+<p>The data controller responsible for your personal information is Scotland Tours, with registered operations at Charlotte Square, Edinburgh, Scotland, EH2 4ET. For any privacy queries or data requests, contact our compliance team at <strong>concierge@scotlandtours.co.uk</strong>.</p>
+
+<h3>2. Information We Collect</h3>
+<p>We collect and process the following information when you book, request a quotation, or manage a reservation:</p>
+<ul>
+    <li><strong>Contact Information:</strong> Full name, email address, and mobile telephone number.</li>
+    <li><strong>Journey Details:</strong> Pick-up address, destination postcode, flight numbers, journey timings, passenger counts, and special itinerary requests.</li>
+    <li><strong>Payment Information:</strong> Cardholder name, billing postcode, and masked transaction tokens. All online payments are handled directly by Stripe (Level 1 PCI-DSS certified). We never store full card numbers or security CVV codes on our servers.</li>
+    <li><strong>Technical Telemetry:</strong> Anonymised browser data, device type, IP address, and cookie consent preferences.</li>
+</ul>
+
+<h3>3. Lawful Basis for Processing</h3>
+<p>We process your personal information strictly under the following lawful grounds:</p>
+<ul>
+    <li><strong>Contractual Performance:</strong> To calculate fixed fares, assign vetted chauffeurs, track your landing flight, and execute your transport service.</li>
+    <li><strong>Legitimate Interests:</strong> To deliver real-time driver arrival notifications, communicate journey updates, and maintain operational dispatch reliability.</li>
+    <li><strong>Legal Obligation:</strong> To maintain private hire driver and passenger journey records as mandated by Scottish City Council licensing regulations and UK tax requirements.</li>
+</ul>
+
+<h3>4. Data Sharing &amp; Third Parties</h3>
+<p>We operate a strict policy: <strong>we never sell, rent, or monetize client personal data</strong>. We share your information solely with trusted entities directly involved in fulfilling your reservation:</p>
+<ul>
+    <li>Your assigned, council-licensed chauffeur (name, phone number, and pickup itinerary only).</li>
+    <li>Stripe UK for encrypted payment authorization and refund processing.</li>
+    <li>Transactional communication providers (email and SMS notification gateways).</li>
+</ul>
+
+<h3>5. Data Retention &amp; Security</h3>
+<p>We maintain strict administrative, cryptographic, and operational safeguards to protect your personal information against unauthorised access. Booking records are retained for the statutory period required by private hire licensing regulations and HMRC financial reporting standards (up to 6 years), after which they are securely purged or irreversibly anonymised.</p>
+
+<h3>6. Your Statutory Rights</h3>
+<p>Under UK GDPR, you maintain comprehensive rights regarding your personal data, including the right to request access to your records, rectify inaccurate details, request erasure, or restrict data processing. To exercise any of these statutory rights, please email <strong>concierge@scotlandtours.co.uk</strong>.</p>']),
+                $this->credentials('Data Protection & GDPR', 'Information Commissioner Standards'),
+                $this->contactCards('Data Protection Officer', 'Charlotte Square Office', 'Contact our Edinburgh privacy and compliance desk.'),
+            ]
+        );
+
+        // 3. Cookie Policy
+        $legalPages['cookies'] = $this->page(
+            'Cookie policy',
+            'cookies',
+            PageType::Standard,
+            $legal,
+            'Information regarding cookies, local storage tokens, and privacy controls on the Scotland Tours booking platform.',
+            ['show_in_listings' => true],
+            [
+                $this->block('rich_text', ['body' => '<h2>Cookie &amp; Browser Storage Policy</h2>
+<p>This Cookie Policy explains how <strong>Scotland Tours</strong> uses browser cookies and local storage technologies on our website to ensure a secure, fast, and seamless booking experience.</p>
+
+<h3>1. What Are Cookies and Local Storage?</h3>
+<p>Cookies and browser local storage entries are small text data elements saved to your smartphone, tablet, or computer when you access web pages. They enable the platform to remember your journey specifications as you navigate between vehicle selection and checkout.</p>
+
+<h3>2. Essential Storage (Strictly Necessary)</h3>
+<p>These technical storage elements are required for core website security, route calculations, and checkout functions. They cannot be deactivated:</p>
+<ul>
+    <li><strong>Session cookie &amp; XSRF-TOKEN:</strong> Essential security and session cookies required for account sign-in and Cross-Site Request Forgery protection on forms.</li>
+    <li><strong>st:draft (Session Storage):</strong> Preserves your pickup point, destination, date, and passenger counts between the quick-quote bar and checkout.</li>
+    <li><strong>st:catalogue (Session Storage):</strong> Caches vehicle classes, airport locations, and extras briefly (5 minutes) so search suggestions respond immediately.</li>
+    <li><strong>st:manage:* (Session Storage):</strong> Stores temporary access tokens so guests can view or manage a newly placed booking immediately.</li>
+    <li><strong>st:tracking (Session Storage):</strong> Records campaign referral parameters (such as UTM or ad click identifiers) associated with a booking or enquiry.</li>
+    <li><strong>st:consent (Local Storage):</strong> Records your privacy choice regarding optional analytics so the cookie banner is not repeatedly displayed.</li>
+</ul>
+
+<h3>3. Optional Analytics &amp; Performance</h3>
+<p>With your explicit consent, we may utilize privacy-focused analytics (such as Google Analytics) to assess aggregate website traffic, popular Scottish airport routes, and device screen resolutions. These cookies never track sensitive financial data, full names, or travel itineraries. Analytical scripts are activated only after you select "Accept" on our cookie consent banner.</p>
+
+<h3>4. Controlling and Managing Your Preferences</h3>
+<p>You maintain complete control over your cookie preferences at all times:</p>
+<ul>
+    <li>Click the <strong>Cookie settings</strong> button situated in the footer of any page to modify or withdraw your analytics consent instantly.</li>
+    <li>You may also configure your browser settings to decline or clear cookies. Please note that disabling essential cookies may impact your ability to complete online reservations.</li>
+</ul>']),
+                $this->credentials('Privacy Transparency', 'Consent Framework'),
+                $this->contactCards('Cookie Preference Inquiries', 'Edinburgh Operations Desk', 'Questions regarding website cookies or tracking preferences.'),
+            ]
+        );
 
         // =========================================================================
         // 7. HOME PAGE (24 RICH LUXURY SECTIONS)
@@ -1453,7 +1649,7 @@ final class ContentSeeder extends Seeder
                 // 2. Sovereign Standards (6 Pillars)
                 $this->block('promises', [
                     'heading' => 'Uncompromising Poise on Every Mile',
-                    'eyebrow' => 'The Caledonian Standard',
+                    'eyebrow' => 'Scotland Tours Standard',
                     'subtitle' => 'Every detail—from tyre tread checks to chilled glass Deeside water—is governed by strict dispatch protocol.',
                     'items' => [
                         ['icon' => 'shield', 'title' => 'Licensed & Underwritten', 'text' => 'Scottish council-plated executive vehicles with enhanced PVG vetted chauffeurs and £10M cover.'],
@@ -1540,15 +1736,15 @@ final class ContentSeeder extends Seeder
 
                 // 11. Heritage Editorial Split
                 $this->block('image_text', [
-                    'heading' => 'Twelve Years Defining Scottish Chauffeur Craftsmanship',
-                    'eyebrow' => 'Baronial Heritage',
-                    'badge' => 'Edinburgh HQ · Est. 2012',
+                    'heading' => 'Scottish Chauffeur Craftsmanship & Fixed-Price Serenity',
+                    'eyebrow' => 'Chauffeur Standards',
+                    'badge' => 'Edinburgh New Town HQ',
                     'image' => 'images/editorial/heritage-hq.png',
                     'scene' => 'city',
                     'image_side' => 'right',
-                    'button_label' => 'Discover Our Heritage',
+                    'button_label' => 'About Scotland Tours',
                     'button_url' => '/about',
-                    'body' => '<p>Founded in Edinburgh\'s New Town, Caledonian Sovereign bridges traditional British personal service with cryptographic pricing clarity and modern radar telemetry.</p><p>Unlike ride-hailing marketplaces, every chauffeur is salaried or contracted to strict dress, etiquette, and defensive driving standards—never rotating casual drivers.</p>',
+                    'body' => '<p>Based in Edinburgh\'s New Town, Scotland Tours bridges traditional British personal service with transparent fixed pricing and live flight tracking.</p><p>Unlike ride-hailing marketplaces, every chauffeur is council-licensed and held to strict dress, etiquette, and defensive driving standards—never rotating casual drivers.</p>',
                 ]),
 
                 // 12. Bespoke Highland Tours Spotlight
@@ -1616,9 +1812,9 @@ final class ContentSeeder extends Seeder
 
                 // 17. Sovereign vs Standard Rideshare Comparison
                 $this->comparison(
-                    'Caledonian Sovereign vs Unlicensed Alternatives',
+                    'Scotland Tours vs Standard Taxi & App Hailing',
                     'Service Benchmark',
-                    'Why discerning travellers, diplomatic missions, and five-star concierges refuse standard app taxis.'
+                    'Why discerning travellers, corporate clients, and five-star concierges choose Scotland Tours.'
                 ),
 
                 // 18. Partner Hotels & Five-Star Estates
@@ -1635,7 +1831,7 @@ final class ContentSeeder extends Seeder
                     'Real moments captured across our Edinburgh headquarters, Scottish Highlands expeditions, and castle ceremonies.',
                     [
                         ['title' => 'Autumn Colours Through Rannoch Moor', 'caption' => 'Highland road expedition in golden light', 'image_url' => 'images/editorial/highlands-autumn.png', 'link_url' => '/tours'],
-                        ['title' => 'Private Aviation FBO Handling · EDI', 'caption' => 'Signature Flight Support airside coordination', 'image_url' => 'images/editorial/edinburgh-fbo.png', 'link_url' => '/airports/edinburgh'],
+                        ['title' => 'Private Aviation FBO Handling · EDI', 'caption' => 'Signature Flight Support airside coordination', 'image_url' => 'images/editorial/edinburgh-fbo.png', 'link_url' => '/airports/edinburgh-airport'],
                         ['title' => 'Glen Coe Sovereign Highland Tours', 'caption' => 'Whisper-quiet luxury through dramatic passes', 'image_url' => 'images/editorial/glencoe-tour.png', 'link_url' => '/tours'],
                         ['title' => 'Scottish Baronial Castle Weddings', 'caption' => 'Silver ribbon dressing and multi-car escort', 'image_url' => 'images/editorial/baronial-wedding.png', 'link_url' => '/services/weddings-and-events'],
                         ['title' => 'Executive Terminal Meet & Greet', 'caption' => 'Suited chauffeur awaiting inside arrivals', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'link_url' => '/airports'],
@@ -1653,8 +1849,8 @@ final class ContentSeeder extends Seeder
                 // 21. Verified Client Praise / Testimonials
                 $this->testimonials(
                     'Trusted Across Five Continents',
-                    'Verified Client Praise',
-                    'Over 15,000 fixed-fare journeys executed across Scotland with 98% on-time dispatch rate.'
+                    'Chauffeur Standards',
+                    'Executive airport transfers, golf travel and Highland tours executed with council-licensed chauffeurs.'
                 ),
 
                 // 22. Frequently Asked Questions
@@ -1700,7 +1896,7 @@ final class ContentSeeder extends Seeder
     {
         $defaultHeroImage = match ($slug) {
             'airports', 'edinburgh-airport' => 'images/editorial/edinburgh-fbo.png',
-            'glasgow-airport' => 'images/editorial/glasgow-terminal.png',
+            'glasgow-airport' => 'images/editorial/chauffeur-pickup.png',
             'tours', 'edinburgh-airport-to-st-andrews' => 'images/editorial/glencoe-tour.png',
             'services', 'weddings-and-events' => 'images/editorial/baronial-wedding.png',
             'point-to-point' => 'images/editorial/chauffeur-pickup.png',
@@ -1913,7 +2109,7 @@ final class ContentSeeder extends Seeder
             ['Point-to-point transfers', '/services/point-to-point'],
             ['Hourly chauffeur hire', '/services/chauffeur-hire'],
             ['Private Highland tours', $tours],
-            ['Weddings and events', '/services/weddings-and-events'],
+            ['Weddings & events', '/services/weddings-and-events'],
             ['Corporate travel', '/services/corporate-travel'],
         ]);
         $make('Company', 'footer_company', [

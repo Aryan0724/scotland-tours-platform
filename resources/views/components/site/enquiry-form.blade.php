@@ -9,7 +9,8 @@
     </div>
 
     <div class="enquiry-layout-grid">
-        <form class="enquiry-form-body stack" data-enquiry novalidate>
+        <form class="enquiry-form-body stack" data-enquiry method="POST" action="/api/v1/leads" novalidate>
+            @csrf
             <div class="grid2 enquiry-fields-grid">
                 <div class="field enquiry-field">
                     <label for="eq-name">Full name <span class="req">*</span></label>
@@ -70,8 +71,12 @@
                 <textarea id="eq-msg" name="message" rows="4" placeholder="Detail your ceremony venue, flight times, multi-day stops, or luggage requirements..." required>{{ $subject ? "I'm interested in: {$subject}\n\n" : '' }}</textarea>
             </div>
 
-            <div class="hp" aria-hidden="true">
+            <div class="hp" aria-hidden="true" style="display:none!important">
                 <label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+
+            <div class="enquiry-privacy-notice" style="font-size:0.75rem;color:#5A6860;line-height:1.45">
+                <span>By submitting your enquiry, you agree to our <a href="{{ url('/legal/privacy') }}" target="_blank" rel="noopener" style="text-decoration:underline;color:#1E4A3B">Privacy Policy</a>. Your details are used strictly for journey planning.</span>
             </div>
 
             <p class="notice err" data-error hidden></p>
@@ -83,7 +88,7 @@
                 </button>
                 <div class="enquiry-sla-badge">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <span>Guaranteed reply under <strong>60 minutes</strong></span>
+                    <span>Prompt dispatch reply <strong>(typically &lt; 1 hr)</strong></span>
                 </div>
             </div>
 
@@ -92,8 +97,13 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
                 <div>
-                    <h4>Enquiry Received with Priority</h4>
-                    <p>Thank you. Your request is with our Edinburgh dispatch desk. A controller will review vehicle staging and email your quotation shortly.</p>
+                    <h4>Quotation Request Received</h4>
+                    <p>Thank you. Your journey details have been delivered to our Edinburgh route coordination desk.</p>
+                    <ul style="font-size:0.80rem;color:#4A5660;margin:8px 0 0;padding-left:18px;line-height:1.5">
+                        <li><strong>Next Step 1:</strong> A senior controller reviews your route, flight schedule, and luggage requirements.</li>
+                        <li><strong>Next Step 2:</strong> You will receive a fixed, itemised quotation with confirmed vehicle class by email.</li>
+                        <li><strong>Next Step 3:</strong> You can confirm and pay securely online with one click.</li>
+                    </ul>
                 </div>
             </div>
         </form>
@@ -107,36 +117,40 @@
                 </div>
 
                 <div class="concierge-channels">
-                    <a href="tel:+441315550199" class="concierge-channel-item">
-                        <div class="channel-icon-box phone">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        </div>
-                        <div class="channel-info">
-                            <span class="channel-label">24/7 Telephone Hotline</span>
-                            <span class="channel-value">+44 131 555 0199</span>
-                            <span class="channel-note">Live controller, zero automated menus</span>
-                        </div>
-                    </a>
+                    @if (!empty($site['phone']))
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="concierge-channel-item">
+                            <div class="channel-icon-box phone">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div class="channel-info">
+                                <span class="channel-label">Dispatch Telephone</span>
+                                <span class="channel-value">{{ $site['phone'] }}</span>
+                                <span class="channel-note">Live controller, zero automated menus</span>
+                            </div>
+                        </a>
+                    @endif
 
-                    <a href="https://wa.me/441315550199" target="_blank" rel="noopener noreferrer" class="concierge-channel-item">
-                        <div class="channel-icon-box whatsapp">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.979-.276-.1-.476-.15-.677.15-.2.301-.777.979-.953 1.18-.175.201-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.895-.798-1.5-1.783-1.676-2.084-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.201-.301.301-.501.101-.2.05-.376-.025-.526-.075-.15-.677-1.63-.928-2.232-.244-.588-.493-.508-.677-.518-.175-.008-.376-.01-.577-.01-.2 0-.527.075-.803.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.079 2.909 1.229 3.109.15.2 2.123 3.242 5.143 4.547.719.311 1.28.497 1.718.636.722.23 1.378.197 1.898.12.579-.087 1.78-.727 2.03-1.43.251-.702.251-1.304.176-1.43-.076-.126-.277-.201-.578-.351z"/></svg>
-                        </div>
-                        <div class="channel-info">
-                            <span class="channel-label">WhatsApp Concierge</span>
-                            <span class="channel-value">Instant Chat Dispatch</span>
-                            <span class="channel-note">Average response &lt; 5 minutes</span>
-                        </div>
-                    </a>
+                    @if (!empty($site['whatsapp_clean']))
+                        <a href="https://wa.me/{{ $site['whatsapp_clean'] }}?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="concierge-channel-item">
+                            <div class="channel-icon-box whatsapp">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.979-.276-.1-.476-.15-.677.15-.2.301-.777.979-.953 1.18-.175.201-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.895-.798-1.5-1.783-1.676-2.084-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.201-.301.301-.501.101-.2.05-.376-.025-.526-.075-.15-.677-1.63-.928-2.232-.244-.588-.493-.508-.677-.518-.175-.008-.376-.01-.577-.01-.2 0-.527.075-.803.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.079 2.909 1.229 3.109.15.2 2.123 3.242 5.143 4.547.719.311 1.28.497 1.718.636.722.23 1.378.197 1.898.12.579-.087 1.78-.727 2.03-1.43.251-.702.251-1.304.176-1.43-.076-.126-.277-.201-.578-.351z"/></svg>
+                            </div>
+                            <div class="channel-info">
+                                <span class="channel-label">WhatsApp Concierge</span>
+                                <span class="channel-value">Instant Chat Dispatch</span>
+                                <span class="channel-note">Prompt dispatch reply</span>
+                            </div>
+                        </a>
+                    @endif
 
                     <div class="concierge-channel-item static">
                         <div class="channel-icon-box pin">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                         </div>
                         <div class="channel-info">
-                            <span class="channel-label">Executive Headquarters</span>
-                            <span class="channel-value">24 Charlotte Square</span>
-                            <span class="channel-note">Edinburgh New Town, EH2 4ET</span>
+                            <span class="channel-label">Operations Office</span>
+                            <span class="channel-value">{{ $site['address'] ?: '24 Charlotte Square, Edinburgh, EH2 4ET' }}</span>
+                            <span class="channel-note">{{ $site['hours'] ?: 'Edinburgh New Town' }}</span>
                         </div>
                     </div>
                 </div>

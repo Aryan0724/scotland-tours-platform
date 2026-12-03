@@ -8,8 +8,8 @@
 @php
     if (empty($items)) {
         $items = [
-            ['name' => 'Edinburgh', 'region' => 'Capital & Lothians', 'image_url' => 'images/editorial/heritage-hq.png', 'transfer_time' => 'EDI: 25 mins', 'from_price' => '£65', 'url' => '/edinburgh-airport'],
-            ['name' => 'Glasgow', 'region' => 'Greater Glasgow & Clyde', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'transfer_time' => 'GLA: 20 mins', 'from_price' => '£55', 'url' => '/glasgow-airport'],
+            ['name' => 'Edinburgh', 'region' => 'Capital & Lothians', 'image_url' => 'images/editorial/heritage-hq.png', 'transfer_time' => 'EDI: 25 mins', 'from_price' => '£65', 'url' => '/airports/edinburgh-airport'],
+            ['name' => 'Glasgow', 'region' => 'Greater Glasgow & Clyde', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'transfer_time' => 'GLA: 20 mins', 'from_price' => '£55', 'url' => '/airports/glasgow-airport'],
             ['name' => 'St Andrews', 'region' => 'Kingdom of Fife · Golf', 'image_url' => 'images/editorial/highlands-autumn.png', 'transfer_time' => 'EDI: 70 mins', 'from_price' => '£160', 'url' => '/routes/edinburgh-airport-to-st-andrews'],
             ['name' => 'Gleneagles', 'region' => 'Perthshire Sporting Estate', 'image_url' => 'images/editorial/glencoe-tour.png', 'transfer_time' => 'EDI: 55 mins', 'from_price' => '£140', 'url' => '/routes/edinburgh-airport-to-gleneagles'],
         ];

@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace App\Domain\Messaging\Notifications;
 
+use App\Domain\Customer\Models\Customer;
 use App\Domain\Documents\Support\DocumentAttachments;
+use App\Domain\Fleet\Models\Driver;
 use App\Domain\Messaging\Channels\PushChannel;
 use App\Domain\Messaging\Channels\SmsChannel;
 use App\Domain\Messaging\Enums\MessageChannel;
 use App\Domain\Messaging\Models\MessageTemplate;
 use App\Domain\Messaging\Push\PushMessage;
 use App\Domain\Messaging\Support\TemplateRenderer;
+use App\Models\User;
 use App\Settings\NotificationSettings;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -57,7 +60,10 @@ final class TemplatedNotification extends Notification implements ShouldQueue
             $channels[] = SmsChannel::class;
         }
 
-        if ($settings->push_enabled && isset($templates[MessageChannel::Push->value])) {
+        $pushable = $notifiable instanceof User
+            || (($notifiable instanceof Customer || $notifiable instanceof Driver) && $notifiable->user_id !== null);
+
+        if ($settings->push_enabled && $pushable && isset($templates[MessageChannel::Push->value])) {
             $channels[] = PushChannel::class;
         }
 

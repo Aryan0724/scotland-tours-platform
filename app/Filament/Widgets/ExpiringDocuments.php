@@ -17,9 +17,14 @@ use Filament\Widgets\TableWidget;
 /** Licences, insurance and MOTs expiring within 30 days or already expired. */
 class ExpiringDocuments extends TableWidget
 {
-    protected static ?int $sort = 4;
+    protected static ?int $sort = 6;
 
-    protected static ?string $heading = 'Documents to renew';
+    protected int|string|array $columnSpan = [
+        'default' => 'full',
+        'xl' => 1,
+    ];
+
+    protected static ?string $heading = 'Compliance & Document Renewals · Fleet Health';
 
     public static function canView(): bool
     {
@@ -32,13 +37,14 @@ class ExpiringDocuments extends TableWidget
             ->query(fn () => Document::query()->with('documentable')->whereDate('expires_on', '<=', now()->addDays(30))->orderBy('expires_on')->limit(8))
             ->paginated(false)
             ->columns([
-                TextColumn::make('owner')->state(fn (Document $r): string => match (true) {
+                TextColumn::make('owner')->label('Asset / Chauffeur')->state(fn (Document $r): string => match (true) {
                     $r->documentable instanceof Driver => $r->documentable->name,
-                    $r->documentable instanceof Vehicle => $r->documentable->registration,
+                    $r->documentable instanceof Vehicle => $r->documentable->registration.' ('.$r->documentable->make.' '.$r->documentable->model.')',
                     default => '-',
                 }),
-                TextColumn::make('type')->badge(),
-                TextColumn::make('expires_on')->label('Expires')->date('j M Y')
+                TextColumn::make('type')->label('Document')->badge(),
+                TextColumn::make('expires_on')->label('Renewal Due')->date('j M Y')
+                    ->badge()
                     ->color(fn (Document $r): string => $r->isExpiredOn(now()) ? 'danger' : 'warning'),
             ])
             ->recordUrl(fn (Document $r): ?string => match (true) {
@@ -46,6 +52,8 @@ class ExpiringDocuments extends TableWidget
                 $r->documentable instanceof Vehicle => VehicleResource::getUrl('edit', ['record' => $r->documentable]),
                 default => null,
             })
-            ->emptyStateHeading('Nothing due in the next 30 days');
+            ->emptyStateHeading('All fleet documents compliant')
+            ->emptyStateDescription('All PVG vetting, vehicle insurance, MOT and PHV licences are valid for 30+ days.')
+            ->emptyStateIcon('heroicon-o-shield-check');
     }
 }

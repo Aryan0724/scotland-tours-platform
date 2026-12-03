@@ -1,4 +1,4 @@
-<x-site.auth-card title="Welcome back" intro="Sign in to access your journeys, executive bookings, or operations console.">
+<x-site.auth-card title="Welcome back" intro="Sign in to view your upcoming journeys, manage bookings, and download VAT receipts.">
     <form method="POST" action="{{ route('site.login') }}" class="auth-form-stack" novalidate>
         @csrf
 
@@ -6,7 +6,7 @@
             <label for="f-email" class="auth-label">Email address</label>
             <input id="f-email" name="email" type="email" autocomplete="email" required autofocus
                 value="{{ old('email') }}"
-                placeholder="admin@caledoniansovereign.co.uk"
+                placeholder="you@example.com"
                 class="auth-input @error('email') is-invalid @enderror">
             @error('email')<span class="auth-err-msg">{{ $message }}</span>@enderror
         </div>
@@ -25,7 +25,7 @@
         <div class="auth-remember-row">
             <label class="auth-checkbox-label">
                 <input type="checkbox" name="remember" value="1" class="auth-checkbox" @checked(old('remember')) tabindex="3">
-                <span>Keep me signed in on this workstation</span>
+                <span>Keep me signed in on this device</span>
             </label>
         </div>
 

@@ -1,23 +1,26 @@
 @props([
-    'heading' => 'Trusted Across Five Continents',
-    'eyebrow' => 'Verified Client Praise',
-    'subtitle' => 'Over 15,000 fixed-fare journeys executed across Scotland with 98% on-time dispatch.',
+    'heading' => 'What Our Guests Value',
+    'eyebrow' => 'Chauffeur Standards',
+    'subtitle' => 'Executive airport transfers and private Highland tours delivered with transparent fixed pricing and licensed chauffeurs.',
     'items' => [],
 ])
 
 @php
     if (empty($items)) {
-        $items = [
-            ['name' => 'James Thornton', 'location' => 'Mayfair, London', 'rating' => 5, 'text' => 'Absolutely impeccable service from Signature FBO straight to Gleneagles. The S-Class cabin was silent and our chauffeur handled four trunks effortlessly.', 'service' => 'Private Aviation'],
-            ['name' => 'Claire MacPherson', 'location' => 'New Town, Edinburgh', 'rating' => 5, 'text' => 'Coordinated five vehicles for our castle wedding in East Lothian. Dressed in silver ribbons, arriving ahead of timeline with reassuring calm.', 'service' => 'Castle Wedding'],
-            ['name' => 'Henrik Björnsson', 'location' => 'Stockholm, Sweden', 'rating' => 5, 'text' => 'Our three-day Glen Coe and Skye Range Rover expedition felt like an editorial documentary. Far beyond a standard tour driver.', 'service' => 'Highland Tour'],
-            ['name' => 'Priya Kapoor', 'location' => 'Mumbai, India', 'rating' => 5, 'text' => 'Two-day investor roadshow spanning Edinburgh, Stirling and Glasgow. Every boardroom handover happened to the second with onboard 5G working throughout.', 'service' => 'Corporate Roadshow'],
-            ['name' => 'Robert Mackenzie', 'location' => 'Cults, Aberdeen', 'rating' => 5, 'text' => 'BA1442 was diverted and delayed 95 minutes into Edinburgh. Dispatch kept our chauffeur on standby with zero extra charge or phone hassle.', 'service' => 'Airport Transfer'],
-            ['name' => 'Sophie Laurent', 'location' => 'Paris, France', 'rating' => 5, 'text' => 'Transfers to the Old Course Hotel St Andrews with four hard golf travel bags fit effortlessly inside their extra-long V-Class.', 'service' => 'Golf Transfer'],
-        ];
+        $dbReviews = \App\Support\Site\SiteData::reviews(6, 4);
+        if ($dbReviews->isNotEmpty()) {
+            $items = $dbReviews->map(fn (\App\Domain\Content\Models\Review $r) => [
+                'name' => $r->author_name,
+                'location' => $r->author_location ?? 'Scotland',
+                'rating' => $r->rating,
+                'text' => $r->body,
+                'service' => 'Verified Booking',
+            ])->all();
+        }
     }
 @endphp
 
+@if (count($items))
 <section class="band testimonials-section">
     <div class="wrap">
         <div class="sovereign-section-head">
@@ -41,7 +44,9 @@
                     <div class="testimonial-header">
                         <div class="testimonial-stars">
                             @for ($i = 0; $i < (int) ($item['rating'] ?? 5); $i++)
-                                <svg class="star-icon" viewBox="0 0 24 24"><use href="#i-star"/></svg>
+                                <svg class="star-icon" viewBox="0 0 24 24">
+                                    <use href="#i-star" />
+                                </svg>
                             @endfor
                         </div>
                         @if (!empty($item['service']))
@@ -67,4 +72,4 @@
         </div>
     </div>
 </section>
-
+@endif

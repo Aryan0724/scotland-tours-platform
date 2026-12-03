@@ -28,8 +28,8 @@ final readonly class PlaceSearch
         }
 
         $known = Location::query()->where('is_active', true)
-            ->where(fn ($q) => $q->where('name', 'like', '%'.$query.'%')->orWhere('code', $query)->orWhere('postcode', 'like', $query.'%'))
-            ->orderByRaw('CASE WHEN code = ? THEN 0 ELSE 1 END', [strtoupper($query)])->orderBy('name')->limit(6)->get()
+            ->where(fn ($q) => $q->where('name', 'like', '%'.$query.'%')->orWhereRaw('UPPER(code) = ?', [strtoupper($query)])->orWhere('postcode', 'like', $query.'%'))
+            ->orderByRaw('CASE WHEN UPPER(code) = ? THEN 0 ELSE 1 END', [strtoupper($query)])->orderBy('name')->limit(6)->get()
             ->map(fn (Location $l): array => [
                 'label' => $l->name, 'location_id' => $l->id, 'address' => $l->address, 'postcode' => $l->postcode,
                 'latitude' => (float) $l->latitude, 'longitude' => (float) $l->longitude, 'type' => $l->type->value,
@@ -39,7 +39,16 @@ final readonly class PlaceSearch
             return $known;
         }
 
-        return [...$known, ...Cache::remember('places:'.md5(mb_strtolower($query)), now()->addDay(), fn (): array => $this->geocode($query))];
+        $cacheKey = 'places:'.md5(mb_strtolower($query));
+        $geocoded = Cache::get($cacheKey);
+        if (! is_array($geocoded)) {
+            $geocoded = $this->geocode($query);
+            if ($geocoded !== []) {
+                Cache::put($cacheKey, $geocoded, now()->addDay());
+            }
+        }
+
+        return [...$known, ...$geocoded];
     }
 
     /** @return list<array<string, mixed>> */

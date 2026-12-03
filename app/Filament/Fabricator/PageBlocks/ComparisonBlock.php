@@ -18,9 +18,9 @@ final class ComparisonBlock extends PageBlock
     public static function defineBlock(Block $block): Block
     {
         return $block
-            ->label('Sovereign vs Standard Comparison')
+            ->label('Scotland Tours vs Standard Comparison')
             ->schema([
-                TextInput::make('heading')->default('Caledonian Sovereign vs Unlicensed Alternatives')->maxLength(120),
+                TextInput::make('heading')->default('Scotland Tours vs Standard Taxi & App Hailing')->maxLength(120),
                 TextInput::make('eyebrow')->default('Service Benchmark')->maxLength(60),
                 TextInput::make('subtitle')->default('Why discerning travellers, diplomatic missions, and five-star concierges refuse standard app taxis.')->maxLength(255),
                 Repeater::make('rows')->schema([

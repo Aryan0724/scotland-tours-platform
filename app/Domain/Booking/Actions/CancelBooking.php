@@ -56,7 +56,9 @@ final readonly class CancelBooking
 
         $outcome = $this->preview($booking);
 
-        DB::transaction(function () use ($booking, $by, $reason, $actor): void {
+        $returnCancelled = false;
+
+        DB::transaction(function () use ($booking, $by, $reason, $actor, &$returnCancelled): void {
             $booking->forceFill([
                 'cancelled_at' => now(),
                 'cancelled_by_type' => $by,
@@ -66,15 +68,20 @@ final readonly class CancelBooking
             $this->transition->handle($booking, BookingStatus::Cancelled, $actor, $reason);
 
             // Cancelling the outward journey cancels its return too.
-            $return = $booking->returnLeg;
+            $return = $booking->returnLeg()->first();
             if ($return !== null && $return->status->canTransitionTo(BookingStatus::Cancelled)) {
                 $return->forceFill(['cancelled_at' => now(), 'cancelled_by_type' => $by, 'cancellation_reason' => $reason])->save();
                 $this->transition->handle($return, BookingStatus::Cancelled, $actor, "Outward booking {$booking->reference} cancelled");
+                $returnCancelled = true;
             }
         });
 
         $booking->refresh();
         event(new BookingCancelled($booking));
+
+        if ($returnCancelled && ($return = $booking->returnLeg()->first()) !== null) {
+            event(new BookingCancelled($return));
+        }
 
         $amount = $refundOverridePence ?? $outcome->refundPence;
         $autoRefund = $by === CancelledBy::Customer && ! $this->settings->refunds_need_approval;

@@ -1,7 +1,7 @@
 @props([
-    'heading' => 'Caledonian Sovereign vs Unlicensed Alternatives',
+    'heading' => 'Scotland Tours vs Standard Taxi & App Hailing',
     'eyebrow' => 'Service Benchmark',
-    'subtitle' => 'Why discerning travellers, diplomatic missions, and five-star concierges refuse standard app taxis.',
+    'subtitle' => 'Why discerning travellers, corporate clients, and five-star concierges choose Scotland Tours.',
     'rows' => [],
 ])
 
@@ -38,7 +38,7 @@
         <div class="comparison-table-wrapper">
             <div class="comparison-header-row">
                 <div class="comp-col-criterion">Operational Standard</div>
-                <div class="comp-col-sovereign">Caledonian Sovereign</div>
+                <div class="comp-col-sovereign">Scotland Tours</div>
                 <div class="comp-col-standard">Standard App / Taxi</div>
             </div>
 

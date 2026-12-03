@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Domain\Customer\Models\Customer;
 use App\Domain\Messaging\Channels\PushChannel;
 use App\Domain\Messaging\Models\DeviceToken;
 use App\Domain\Messaging\Models\MessageLog;
@@ -64,6 +65,52 @@ it('skips users with no device tokens', function (): void {
 
     $channel = app(PushChannel::class);
     $channel->send($user, $notification);
+
+    expect(MessageLog::query()->where('channel', 'push')->count())->toBe(0);
+});
+
+it('resolves user_id from a Customer model instead of using customer.id', function (): void {
+    $wrongUser = User::query()->create(['name' => 'Wrong', 'email' => 'wrong@test.local', 'password' => 'password', 'is_active' => true]);
+    $realUser = User::query()->create(['name' => 'Real', 'email' => 'real@test.local', 'password' => 'password', 'is_active' => true]);
+    $realUser->assignRole(Role::Customer->value);
+
+    // Ensure customer.id (1) != realUser.id (2)
+    $customer = Customer::query()->create(['user_id' => $realUser->id, 'name' => 'Real Customer', 'email' => 'real@test.local']);
+    DeviceToken::query()->create(['user_id' => $wrongUser->id, 'token' => 'wrong-token', 'platform' => 'ios']);
+    DeviceToken::query()->create(['user_id' => $realUser->id, 'token' => 'real-token', 'platform' => 'android']);
+
+    $notification = new class extends Notification
+    {
+        public string $templateKey = 'test_push';
+
+        public function toPush(object $notifiable): PushMessage
+        {
+            return new PushMessage(title: 'Test', body: 'Body');
+        }
+    };
+
+    app(PushChannel::class)->send($customer, $notification);
+
+    expect(MessageLog::query()->where('channel', 'push')->count())->toBe(1)
+        ->and(MessageLog::query()->where('channel', 'push')->value('recipient'))->toStartWith('push:android:');
+});
+
+it('skips guest customers with no user_id', function (): void {
+    $user = User::query()->create(['name' => 'Other', 'email' => 'other@test.local', 'password' => 'password', 'is_active' => true]);
+    DeviceToken::query()->create(['user_id' => $user->id, 'token' => 'other-token', 'platform' => 'ios']);
+    $guest = Customer::query()->create(['name' => 'Guest', 'email' => 'guest@test.local']);
+
+    $notification = new class extends Notification
+    {
+        public string $templateKey = 'test_push';
+
+        public function toPush(object $notifiable): PushMessage
+        {
+            return new PushMessage(title: 'Test', body: 'Body');
+        }
+    };
+
+    app(PushChannel::class)->send($guest, $notification);
 
     expect(MessageLog::query()->where('channel', 'push')->count())->toBe(0);
 });

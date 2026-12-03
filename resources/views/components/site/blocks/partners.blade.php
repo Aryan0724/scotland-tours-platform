@@ -8,14 +8,14 @@
 @php
     if (empty($items)) {
         $items = [
-            ['name' => 'The Balmoral Edinburgh', 'location' => 'Princes Street · Edinburgh', 'url' => '/edinburgh-airport'],
+            ['name' => 'The Balmoral Edinburgh', 'location' => 'Princes Street · Edinburgh', 'url' => '/airports/edinburgh-airport'],
             ['name' => 'The Gleneagles Hotel', 'location' => 'Auchterarder · Perthshire', 'url' => '/routes/edinburgh-airport-to-gleneagles'],
             ['name' => 'Old Course Hotel', 'location' => 'St Andrews · Fife', 'url' => '/routes/edinburgh-airport-to-st-andrews'],
-            ['name' => 'Cameron House', 'location' => 'Loch Lomond · Dunbartonshire', 'url' => '/glasgow-airport'],
+            ['name' => 'Cameron House', 'location' => 'Loch Lomond · Dunbartonshire', 'url' => '/airports/glasgow-airport'],
             ['name' => 'The Fife Arms', 'location' => 'Braemar · Royal Deeside', 'url' => '/tours'],
             ['name' => 'Inverlochy Castle', 'location' => 'Fort William · Highlands', 'url' => '/tours'],
-            ['name' => 'Waldorf Astoria Caledonian', 'location' => 'West End · Edinburgh', 'url' => '/edinburgh-airport'],
-            ['name' => 'Prestonfield House', 'location' => 'Priestfield Road · Edinburgh', 'url' => '/edinburgh-airport'],
+            ['name' => 'Waldorf Astoria Caledonian', 'location' => 'West End · Edinburgh', 'url' => '/airports/edinburgh-airport'],
+            ['name' => 'Prestonfield House', 'location' => 'Priestfield Road · Edinburgh', 'url' => '/airports/edinburgh-airport'],
         ];
     }
 @endphp

@@ -62,7 +62,7 @@ final readonly class TemplateRenderer
                 'vehicle_description' => $subject->vehicle ? trim("{$subject->vehicle->colour} {$subject->vehicle->make} {$subject->vehicle->model}") : null,
                 'vehicle_plate' => $subject->vehicle?->registration,
                 'manage_url' => rtrim((string) config('scotland.website_url'), '/').'/manage?ref='.$subject->reference,
-                'review_url' => config('scotland.review_url') ?: rtrim((string) config('scotland.website_url'), '/').'/reviews/new?ref='.$subject->reference,
+                'review_url' => config('scotland.review_url') ?: rtrim((string) config('scotland.website_url'), '/').'/enquiry?service=review&subject='.rawurlencode("Feedback for {$subject->reference}"),
                 'free_waiting_minutes' => $subject->quote_snapshot['free_waiting_minutes'] ?? null,
             ];
         }

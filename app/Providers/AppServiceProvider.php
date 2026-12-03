@@ -252,6 +252,8 @@ class AppServiceProvider extends ServiceProvider
         foreach ([Permission::SettingsManage, Permission::ReportsFinancial, Permission::ReportsOperational, Permission::DataExport, Permission::ActivityLogView, Permission::PricingManage, Permission::PricingView, Permission::ContentManage, Permission::MessagingManage, Permission::StaffManage] as $permission) {
             Gate::define($permission, static fn (User $user): bool => $user->is_active && $user->hasPermissionTo($permission));
         }
+
+        Gate::define('viewApiDocs', static fn (User $user): bool => $user->is_active && $user->isStaff());
     }
 
     private function registerEvents(): void

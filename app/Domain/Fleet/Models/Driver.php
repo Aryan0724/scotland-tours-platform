@@ -133,16 +133,25 @@ class Driver extends Model implements Confirmable, HasMedia, Wallet
 
     public function isWithinShift(Carbon $at): bool
     {
-        $shifts = $this->shifts->where('day_of_week', (int) $at->isoWeekday());
         if ($this->shifts->isEmpty()) {
             return true; // no shift pattern set: treat as flexible
         }
 
         $time = $at->format('H:i:s');
+        $todayShifts = $this->shifts->where('day_of_week', (int) $at->isoWeekday());
 
-        return $shifts->contains(fn (DriverShift $s): bool => $s->starts_at <= $s->ends_at
+        $inToday = $todayShifts->contains(fn (DriverShift $s): bool => $s->starts_at <= $s->ends_at
             ? ($time >= $s->starts_at && $time <= $s->ends_at)
-            : ($time >= $s->starts_at || $time <= $s->ends_at));
+            : ($time >= $s->starts_at));
+
+        if ($inToday) {
+            return true;
+        }
+
+        // Overnight shifts that started yesterday (starts_at > ends_at) carry into early morning today.
+        $yesterdayShifts = $this->shifts->where('day_of_week', (int) $at->copy()->subDay()->isoWeekday());
+
+        return $yesterdayShifts->contains(fn (DriverShift $s): bool => $s->starts_at > $s->ends_at && $time <= $s->ends_at);
     }
 
     public function isUnavailableAt(Carbon $at): bool

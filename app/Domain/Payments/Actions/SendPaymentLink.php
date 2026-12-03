@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Payments\Actions;
 
+use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
 use App\Domain\Booking\Models\Booking;
@@ -24,6 +25,10 @@ final readonly class SendPaymentLink
 
     public function handle(Booking $booking, ?User $actor = null): string
     {
+        if (in_array($booking->status, [BookingStatus::Cancelled, BookingStatus::Refunded], true)) {
+            throw new BookingRuleViolation('A cancelled or refunded booking cannot be sent a payment link.');
+        }
+
         $amount = $booking->balancePence();
         if ($amount <= 0) {
             throw new BookingRuleViolation('Nothing is left to pay on this booking.');

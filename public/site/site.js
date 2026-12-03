@@ -94,30 +94,224 @@
     return api('GET', '/places?q=' + encodeURIComponent(q)).then(function (d) { placeCache[q.toLowerCase()] = d.places || []; return placeCache[q.toLowerCase()]; }).catch(function () { return []; });
   }
   function bindPlace(input, datalist, onChange) {
-    var lastList = [];
-    var refresh = debounce(function () {
-      searchPlaces(input.value).then(function (list) {
-        lastList = list;
-        if (datalist) datalist.innerHTML = list.map(function (p) { return '<option value="' + esc(p.label) + '"></option>'; }).join('');
-        match();
-      });
-    }, 250);
-    function match() {
-      var v = input.value.trim().toLowerCase(), hit = null;
-      lastList.forEach(function (p) { if (!hit && p.label.toLowerCase() === v) hit = p; });
-      if (hit || !v) { input._place = hit; if (onChange) onChange(hit); }
+    var combo = input.closest('.qb-combo') || input.parentElement;
+    if (combo && !combo.classList.contains('qb-combo')) combo.classList.add('qb-combo');
+
+    var dropdown = combo ? combo.querySelector('.qb-dropdown') : null;
+    if (!dropdown && combo) {
+      dropdown = document.createElement('ul');
+      dropdown.className = 'qb-dropdown';
+      dropdown.hidden = true;
+      dropdown.setAttribute('role', 'listbox');
+      combo.appendChild(dropdown);
     }
-    input.addEventListener('input', function () { input._place = null; refresh(); });
-    input.addEventListener('change', match);
+
+    var selectedIndex = -1;
+    var currentList = [];
+
+    function iconForType(type) {
+      type = (type || '').toLowerCase();
+      if (type === 'airport') {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>';
+      } else if (type === 'hotel') {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>';
+      } else if (type === 'station') {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-3 3M16 19l3 3M8 15h.01M16 15h.01"/></svg>';
+      } else if (type === 'port') {
+        return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>';
+      }
+      return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+    }
+
+    function badgeForType(p) {
+      if (p.code) return p.code;
+      var t = (p.type || '').toLowerCase();
+      if (t === 'airport') return 'AIRPORT';
+      if (t === 'hotel') return 'HOTEL';
+      if (t === 'station') return 'STATION';
+      if (t === 'port') return 'CRUISE PORT';
+      return p.postcode ? p.postcode : 'SCOTLAND';
+    }
+
+    function renderItems(list, groupByCategory) {
+      currentList = list || [];
+      selectedIndex = -1;
+      if (!dropdown) return;
+
+      if (!currentList.length) {
+        dropdown.innerHTML = '<li class="qb-empty">No destinations found. You can enter any UK address or postcode.</li>';
+        dropdown.hidden = false;
+        return;
+      }
+
+      var html = '';
+      if (groupByCategory) {
+        var groups = {
+          'Scottish Gateways & Airports': [],
+          'Luxury Hotels & Golf Resorts': [],
+          'Stations & Regional Hubs': []
+        };
+        currentList.forEach(function (p) {
+          var t = (p.type || '').toLowerCase();
+          if (t === 'airport') groups['Scottish Gateways & Airports'].push(p);
+          else if (t === 'hotel') groups['Luxury Hotels & Golf Resorts'].push(p);
+          else groups['Stations & Regional Hubs'].push(p);
+        });
+
+        Object.keys(groups).forEach(function (cat) {
+          if (!groups[cat].length) return;
+          html += '<li class="qb-category-header">' + esc(cat) + '</li>';
+          groups[cat].forEach(function (p) {
+            html += itemHtml(p);
+          });
+        });
+      } else {
+        currentList.forEach(function (p) {
+          html += itemHtml(p);
+        });
+      }
+
+      dropdown.innerHTML = html;
+      dropdown.hidden = false;
+
+      var itemEls = dropdown.querySelectorAll('.qb-item');
+      itemEls.forEach(function (el) {
+        el.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          var idx = Number(el.dataset.index);
+          selectPlace(currentList[idx]);
+        });
+      });
+    }
+
+    function itemHtml(p) {
+      var globalIdx = currentList.indexOf(p);
+      var meta = p.address || (p.postcode ? p.postcode + ', Scotland' : 'Executive Transfer Service');
+      return '<li class="qb-item" data-index="' + globalIdx + '" role="option">' +
+        '<span class="qb-item-icon">' + iconForType(p.type) + '</span>' +
+        '<span class="qb-item-content">' +
+          '<span class="qb-item-label">' + esc(p.label) + '</span>' +
+          '<span class="qb-item-meta">' + esc(meta) + '</span>' +
+        '</span>' +
+        '<span class="qb-item-badge">' + esc(badgeForType(p)) + '</span>' +
+      '</li>';
+    }
+
+    function selectPlace(p) {
+      if (!p) return;
+      input.value = p.label;
+      input._place = p;
+      if (dropdown) dropdown.hidden = true;
+      if (onChange) onChange(p);
+    }
+
+    function showCurated() {
+      loadCatalogue().then(function (c) {
+        var locs = (c.locations || []).map(function (l) {
+          return { label: l.name, location_id: l.id, latitude: l.latitude, longitude: l.longitude, type: l.type, code: l.code, address: l.meeting_point || l.name };
+        });
+        renderItems(locs, true);
+      });
+    }
+
+    var doSearch = debounce(function () {
+      var val = (input.value || '').trim();
+      if (val.length === 0) {
+        showCurated();
+        return;
+      }
+      loadCatalogue().then(function (c) {
+        var q = val.toLowerCase();
+        var localMatches = (c.locations || []).filter(function (l) {
+          return l.name.toLowerCase().indexOf(q) !== -1 || (l.code && l.code.toLowerCase().indexOf(q) !== -1);
+        }).map(function (l) {
+          return { label: l.name, location_id: l.id, latitude: l.latitude, longitude: l.longitude, type: l.type, code: l.code };
+        });
+
+        if (localMatches.length >= 4 || val.length < 3) {
+          renderItems(localMatches, false);
+        } else {
+          searchPlaces(val).then(function (apiMatches) {
+            var combined = localMatches.slice();
+            (apiMatches || []).forEach(function (am) {
+              if (!combined.some(function (x) { return (x.location_id && x.location_id === am.location_id) || (x.label.toLowerCase() === am.label.toLowerCase()); })) {
+                combined.push(am);
+              }
+            });
+            renderItems(combined, false);
+          });
+        }
+      });
+    }, 200);
+
+    input.addEventListener('focus', function () {
+      if (!input.value.trim()) {
+        showCurated();
+      } else {
+        doSearch();
+      }
+    });
+
+    input.addEventListener('input', function () {
+      input._place = null;
+      doSearch();
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (!dropdown || dropdown.hidden) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); showCurated(); }
+        return;
+      }
+      var items = dropdown.querySelectorAll('.qb-item');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedIndex = Math.min(items.length - 1, selectedIndex + 1);
+        highlightItem(items);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedIndex = Math.max(0, selectedIndex - 1);
+        highlightItem(items);
+      } else if (e.key === 'Enter') {
+        if (selectedIndex >= 0 && items[selectedIndex]) {
+          e.preventDefault();
+          var idx = Number(items[selectedIndex].dataset.index);
+          selectPlace(currentList[idx]);
+        }
+      } else if (e.key === 'Escape') {
+        dropdown.hidden = true;
+      }
+    });
+
+    function highlightItem(items) {
+      items.forEach(function (el, i) {
+        if (i === selectedIndex) {
+          el.classList.add('is-selected');
+          el.scrollIntoView({ block: 'nearest' });
+        } else {
+          el.classList.remove('is-selected');
+        }
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (combo && !combo.contains(e.target)) {
+        if (dropdown) dropdown.hidden = true;
+      }
+    });
+
     return function resolve() {
       if (input._place) return Promise.resolve(input._place);
-      return searchPlaces(input.value).then(function (list) { input._place = list[0] || null; if (input._place) input.value = input._place.label; return input._place; });
+      var val = (input.value || '').trim();
+      if (!val) return Promise.resolve(null);
+      return searchPlaces(val).then(function (list) {
+        input._place = list[0] || null;
+        if (input._place) input.value = input._place.label;
+        return input._place;
+      });
     };
   }
   function seedKnownPlaces(datalist) {
     loadCatalogue().then(function (c) {
-      if (!datalist || datalist.children.length) return;
-      datalist.innerHTML = (c.locations || []).map(function (l) { return '<option value="' + esc(l.name) + '"></option>'; }).join('');
       (c.locations || []).forEach(function (l) {
         placeCache[l.name.toLowerCase()] = [{ label: l.name, location_id: l.id, latitude: l.latitude, longitude: l.longitude, type: l.type }];
       });
@@ -168,17 +362,24 @@
       if (form.dataset.partner) b.partner = form.dataset.partner;
       return b;
     }
+    var estWrap = est ? est.closest('.estimate') : null;
     var estimate = debounce(function () {
       var b = body();
-      if (!b.pickup || !b.pickup_at || (b.service === 'transfer' && !b.dropoff)) { est.textContent = '–'; return; }
-      api('POST', '/quotes', b).then(function (d) { est.textContent = d.quotes.length ? d.quotes[0].total.formatted : '–'; show(err, ''); })
-        .catch(function (e) { est.textContent = '–'; if (e.status === 422 && e.data && e.data.quotes) show(err, e.message); });
+      if (!b.pickup || !b.pickup_at || (b.service === 'transfer' && !b.dropoff)) { est.textContent = ''; if (estWrap) estWrap.hidden = true; return; }
+      api('POST', '/quotes', b).then(function (d) {
+        if (d.quotes.length) { est.textContent = d.quotes[0].total.formatted; if (estWrap) estWrap.hidden = false; }
+        else { est.textContent = ''; if (estWrap) estWrap.hidden = true; }
+        show(err, '');
+      }).catch(function (e) { est.textContent = ''; if (estWrap) estWrap.hidden = true; if (e.status === 422 && e.data && e.data.quotes) show(err, e.message); });
     }, 400);
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      Promise.all([resolveFrom(), state.mode === 'hourly' || state.mode === 'tour' ? Promise.resolve(null) : resolveTo()]).then(function (r) {
+      var hourly = state.mode === 'hourly' || state.mode === 'tour';
+      Promise.all([resolveFrom(), hourly ? Promise.resolve(null) : resolveTo()]).then(function (r) {
         if (!r[0]) { show(err, 'Choose where we pick you up.'); from.focus(); return; }
+        if (!hourly && !r[1]) { show(err, 'Choose your destination.'); to.focus(); return; }
+        if (!when.value) { show(err, 'Choose a pick-up date and time.'); when.focus(); return; }
         var draft = { mode: state.mode === 'tour' ? 'hourly' : (state.mode === 'p2p' ? 'transfer' : state.mode), pickup: r[0], dropoff: r[1], when: when.value,
           flight: form.elements.flight.value, hours: form.elements.hours.value, pax: state.pax, bags: state.bags, ret: form.elements['return'].checked, partner: form.dataset.partner || null };
         store.set('st:draft', draft);
@@ -193,8 +394,11 @@
   if (flow) (function () {
     var prefill = JSON.parse(flow.dataset.prefill || '{}');
     var known = JSON.parse(flow.dataset.customer || 'null');
-    var draft = store.get('st:draft') || {};
-    var S = { step: 0, mode: draft.mode || prefill.mode || 'transfer', pax: Number(draft.pax || prefill.pax || 2), bags: Number(draft.bags != null ? draft.bags : (prefill.bags != null ? prefill.bags : 2)),
+    var hasExplicitPrefill = !!(prefill.to || prefill.mode || (prefill.from && !flow.dataset.partner));
+    var draft = hasExplicitPrefill ? {} : (store.get('st:draft') || {});
+    var rawMode = draft.mode || prefill.mode || 'transfer';
+    var normalizedMode = rawMode === 'tour' ? 'hourly' : (rawMode === 'p2p' ? 'transfer' : rawMode);
+    var S = { step: 0, mode: normalizedMode, pax: Number(draft.pax || prefill.pax || 2), bags: Number(draft.bags != null ? draft.bags : (prefill.bags != null ? prefill.bags : 2)),
       quotes: [], vehicle: null, quote: null, extras: {}, promo: '', partner: flow.dataset.partner || draft.partner || null, booking: null, token: null };
     var maxPax = Number(flow.dataset.maxPax || 16);
     var el = { from: $('#b-from'), to: $('#b-to'), when: $('#b-when'), flight: $('#b-flight'), hours: $('#b-hours'), ret: $('#b-ret'), retWhen: $('#b-retWhen'), retFlight: $('#b-retFlight'),
@@ -205,8 +409,18 @@
 
     // Fill from the quick panel, a "book this route" link, or a partner link.
     el.when.value = draft.when || prefill.when || tomorrowAt(10);
-    if (draft.pickup) { el.from.value = draft.pickup.label; el.from._place = draft.pickup; } else if (prefill.from) { el.from.value = prefill.from; if (prefill.from_location_id) el.from._place = { label: prefill.from, location_id: prefill.from_location_id }; }
-    if (draft.dropoff) { el.to.value = draft.dropoff.label; el.to._place = draft.dropoff; } else if (prefill.to) { el.to.value = prefill.to; if (prefill.to_location_id) el.to._place = { label: prefill.to, location_id: prefill.to_location_id }; }
+    if (draft.pickup) { el.from.value = draft.pickup.label; el.from._place = draft.pickup; }
+    else if (prefill.from) {
+      el.from.value = prefill.from;
+      if (prefill.from_location_id) el.from._place = { label: prefill.from, location_id: prefill.from_location_id };
+      else if (prefill.from_lat != null && prefill.from_lng != null) el.from._place = { label: prefill.from, address: prefill.from, latitude: prefill.from_lat, longitude: prefill.from_lng };
+    }
+    if (draft.dropoff) { el.to.value = draft.dropoff.label; el.to._place = draft.dropoff; }
+    else if (prefill.to) {
+      el.to.value = prefill.to;
+      if (prefill.to_location_id) el.to._place = { label: prefill.to, location_id: prefill.to_location_id };
+      else if (prefill.to_lat != null && prefill.to_lng != null) el.to._place = { label: prefill.to, address: prefill.to, latitude: prefill.to_lat, longitude: prefill.to_lng };
+    }
     el.flight.value = draft.flight || prefill.flight || '';
     if (draft.hours || prefill.hours) el.hours.value = String(draft.hours || prefill.hours);
     el.ret.checked = !!(draft.ret || prefill['return']);
@@ -240,6 +454,7 @@
     }
 
     function go(step, noScroll) {
+      if (step < 4 && S.booking && elements) { resetPaymentIntent(); }
       S.step = step;
       $$('fieldset[data-step]', flow).forEach(function (f) { f.hidden = Number(f.dataset.step) !== step; });
       $$('#steps li').forEach(function (li) { var s = Number(li.dataset.s); li.classList.toggle('on', s === step); li.classList.toggle('done', s < step); });
@@ -259,7 +474,15 @@
           if (S.mode !== 'hourly' && !r[1]) throw new Error('We could not find that drop-off place. Try a postcode or a full address.');
           if (!el.when.value) throw new Error('Choose a pick-up date and time.');
           return api('POST', '/quotes', journey(false));
-        }).then(function (d) { S.quotes = d.quotes; renderCars(); go(1); })
+        }).then(function (d) {
+          S.quotes = d.quotes || [];
+          if (S.vehicle) {
+            var match = S.quotes.filter(function (q) { return q.vehicle_type.id === S.vehicle; })[0] || null;
+            if (match) S.quote = match;
+            else { S.vehicle = null; S.quote = null; }
+          }
+          renderCars(); summary(); go(1);
+        })
           .catch(function (e) { show(msg, e.message); }).then(function () { busy(btn, false); });
       } else if (S.step === 1) {
         if (!S.vehicle) { show(msg, 'Choose a car to continue.'); return; }
@@ -331,6 +554,7 @@
           el.promoMsg.textContent = p.applied ? 'Code applied.' : (p.message || 'That code cannot be used for this journey.');
           el.promoMsg.className = 'msg ' + (p.applied ? 'ok' : 'err');
         }
+        resetPaymentIntent();
         summary();
       }).catch(function () {});
     }, 300);
@@ -347,7 +571,7 @@
           return '<label class="choice pm"><input type="radio" name="pm" value="' + o[0] + '"' + (i === 0 ? ' checked' : '') + '><span><b>' + o[1] + '</b><span class="sub">' + o[2] + '</span></span><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span></label>';
         }).join('');
         updatePayLabel();
-        $$('input[name=pm]', el.pay).forEach(function (r) { r.addEventListener('change', updatePayLabel); });
+        $$('input[name=pm]', el.pay).forEach(function (r) { r.addEventListener('change', function () { resetPaymentIntent(); updatePayLabel(); }); });
       });
     }
     function method() { var r = $('input[name=pm]:checked', el.pay); return r ? r.value : 'card'; }
@@ -357,6 +581,15 @@
     }
 
     var stripe = null, elements = null;
+    function resetPaymentIntent() {
+      if (!S.booking && !elements) return;
+      S.booking = null;
+      elements = null;
+      stripe = null;
+      var box = $('#stripe-element');
+      if (box) { box.innerHTML = ''; box.hidden = true; }
+      updatePayLabel();
+    }
     el.payBtn.addEventListener('click', function () {
       var msg = $('[data-msg="4"]', flow); show(msg, '');
       if (!el.terms.checked) { show(msg, 'Please agree to the booking terms.'); return; }
@@ -542,7 +775,7 @@
         campaign: tracking().utm_campaign || null, source: tracking().gclid ? 'google_ads' : (tracking().fbclid ? 'meta_ads' : 'website'), tracking: tracking() };
       if (f.elements.website.value) b.website = f.elements.website.value;
       busy(btn, true, 'Sending…');
-      api('POST', '/leads', b).then(function () { $$('.grid2,.field,.btnrow', f).forEach(function (x) { x.hidden = true; }); $('[data-done]', f).hidden = false; })
+      api('POST', '/leads', b).then(function () { $$('.grid2,.field,.btnrow,.enquiry-privacy-notice', f).forEach(function (x) { x.hidden = true; }); $('[data-done]', f).hidden = false; })
         .catch(function (e) { show(err, e.message); }).then(function () { busy(btn, false); });
     });
   });

@@ -38,7 +38,7 @@ final class BookingController extends BaseApiController
     {
         // Bearer token = the app; a signed-in session (or a guest) = the website.
         $source = $request->bearerToken() !== null ? BookingSource::App : BookingSource::Website;
-        $user = $request->user();
+        $user = $request->user('sanctum');
         $customerId = $user !== null && $user->email_verified_at !== null ? $user->customer?->id : null;
 
         try {
@@ -157,7 +157,7 @@ final class BookingController extends BaseApiController
     {
         $booking = Booking::query()->where('reference', strtoupper($reference))->with('customer')->firstOrFail();
 
-        $user = $request->user();
+        $user = $request->user('sanctum');
         $ownsIt = $user !== null && $booking->customer->user_id !== null && $booking->customer->user_id === $user->id;
 
         abort_unless($ownsIt || ManageToken::valid($booking, $request->header('X-Manage-Token')), 404);

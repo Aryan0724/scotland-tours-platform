@@ -29,8 +29,8 @@ final readonly class BookingReport
     {
         $count = $this->revenueQuery()->count();
         $value = (int) $this->revenueQuery()->sum('total_pence');
+        $refunds = (int) $this->revenueQuery()->sum('refunded_pence');
         $inPeriod = fn (): Builder => Booking::query()->whereNull('return_of_id')->whereBetween('pickup_at', [$this->from, $this->to]);
-        $refunds = (int) $inPeriod()->sum('refunded_pence');
 
         return [
             'bookings' => $count,

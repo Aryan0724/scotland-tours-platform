@@ -35,6 +35,20 @@ class BusinessSettings extends Settings
 
     public string $support_hours;
 
+    public ?string $whatsapp_number;
+
+    public ?string $logo_path;
+
+    public ?string $favicon_path;
+
+    public ?string $facebook_url;
+
+    public ?string $instagram_url;
+
+    public ?string $linkedin_url;
+
+    public ?string $x_url;
+
     public static function group(): string
     {
         return 'business';

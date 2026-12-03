@@ -12,8 +12,8 @@
                     <svg class="auth-crest-svg" aria-hidden="true"><use href="#i-crest"/></svg>
                 </div>
                 <div class="auth-brand-text">
-                    <span class="auth-brand-name">Caledonian Sovereign</span>
-                    <span class="auth-brand-sub">Scotland · Royal Privilege Transit</span>
+                    <span class="auth-brand-name">Scotland Tours</span>
+                    <span class="auth-brand-sub">Executive Chauffeurs &amp; Highland Tours</span>
                 </div>
             </a>
         </div>
@@ -23,8 +23,8 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 <span>Scottish PHV Licensed Operations Desk</span>
             </div>
-            <h2 class="auth-editorial-title">Command dispatch, fleet compliance, and VIP client journeys.</h2>
-            <p class="auth-editorial-desc">Unified platform for Edinburgh &amp; Glasgow dispatch operations, chauffeur credential checks, and client account bookings.</p>
+            <h2 class="auth-editorial-title">Your Scottish journeys, managed in one place.</h2>
+            <p class="auth-editorial-desc">Review upcoming transfers, update pickup notes, manage bookings online, and download instant VAT receipts.</p>
 
             <div class="auth-stats-grid">
                 <div class="auth-stat-item">
@@ -39,7 +39,7 @@
         </div>
 
         <div class="auth-editorial-bottom">
-            <span>&copy; {{ now()->year }} Caledonian Sovereign Ltd</span>
+            <span>&copy; {{ now()->year }} Scotland Tours</span>
             <a href="{{ url('/') }}" class="auth-back-link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 Back to website
@@ -55,7 +55,7 @@
                     <svg class="auth-crest-svg-mobile" aria-hidden="true"><use href="#i-crest"/></svg>
                 </div>
                 <div>
-                    <b>Caledonian Sovereign</b>
+                    <b>Scotland Tours</b>
                     <small>Executive Chauffeurs</small>
                 </div>
             </a>

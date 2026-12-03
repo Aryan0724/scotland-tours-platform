@@ -1,7 +1,7 @@
-<x-site.shell title="Request a bespoke quote" description="Tours, weddings, events, golf transfers and corporate chauffeur travel in Scotland. Receive a transparent guaranteed quotation within 60 minutes.">
+<x-site.shell title="Request Bespoke Quote | Private Highland Tours & Corporate Chauffeur Scotland" description="Bespoke Highland tours, golf transfers to St Andrews, ceremonial wedding fleets, and corporate chauffeur travel across Scotland with itemised fixed quotations.">
 <x-site.page-head 
     title="Request a Bespoke Quotation" 
-    intro="Private Highland tours, golf transfers to St Andrews, ceremonial wedding fleets, and VIP corporate travel across Scotland. Receive an itemised, fixed-tariff quotation within one hour." 
+    intro="Private Highland tours, golf transfers to St Andrews, ceremonial wedding fleets, and VIP corporate travel across Scotland. Receive an itemised, fixed-tariff quotation during dispatch hours." 
     image="images/editorial/glencoe-tour.png"
     badge="Bespoke Chauffeur Planning"
     :crumbs="[['Home', url('/')], ['Request a quote', route('site.enquiry')]]" 
@@ -53,7 +53,7 @@
             :service="$service" 
             :subject="$subject" 
             heading="Submit Your Journey Specification" 
-            intro="Provide your travel dates, vehicle preference, and custom itinerary. Our senior dispatch desk provides tailored itemised quotations within one hour." 
+            intro="Provide your travel dates, vehicle preference, and custom itinerary. Our Edinburgh dispatch team reviews vehicle staging and provides tailored itemised quotations promptly." 
         />
     </div>
 </section>
@@ -168,14 +168,18 @@
             <p style="font-size:0.88rem;color:#C0D0C6;line-height:1.5;margin:0">For complex multi-vehicle itineraries, VIP roadshows, or castle wedding fleets, call our senior Edinburgh dispatch supervisors directly.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-            <a href="tel:+441315550199" class="btn btn-sovereign" style="padding:12px 24px;font-size:0.92rem;height:48px">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span>Call +44 131 555 0199</span>
-            </a>
-            <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="btn ghost lg" style="border:1px solid #25D366;color:#25D366;padding:12px 22px;height:48px;display:inline-flex;align-items:center;gap:8px">
-                <svg width="18" height="18" aria-hidden="true" fill="currentColor"><use href="#i-whatsapp"/></svg>
-                <span>WhatsApp Concierge</span>
-            </a>
+            @if (!empty($site['phone']))
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="btn btn-sovereign" style="padding:12px 24px;font-size:0.92rem;height:48px">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>Call {{ $site['phone'] }}</span>
+                </a>
+            @endif
+            @if (!empty($site['whatsapp_clean']))
+                <a href="https://wa.me/{{ $site['whatsapp_clean'] }}?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="btn ghost lg" style="border:1px solid #25D366;color:#25D366;padding:12px 22px;height:48px;display:inline-flex;align-items:center;gap:8px">
+                    <svg width="18" height="18" aria-hidden="true" fill="currentColor"><use href="#i-whatsapp"/></svg>
+                    <span>WhatsApp Concierge</span>
+                </a>
+            @endif
         </div>
     </div>
 </section>

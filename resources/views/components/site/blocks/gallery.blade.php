@@ -15,10 +15,10 @@
                 </div>
             @endif
             @if ($heading)
-                <h2 class="sovereign-title">{{ $heading }}</h2>
+                <h2 class="sovereign-title" style="color:#0D1F17 !important">{{ $heading }}</h2>
             @endif
             @if ($subtitle)
-                <p class="sovereign-subtitle">{{ $subtitle }}</p>
+                <p class="sovereign-subtitle" style="color:#53675E !important">{{ $subtitle }}</p>
             @endif
         </div>
 

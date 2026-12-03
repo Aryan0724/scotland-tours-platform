@@ -21,16 +21,18 @@ final class SeoController extends Controller
     {
         $xml = Cache::rememberForever('site:sitemap:v'.Cache::get('site:content-version', 1), function (): string {
             $sitemap = Sitemap::create()
-                ->add(Url::create(route('site.book'))->setPriority(0.9)->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY))
-                ->add(Url::create(route('site.enquiry'))->setPriority(0.5));
+                ->add(Url::create(route('site.book'))->setPriority(0.9)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY))
+                ->add(Url::create(route('site.enquiry'))->setPriority(0.8)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY));
 
             Page::query()->published()->with('parent')->orderBy('id')->each(function (Page $page) use ($sitemap): void {
                 if (str_contains((string) $page->seo?->robots, 'noindex')) {
                     return;
                 }
+                $isHome = $page->getUrl() === '/' || empty($page->getUrl());
                 $sitemap->add(Url::create($page->absoluteUrl())
                     ->setLastModificationDate($page->updated_at ?? now())
-                    ->setPriority($page->getUrl() === '/' ? 1.0 : ($page->parent_id ? 0.7 : 0.8)));
+                    ->setChangeFrequency($isHome ? Url::CHANGE_FREQUENCY_DAILY : ($page->parent_id ? Url::CHANGE_FREQUENCY_MONTHLY : Url::CHANGE_FREQUENCY_WEEKLY))
+                    ->setPriority($isHome ? 1.0 : ($page->parent_id ? 0.7 : 0.85)));
             });
 
             return $sitemap->render();
@@ -42,7 +44,19 @@ final class SeoController extends Controller
     public function robots(): Response
     {
         $lines = app()->isProduction()
-            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /account', 'Disallow: /api/', 'Disallow: /manage', '', 'Sitemap: '.route('sitemap')]
+            ? [
+                'User-agent: *',
+                'Disallow: /admin',
+                'Disallow: /account',
+                'Disallow: /api/',
+                'Disallow: /manage',
+                'Disallow: /booking-confirmed',
+                'Disallow: /broadcasting/',
+                'Disallow: /swagger',
+                'Disallow: /up',
+                '',
+                'Sitemap: '.route('sitemap'),
+            ]
             : ['User-agent: *', 'Disallow: /']; // keep staging sites out of search results
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain']);

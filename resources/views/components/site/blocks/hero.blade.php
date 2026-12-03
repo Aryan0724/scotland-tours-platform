@@ -50,25 +50,25 @@
         </div>
     </div>
 
-    {{-- Live Telemetry Stats Banner --}}
-    <section class="stats-banner" aria-label="Key statistics">
+    {{-- Operational Service Standards Banner --}}
+    <section class="stats-banner" aria-label="Service guarantees">
         <div class="wrap">
             <div class="stats-grid">
                 <div class="stat-col">
-                    <span class="stat-num">15,000<small>+</small></span>
-                    <span class="stat-lbl">Journeys Completed</span>
+                    <span class="stat-num">100<small>%</small></span>
+                    <span class="stat-lbl">Fixed Fares (No Surges)</span>
                 </div>
                 <div class="stat-col">
-                    <span class="stat-num">98<small>%</small></span>
-                    <span class="stat-lbl">On-Time Dispatch Rate</span>
+                    <span class="stat-num">60<small>m</small></span>
+                    <span class="stat-lbl">Free Airport Waiting</span>
                 </div>
                 <div class="stat-col">
-                    <span class="stat-num">12</span>
-                    <span class="stat-lbl">Years Scottish Heritage</span>
+                    <span class="stat-num">24<small>h</small></span>
+                    <span class="stat-lbl">Free Cancellation Window</span>
                 </div>
                 <div class="stat-col">
-                    <span class="stat-num">4.9<small>/5</small></span>
-                    <span class="stat-lbl">Verified Client Score</span>
+                    <span class="stat-num">Live</span>
+                    <span class="stat-lbl">Flight Radar Tracking</span>
                 </div>
             </div>
         </div>

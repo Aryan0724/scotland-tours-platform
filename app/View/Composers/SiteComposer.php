@@ -49,15 +49,28 @@ final class SiteComposer
             ->latest()->first(['message', 'link_url'])?->only(['message', 'link_url']));
         $banner = $banner ? (object) $banner : null;
 
+        $whatsapp = filled($business?->whatsapp_number) ? $business->whatsapp_number : ($business === null ? '+44 7700 900123' : null);
+        $whatsappClean = $whatsapp !== null ? preg_replace('/[^0-9]/', '', $whatsapp) : '';
+
         return [
             'site' => [
                 'name' => $business?->name ?? config('app.name'),
                 'phone' => $business?->phone,
+                'whatsapp' => $whatsapp,
+                'whatsapp_clean' => $whatsappClean !== '' ? $whatsappClean : null,
                 'email' => $business?->email,
                 'address' => $business?->address,
                 'licence' => $business?->phv_operator_licence,
                 'authority' => $business?->licensing_authority,
                 'hours' => $business?->support_hours,
+                'logo_url' => $business?->logo_path ? asset('storage/'.$business->logo_path) : null,
+                'favicon_url' => $business?->favicon_path ? asset('storage/'.$business->favicon_path) : asset('images/favicon.png'),
+                'social' => array_filter([
+                    'instagram' => $business?->instagram_url,
+                    'facebook' => $business?->facebook_url,
+                    'linkedin' => $business?->linkedin_url,
+                    'x' => $business?->x_url,
+                ]),
             ],
             'tracking' => [
                 'ga' => $marketing?->google_analytics_id,

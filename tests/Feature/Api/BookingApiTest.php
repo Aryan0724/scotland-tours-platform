@@ -6,8 +6,11 @@ use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\VehicleType;
+use App\Domain\Customer\Models\Customer;
 use App\Domain\Payments\Contracts\PaymentGateway;
+use App\Models\User;
 use App\Support\Api\ManageToken;
+use App\Support\Auth\Role;
 use Illuminate\Support\Facades\Notification;
 
 use function Tests\Feature\seedPlatform;
@@ -122,4 +125,29 @@ it('leaves the booking pending if the card provider fails', function (): void {
 
     $this->postJson('/api/v1/bookings', bookingPayload())->assertStatus(502);
     expect(Booking::query()->value('status'))->toBe(BookingStatus::Pending);
+});
+
+it('lets a sanctum-authenticated customer create and manage bookings without X-Manage-Token', function (): void {
+    $user = User::query()->create([
+        'name' => 'App Customer',
+        'email' => 'appcustomer@example.com',
+        'password' => 'password',
+        'is_active' => true,
+    ]);
+    $user->forceFill(['email_verified_at' => now()])->save();
+    $user->assignRole(Role::Customer->value);
+    $customer = Customer::query()->create(['user_id' => $user->id, 'name' => 'App Customer', 'email' => 'appcustomer@example.com']);
+    $token = $user->createToken('ios', ['customer'])->plainTextToken;
+
+    $created = $this->withToken($token)->postJson('/api/v1/bookings', bookingPayload([
+        'payment_method' => 'pay_driver',
+        'customer' => ['name' => 'Different Name', 'email' => 'other@example.com', 'phone' => '+44 7400 123456'],
+    ]))->assertCreated();
+
+    $reference = $created->json('booking.reference');
+    expect(Booking::query()->where('reference', $reference)->value('customer_id'))->toBe($customer->id);
+
+    $this->withToken($token)->getJson("/api/v1/bookings/{$reference}")->assertOk();
+    $this->withToken($token)->postJson("/api/v1/bookings/{$reference}/cancel")->assertOk();
+    expect(Booking::query()->where('reference', $reference)->value('status'))->toBe(BookingStatus::Cancelled);
 });

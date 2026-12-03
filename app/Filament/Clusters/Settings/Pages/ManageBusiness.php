@@ -7,6 +7,7 @@ namespace App\Filament\Clusters\Settings\Pages;
 use App\Filament\Support\Fields;
 use App\Settings\BusinessSettings;
 use BackedEnum;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -28,14 +29,32 @@ class ManageBusiness extends BaseSettingsPage
     public function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
-            Section::make('Company')->columns(2)->columnSpanFull()->schema([
+            Section::make('Branding')->description('Logo and icon displayed on the website.')->columns(2)->columnSpanFull()->schema([
+                FileUpload::make('logo_path')->label('Website Logo')
+                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'])
+                    ->disk('public')->directory('branding')->maxSize(2048)
+                    ->helperText('PNG, SVG or JPG. Displayed in website header and footer. Defaults to pine stag crest if not uploaded.'),
+                FileUpload::make('favicon_path')->label('Website Favicon')
+                    ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon', 'image/svg+xml'])
+                    ->disk('public')->directory('branding')->maxSize(1024)
+                    ->helperText('Square PNG or ICO for browser tab icon. Defaults to standard icon if empty.'),
+            ]),
+            Section::make('Company & Contact')->columns(2)->columnSpanFull()->schema([
                 TextInput::make('name')->label('Trading name')->required(),
                 TextInput::make('legal_name')->label('Registered company name'),
                 Textarea::make('address')->rows(3)->required(),
-                TextInput::make('phone')->tel()->required(),
+                TextInput::make('phone')->label('Dispatch phone')->tel()->required(),
+                TextInput::make('whatsapp_number')->label('WhatsApp number')->tel()->placeholder('+44 7700 900123')
+                    ->helperText('International format (+44...). Powers floating button and direct chat links.'),
                 TextInput::make('email')->email()->required(),
                 TextInput::make('website_url')->label('Website')->url()->required(),
-                TextInput::make('support_hours')->label('Phone hours')->placeholder('24/7, or 7am to 11pm'),
+                TextInput::make('support_hours')->label('Phone hours')->placeholder('24/7, or 08:00-22:00'),
+            ]),
+            Section::make('Social Media Links')->description('Displayed in the website footer and contact sections.')->columns(2)->columnSpanFull()->schema([
+                TextInput::make('instagram_url')->label('Instagram URL')->url()->placeholder('https://instagram.com/scotlandtours'),
+                TextInput::make('facebook_url')->label('Facebook URL')->url()->placeholder('https://facebook.com/scotlandtours'),
+                TextInput::make('linkedin_url')->label('LinkedIn URL')->url()->placeholder('https://linkedin.com/company/scotlandtours'),
+                TextInput::make('x_url')->label('X (Twitter) URL')->url()->placeholder('https://x.com/scotlandtours'),
             ]),
             Section::make('Licensing')->description('Shown in the website footer and on invoices, as the council requires.')->columns(2)->columnSpanFull()->schema([
                 TextInput::make('phv_operator_licence')->label('PHV operator licence number'),

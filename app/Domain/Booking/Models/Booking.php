@@ -247,6 +247,10 @@ class Booking extends Model
 
     public function balancePence(): int
     {
+        if (in_array($this->status, [BookingStatus::Cancelled, BookingStatus::Refunded], true)) {
+            return 0;
+        }
+
         return max(0, $this->total_pence - $this->paid_pence + $this->refunded_pence);
     }
 

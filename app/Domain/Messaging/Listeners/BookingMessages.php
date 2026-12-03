@@ -112,23 +112,25 @@ final readonly class BookingMessages
         }
 
         // A driver declined, or was taken off the job: it needs a driver again.
+        // Skip if a new driver was already assigned in the same transaction (reassignment).
         if ($event->to === BookingStatus::Confirmed && $event->from->hasDriver()) {
-            $b = $event->booking;
-            $this->alertStaff(Permission::BookingsAssignDriver, new StaffAlert(
-                "{$b->reference} needs a driver again",
-                "{$b->pickup_at->format('D j M, H:i')} · {$b->journeyLabel()}",
-                $this->adminUrl($b),
-            ));
-        }
-
-        // The driver declined: this job needs a driver again.
-        if ($event->to === BookingStatus::Confirmed && $event->from === BookingStatus::Assigned) {
-            $this->alertStaff(Permission::BookingsAssignDriver, new StaffAlert(
-                "Driver declined {$event->booking->reference}",
-                'The job needs a driver again.',
-                $this->adminUrl($event->booking),
-                'warning',
-            ));
+            $b = $event->booking->fresh();
+            if ($b !== null && $b->driver_id === null && $b->status === BookingStatus::Confirmed) {
+                if ($event->from === BookingStatus::Assigned) {
+                    $this->alertStaff(Permission::BookingsAssignDriver, new StaffAlert(
+                        "Driver declined {$b->reference}",
+                        'The job needs a driver again.',
+                        $this->adminUrl($b),
+                        'warning',
+                    ));
+                } else {
+                    $this->alertStaff(Permission::BookingsAssignDriver, new StaffAlert(
+                        "{$b->reference} needs a driver again",
+                        "{$b->pickup_at->format('D j M, H:i')} · {$b->journeyLabel()}",
+                        $this->adminUrl($b),
+                    ));
+                }
+            }
         }
     }
 
@@ -145,7 +147,9 @@ final readonly class BookingMessages
     public function onCancelled(BookingCancelled $event): void
     {
         $b = $event->booking;
-        $b->customer->notify(new TemplatedNotification('booking_cancelled', $b));
+        if (! $b->isReturnLeg() || $b->outward()->value('status') !== BookingStatus::Cancelled->value) {
+            $b->customer->notify(new TemplatedNotification('booking_cancelled', $b));
+        }
         $b->driver?->notify(new TemplatedNotification('driver_job_removed', $b));
     }
 

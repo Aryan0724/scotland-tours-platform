@@ -25,17 +25,20 @@ final readonly class RecordPayment
     public function handle(Booking $booking, string $providerReference, int $amountPence, ?string $method): Payment
     {
         return DB::transaction(function () use ($booking, $providerReference, $amountPence, $method): Payment {
+            /** @var Booking $locked */
+            $locked = Booking::query()->lockForUpdate()->findOrFail($booking->id);
+
             $existing = Payment::query()->where('provider', 'stripe')->where('provider_reference', $providerReference)->first();
             if ($existing !== null && $existing->status === PaymentRecordStatus::Succeeded) {
                 return $existing;
             }
 
             // A payment link is recorded as pending when sent; the confirmed payment completes it.
-            $payment = $existing ?? $booking->payments()
+            $payment = $existing ?? $locked->payments()
                 ->where('kind', PaymentKind::Charge)
                 ->where('status', PaymentRecordStatus::Pending)
                 ->where('method', 'payment_link')
-                ->first() ?? new Payment(['booking_id' => $booking->id, 'kind' => PaymentKind::Charge, 'provider' => 'stripe']);
+                ->first() ?? new Payment(['booking_id' => $locked->id, 'kind' => PaymentKind::Charge, 'provider' => 'stripe']);
 
             $payment->fill([
                 'provider_reference' => $providerReference,
@@ -44,21 +47,22 @@ final readonly class RecordPayment
                 'status' => PaymentRecordStatus::Succeeded,
             ])->save();
 
-            $wasPaid = $booking->payment_status === PaymentStatus::Paid;
-            $paid = $booking->paid_pence + $amountPence;
-            $booking->forceFill([
+            $wasPaid = $locked->payment_status === PaymentStatus::Paid;
+            $paid = $locked->paid_pence + $amountPence;
+            $locked->forceFill([
                 'paid_pence' => $paid,
-                'payment_status' => $paid >= $booking->total_pence ? PaymentStatus::Paid : PaymentStatus::Unpaid,
+                'payment_status' => $paid >= $locked->total_pence ? PaymentStatus::Paid : PaymentStatus::Unpaid,
             ])->save();
+            $booking->setRawAttributes($locked->getAttributes(), true);
 
-            if (! $wasPaid && $paid >= $booking->total_pence) {
-                DB::afterCommit(fn () => event(new BookingPaid($booking->refresh())));
+            if (! $wasPaid && $paid >= $locked->total_pence) {
+                DB::afterCommit(fn () => event(new BookingPaid($locked->refresh())));
             }
 
-            if ($booking->status === BookingStatus::Pending && $paid >= $booking->total_pence) {
-                $this->transition->handle($booking, BookingStatus::Confirmed, null, 'Payment received');
+            if ($locked->status === BookingStatus::Pending && $paid >= $locked->total_pence) {
+                $this->transition->handle($locked, BookingStatus::Confirmed, null, 'Payment received');
 
-                $return = $booking->returnLeg;
+                $return = $locked->returnLeg()->first();
                 if ($return !== null && $return->status === BookingStatus::Pending) {
                     $this->transition->handle($return, BookingStatus::Confirmed, null, 'Paid with outward booking');
                 }

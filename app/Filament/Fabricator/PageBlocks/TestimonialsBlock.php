@@ -23,7 +23,7 @@ final class TestimonialsBlock extends PageBlock
             ->schema([
                 TextInput::make('heading')->default('Trusted Across Five Continents')->maxLength(120),
                 TextInput::make('eyebrow')->default('Verified Client Praise')->maxLength(60),
-                TextInput::make('subtitle')->default('Over 15,000 fixed-fare journeys executed across Scotland with 98% on-time dispatch.')->maxLength(255),
+                TextInput::make('subtitle')->default('Executive airport transfers and private Highland tours delivered with transparent fixed pricing and licensed chauffeurs.')->maxLength(255),
                 Repeater::make('items')->schema([
                     TextInput::make('name')->required()->maxLength(60),
                     TextInput::make('location')->maxLength(60),

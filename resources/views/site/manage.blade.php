@@ -107,7 +107,7 @@
         <div style="display:flex;flex-direction:column;gap:12px">
             <details style="background:#FFFFFF;border:1px solid rgba(22,33,42,0.08);border-radius:10px;padding:16px 20px">
                 <summary style="font-weight:700;font-size:0.95rem;color:#16212A;cursor:pointer">Can I reschedule or change my pickup time?</summary>
-                <p style="margin:12px 0 0;font-size:0.85rem;line-height:1.55;color:#5A6860">Yes. You can reschedule your pickup date or time up to 2 hours before the journey. If you need an immediate amendment within 2 hours, please call our 24/7 dispatch desk directly at +44 131 555 0199.</p>
+                <p style="margin:12px 0 0;font-size:0.85rem;line-height:1.55;color:#5A6860">Yes. You can reschedule your pickup date or time up to 2 hours before the journey. If you need an immediate amendment within 2 hours, please call our dispatch desk directly{{ !empty($site['phone']) ? ' at '.$site['phone'] : '' }}.</p>
             </details>
 
             <details style="background:#FFFFFF;border:1px solid rgba(22,33,42,0.08);border-radius:10px;padding:16px 20px">
@@ -148,14 +148,18 @@
             <p style="font-size:0.88rem;color:#C0D0C6;line-height:1.5;margin:0">Our operations supervisors are on duty 24 hours a day, 7 days a week across Edinburgh, Glasgow, and all Scottish FBO terminals.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-            <a href="tel:+441315550199" class="btn btn-sovereign" style="padding:12px 24px;font-size:0.92rem;height:48px">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span>Call +44 131 555 0199</span>
-            </a>
-            <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="btn ghost lg" style="border:1px solid #25D366;color:#25D366;padding:12px 22px;height:48px;display:inline-flex;align-items:center;gap:8px">
-                <svg width="18" height="18" aria-hidden="true" fill="currentColor"><use href="#i-whatsapp"/></svg>
-                <span>WhatsApp Concierge</span>
-            </a>
+            @if (!empty($site['phone']))
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="btn btn-sovereign" style="padding:12px 24px;font-size:0.92rem;height:48px">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>Call {{ $site['phone'] }}</span>
+                </a>
+            @endif
+            @if (!empty($site['whatsapp_clean']))
+                <a href="https://wa.me/{{ $site['whatsapp_clean'] }}?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="btn ghost lg" style="border:1px solid #25D366;color:#25D366;padding:12px 22px;height:48px;display:inline-flex;align-items:center;gap:8px">
+                    <svg width="18" height="18" aria-hidden="true" fill="currentColor"><use href="#i-whatsapp"/></svg>
+                    <span>WhatsApp Concierge</span>
+                </a>
+            @endif
         </div>
     </div>
 </section>

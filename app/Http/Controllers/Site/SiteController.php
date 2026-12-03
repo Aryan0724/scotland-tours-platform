@@ -17,8 +17,15 @@ final class SiteController extends Controller
 {
     public function book(Request $request, BookingSettings $settings): View
     {
+        $rawMode = $request->query('mode');
+        $mode = match ($rawMode) {
+            'hourly', 'tour' => 'hourly',
+            'transfer', 'p2p' => 'transfer',
+            default => null,
+        };
+
         $prefill = array_filter([
-            'mode' => in_array($request->query('mode'), ['transfer', 'p2p', 'hourly', 'tour'], true) ? $request->query('mode') : null,
+            'mode' => $mode,
             'from' => $request->string('from')->limit(160)->toString() ?: null,
             'to' => $request->string('to')->limit(160)->toString() ?: null,
             'when' => $request->string('when')->limit(20)->toString() ?: null,
@@ -26,7 +33,7 @@ final class SiteController extends Controller
             'pax' => $request->integer('pax') ?: null,
             'bags' => $request->has('bags') ? $request->integer('bags') : null,
             'return' => $request->boolean('return') ?: null,
-            'hours' => $request->integer('hours') ?: null,
+            'hours' => $request->integer('hours') ?: ($rawMode === 'tour' ? 8 : null),
         ], fn ($v) => $v !== null);
 
         // "Book this route" links pass the route; fill both ends from it.
@@ -35,6 +42,14 @@ final class SiteController extends Controller
             $prefill['to'] ??= $route->dropoffLabel();
             $prefill['from_location_id'] = $route->pickup_location_id;
             $prefill['to_location_id'] = $route->dropoff_location_id;
+            if (! $route->pickup_location_id && $route->pickupZone) {
+                $prefill['from_lat'] = $route->pickupZone->latitude;
+                $prefill['from_lng'] = $route->pickupZone->longitude;
+            }
+            if (! $route->dropoff_location_id && $route->dropoffZone) {
+                $prefill['to_lat'] = $route->dropoffZone->latitude;
+                $prefill['to_lng'] = $route->dropoffZone->longitude;
+            }
         }
 
         $partner = $request->filled('partner')

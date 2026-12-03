@@ -42,9 +42,14 @@ final class CmsServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Fabricator builds page URLs by walking up parent pages (cached forever) and laravel-seo
-        // reads each page's seo record; both may lazy-load even though models are strict.
+        // reads each page's seo record; layouts/blocks may also access linked records.
+        // Preserve AppServiceProvider's App\* scope so vendor packages don't trigger strict errors.
         Model::handleLazyLoadingViolationUsing(static function (Model $model, string $relation): void {
-            if ($model instanceof Page && in_array($relation, ['parent', 'seo'], true)) {
+            if (! str_starts_with($model::class, 'App\\')) {
+                return;
+            }
+
+            if ($model instanceof Page && in_array($relation, ['parent', 'seo', 'location', 'partner', 'route'], true)) {
                 return;
             }
 

@@ -84,7 +84,7 @@ return [
          * so you'll need to add the suffix manually if you want that. If set to null, we'll determine the title
          * just like the other pages.
          */
-        'homepage_title' => env('SEO_HOMEPAGE_TITLE', env('APP_NAME', 'Scotland Tours').' | Airport transfers, chauffeurs and private tours'),
+        'homepage_title' => env('SEO_HOMEPAGE_TITLE', env('APP_NAME', 'Scotland Tours').' | Luxury Airport Transfers, Chauffeurs & Private Tours'),
     ],
 
     'description' => [
@@ -93,7 +93,7 @@ return [
          * where we don't have a description set via an associated ->seo model or via
          * the ->getDynamicSEOData() method.
          */
-        'fallback' => null,
+        'fallback' => 'Executive chauffeur transfers, luxury airport arrivals, and bespoke private tours across Scotland. Guaranteed fixed tariffs, flight tracking, and Mercedes-Benz fleet in Edinburgh, Glasgow, and Highlands.',
     ],
 
     'image' => [
@@ -103,7 +103,7 @@ return [
          * This should be a path to an image. The url to the path is generated using the `secure_url()` function
          * (`secure_url($yourProvidedPath)`), so make sure the image is accessible from the public folder.
          */
-        'fallback' => null,
+        'fallback' => '/images/editorial/heritage-hq.png',
     ],
 
     'author' => [
@@ -111,7 +111,7 @@ return [
          * Use this setting to specify a fallback author, which will be used on places where you
          * don't have an author set via an associated ->seo model or via the ->getDynamicSEOData() method.
          */
-        'fallback' => null,
+        'fallback' => 'Scotland Tours Executive Chauffeurs',
     ],
 
     'twitter' => [
@@ -119,6 +119,6 @@ return [
          * Use this setting to enter your username and include that with the Twitter Card tags.
          * Enter the username like 'yourUserName', so without the '@'.
          */
-        '@username' => null,
+        '@username' => 'ScotlandTours',
     ],
 ];

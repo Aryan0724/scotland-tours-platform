@@ -97,13 +97,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#1E4A3B">
+    <meta name="geo.region" content="GB-SCT">
+    <meta name="geo.placename" content="Edinburgh, Scotland">
+    <meta name="geo.position" content="55.9533;-3.1883">
+    <meta name="ICBM" content="55.9533, -3.1883">
     {!! seo($seoSource) !!}
-    <link rel="icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="icon" href="{{ $site['favicon_url'] }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//maps.googleapis.com">
+    <link rel="dns-prefetch" href="//js.stripe.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Castoro:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{{ asset('site/site.css') }}?v={{ filemtime(public_path('site/site.css')) }}">
     <link rel="stylesheet" href="{{ asset('site/live.css') }}?v={{ filemtime(public_path('site/live.css')) }}">
+    <x-site.seo-schema :page="$page" :site="$site" />
     <script>
         window.ST_CONFIG = @json($stConfig);
     </script>
@@ -124,10 +136,14 @@
 <header class="top">
     <div class="wrap">
         <a class="brand" href="{{ url('/') }}" aria-label="{{ $site['name'] }} home">
-            <span class="brand-crest-box">
-                <svg class="crest-svg" aria-hidden="true" width="26" height="26"><use href="#i-crest"/></svg>
-            </span>
-            <span class="name"><b>Scotland</b><small>Tours</small></span>
+            @if (!empty($site['logo_url']))
+                <img src="{{ $site['logo_url'] }}" alt="{{ $site['name'] }}" style="height:34px;width:auto;object-fit:contain">
+            @else
+                <span class="brand-crest-box">
+                    <svg class="crest-svg" aria-hidden="true" width="26" height="26"><use href="#i-crest"/></svg>
+                </span>
+                <span class="name"><b>Scotland</b><small>Tours</small></span>
+            @endif
         </a>
         <nav class="nav" aria-label="Main">
             @if ($menus['header'] && count($menus['header']))
@@ -182,7 +198,7 @@
                                     @foreach ($airportNavItems as $ap)
                                         <a href="{{ $ap['url'] }}" class="dropdown-simple-item">
                                             <span class="simple-item-title">{{ $ap['title'] }}</span>
-                                            <span class="simple-item-desc">{{ $ap['desc'] }}</span>
+                                            <svg class="simple-item-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
                                         </a>
                                     @endforeach
                                 </div>
@@ -210,7 +226,7 @@
                                     @foreach ($tourNavItems as $tour)
                                         <a href="{{ $tour['url'] }}" class="dropdown-simple-item">
                                             <span class="simple-item-title">{{ $tour['title'] }}</span>
-                                            <span class="simple-item-desc">{{ $tour['desc'] }}</span>
+                                            <svg class="simple-item-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
                                         </a>
                                     @endforeach
                                 </div>
@@ -246,7 +262,7 @@
                             @foreach ($airportNavItems as $ap)
                                 <a href="{{ $ap['url'] }}" class="dropdown-simple-item">
                                     <span class="simple-item-title">{{ $ap['title'] }}</span>
-                                    <span class="simple-item-desc">{{ $ap['desc'] }}</span>
+                                    <svg class="simple-item-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
                                 </a>
                             @endforeach
                         </div>
@@ -296,7 +312,7 @@
                             @foreach ($tourNavItems as $tour)
                                 <a href="{{ $tour['url'] }}" class="dropdown-simple-item">
                                     <span class="simple-item-title">{{ $tour['title'] }}</span>
-                                    <span class="simple-item-desc">{{ $tour['desc'] }}</span>
+                                    <svg class="simple-item-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
                                 </a>
                             @endforeach
                         </div>
@@ -329,10 +345,14 @@
     <div class="mobile-drawer-body">
         <div class="mobile-drawer-top">
             <div class="drawer-brand">
-                <span class="brand-crest-box">
-                    <svg class="crest-svg" aria-hidden="true" width="24" height="24"><use href="#i-crest"/></svg>
-                </span>
-                <span class="brand-title">Scotland Tours</span>
+                @if (!empty($site['logo_url']))
+                    <img src="{{ $site['logo_url'] }}" alt="{{ $site['name'] }}" style="height:26px;width:auto;object-fit:contain">
+                @else
+                    <span class="brand-crest-box">
+                        <svg class="crest-svg" aria-hidden="true" width="24" height="24"><use href="#i-crest"/></svg>
+                    </span>
+                    <span class="brand-title">{{ $site['name'] }}</span>
+                @endif
             </div>
             <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu">
                 <svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg>
@@ -394,26 +414,30 @@
         <div class="cols">
             <div class="footer-brand-col">
                 <a class="brand" href="{{ url('/') }}">
-                    <span class="brand-crest-box">
-                        <svg class="crest-svg" aria-hidden="true" width="28" height="28"><use href="#i-crest"/></svg>
-                    </span>
-                    <span class="name"><b>Scotland</b><small>Tours</small></span>
+                    @if (!empty($site['logo_url']))
+                        <img src="{{ $site['logo_url'] }}" alt="{{ $site['name'] }}" style="height:36px;width:auto;object-fit:contain;margin-bottom:8px">
+                    @else
+                        <span class="brand-crest-box">
+                            <svg class="crest-svg" aria-hidden="true" width="28" height="28"><use href="#i-crest"/></svg>
+                        </span>
+                        <span class="name"><b>Scotland</b><small>Tours</small></span>
+                    @endif
                 </a>
                 <p class="footer-desc">Scotland's definitive private hire operator for airport transfers, Highland tours and executive travel. Delivering fixed-price serenity across Edinburgh, Glasgow, St Andrews, and the Highlands.</p>
                 <div class="footer-contacts">
                     <div class="footer-contact-item">
                         <svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg>
-                        <span>24 Charlotte Square, New Town, Edinburgh, EH2 4ET</span>
+                        <span>{{ $site['address'] ?: '24 Charlotte Square, New Town, Edinburgh, EH2 4ET' }}</span>
                     </div>
                     @if ($site['phone'])
                         <a class="footer-contact-item footer-phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">
                             <svg width="15" height="15" aria-hidden="true"><use href="#i-phone"/></svg>
-                            <span>{{ $site['phone'] }} (24/7 Dispatch Desk)</span>
+                            <span>{{ $site['phone'] }} ({{ $site['hours'] ?: '08:00-22:00' }} Dispatch)</span>
                         </a>
                     @endif
-                    <a class="footer-contact-item" href="mailto:concierge@scotlandtours.co.uk">
+                    <a class="footer-contact-item" href="mailto:{{ $site['email'] ?: 'concierge@scotlandtours.co.uk' }}">
                         <svg width="15" height="15" aria-hidden="true"><use href="#i-mail"/></svg>
-                        <span>concierge@scotlandtours.co.uk</span>
+                        <span>{{ $site['email'] ?: 'concierge@scotlandtours.co.uk' }}</span>
                     </a>
                 </div>
                 <div class="footer-trust-chips">
@@ -422,6 +446,30 @@
                     <span class="trust-chip">£10M Insured</span>
                     <span class="trust-chip">24/7 FBO Ready</span>
                 </div>
+                @if (!empty($site['social']))
+                    <div class="footer-social-links" style="display:flex;gap:14px;margin-top:16px;align-items:center">
+                        @if (!empty($site['social']['instagram']))
+                            <a href="{{ $site['social']['instagram'] }}" target="_blank" rel="noopener noreferrer" style="color:#5A6860;display:flex;align-items:center;transition:color 0.2s" title="Instagram" aria-label="Instagram">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            </a>
+                        @endif
+                        @if (!empty($site['social']['facebook']))
+                            <a href="{{ $site['social']['facebook'] }}" target="_blank" rel="noopener noreferrer" style="color:#5A6860;display:flex;align-items:center;transition:color 0.2s" title="Facebook" aria-label="Facebook">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            </a>
+                        @endif
+                        @if (!empty($site['social']['linkedin']))
+                            <a href="{{ $site['social']['linkedin'] }}" target="_blank" rel="noopener noreferrer" style="color:#5A6860;display:flex;align-items:center;transition:color 0.2s" title="LinkedIn" aria-label="LinkedIn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                        @endif
+                        @if (!empty($site['social']['x']))
+                            <a href="{{ $site['social']['x'] }}" target="_blank" rel="noopener noreferrer" style="color:#5A6860;display:flex;align-items:center;transition:color 0.2s" title="X (Twitter)" aria-label="X">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                        @endif
+                    </div>
+                @endif
             </div>
             @foreach (['footer_services' => 'Services', 'footer_company' => 'Company'] as $key => $heading)
                 @if ($menus[$key] && count($menus[$key]))
@@ -458,31 +506,35 @@
 {{-- Floating 24/7 Concierge Contact Dock --}}
 <div class="floating-contact-dock" id="floatingDock" aria-label="Direct Concierge Contact">
     @if ($site['phone'])
-        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="floating-btn floating-call-btn" title="Call 24/7 Dispatch Desk" aria-label="Call +44 131 555 0199">
+        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="floating-btn floating-call-btn" title="Call Dispatch Desk" aria-label="Call {{ $site['phone'] }}">
             <span class="floating-btn-pulse"></span>
             <svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>
             <span class="floating-btn-label">24/7 Call</span>
         </a>
     @endif
-    <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-        <span class="floating-btn-pulse"></span>
-        <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-        <span class="floating-btn-label">WhatsApp</span>
-    </a>
+    @if (!empty($site['whatsapp_clean']))
+        <a href="https://wa.me/{{ $site['whatsapp_clean'] }}?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+            <span class="floating-btn-pulse"></span>
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span class="floating-btn-label">WhatsApp</span>
+        </a>
+    @endif
 </div>
 
 {{-- Mobile Sticky Bottom Capture Bar (Always accessible on phones) --}}
 <div class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick actions">
     @if ($site['phone'])
-        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="mobile-bar-btn bar-call" aria-label="Call Scotland Tours 24/7">
+        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="mobile-bar-btn bar-call" aria-label="Call {{ $site['name'] }}">
             <svg class="bar-icon" width="17" height="17" aria-hidden="true"><use href="#i-phone"/></svg>
             <span class="bar-label">Call 24/7</span>
         </a>
     @endif
-    <a href="https://wa.me/447700900123?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn bar-whatsapp" aria-label="Chat on WhatsApp">
-        <svg class="bar-icon" width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-        <span class="bar-label">WhatsApp</span>
-    </a>
+    @if (!empty($site['whatsapp_clean']))
+        <a href="https://wa.me/{{ $site['whatsapp_clean'] }}?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="mobile-bar-btn bar-whatsapp" aria-label="Chat on WhatsApp">
+            <svg class="bar-icon" width="18" height="18" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span class="bar-label">WhatsApp</span>
+        </a>
+    @endif
     <a href="{{ route('site.book') }}" class="mobile-bar-btn bar-book" aria-label="Book a transfer or tour online">
         <span class="bar-label">Book Now</span>
         <svg class="bar-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

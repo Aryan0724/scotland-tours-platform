@@ -86,6 +86,9 @@ final class BookingPolicy
 
     public function sendPaymentLink(User $user, Booking $booking): bool
     {
-        return $user->can(Permission::BookingsUpdate) && ! $booking->isReturnLeg() && $booking->balancePence() > 0;
+        return $user->can(Permission::BookingsUpdate)
+            && ! $booking->isReturnLeg()
+            && ! in_array($booking->status, [BookingStatus::Cancelled, BookingStatus::Refunded], true)
+            && $booking->balancePence() > 0;
     }
 }

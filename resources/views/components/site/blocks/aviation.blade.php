@@ -8,8 +8,8 @@
 @php
     if (empty($items)) {
         $items = [
-            ['code' => 'EDI-FBO', 'title' => 'Signature Flight Support · Edinburgh', 'desc' => 'Direct liaison with ramp ground handlers, apron airside clearances, and discreet VIP luggage custody.', 'url' => '/edinburgh-airport'],
-            ['code' => 'GLA-FBO', 'title' => 'Jet Centre · Glasgow International', 'desc' => 'Executive airside apron positioning thirty minutes prior to wheels-down regardless of weather divert.', 'url' => '/glasgow-airport'],
+            ['code' => 'EDI-FBO', 'title' => 'Signature Flight Support · Edinburgh', 'desc' => 'Direct liaison with ramp ground handlers, apron airside clearances, and discreet VIP luggage custody.', 'url' => '/airports/edinburgh-airport'],
+            ['code' => 'GLA-FBO', 'title' => 'Jet Centre · Glasgow International', 'desc' => 'Executive airside apron positioning thirty minutes prior to wheels-down regardless of weather divert.', 'url' => '/airports/glasgow-airport'],
             ['code' => 'ABZ-HELI', 'title' => 'Aberdeen Private & Offshore Terminals', 'desc' => 'Priority executive saloons & Range Rovers serving Dyce North Sea corporate and energy charters.', 'url' => '/airports'],
         ];
     }

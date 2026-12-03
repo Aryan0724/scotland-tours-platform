@@ -18,7 +18,7 @@
   <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 16v-3.5L6 8h12l2 4.5V16z"/><circle cx="8" cy="16.5" r="1.8"/><circle cx="16" cy="16.5" r="1.8"/></g></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></g></symbol>
 
-  {{-- Caledonian Sovereign Stag & Shield Crest --}}
+  {{-- Scotland Tours Stag & Shield Crest --}}
   <symbol id="i-crest" viewBox="0 0 64 64">
     <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="1.75" opacity="0.85" fill="none"/>
     <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="0.75" opacity="0.4" fill="none"/>

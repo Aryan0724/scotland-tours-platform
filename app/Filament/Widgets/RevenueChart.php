@@ -12,13 +12,16 @@ use Illuminate\Support\Carbon;
 /** Booked value by pick-up month for the last 12 months. */
 class RevenueChart extends ChartWidget
 {
-    protected static ?int $sort = 5;
+    protected static ?int $sort = 2;
 
-    protected ?string $heading = 'Booked value by month';
+    protected ?string $heading = 'Monthly Revenue Performance (£)';
 
-    protected ?string $maxHeight = '260px';
+    protected ?string $maxHeight = '280px';
 
-    protected int|string|array $columnSpan = 'full';
+    protected int|string|array $columnSpan = [
+        'default' => 'full',
+        'xl' => 2,
+    ];
 
     public static function canView(): bool
     {
@@ -47,7 +50,16 @@ class RevenueChart extends ChartWidget
         }
 
         return [
-            'datasets' => [['label' => 'Booked (£)', 'data' => $values, 'backgroundColor' => '#2f6b57', 'borderRadius' => 4]],
+            'datasets' => [
+                [
+                    'label' => 'Gross Booked (£)',
+                    'data' => $values,
+                    'backgroundColor' => '#1E4A3B',
+                    'hoverBackgroundColor' => '#163A2E',
+                    'borderRadius' => 6,
+                    'borderSkipped' => false,
+                ],
+            ],
             'labels' => $labels,
         ];
     }

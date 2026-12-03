@@ -14,9 +14,14 @@ use Filament\Widgets\TableWidget;
 /** A salesperson's to-do list: open leads whose follow-up is due today or overdue. */
 class FollowUpsDue extends TableWidget
 {
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 5;
 
-    protected static ?string $heading = 'Follow-ups due';
+    protected int|string|array $columnSpan = [
+        'default' => 'full',
+        'xl' => 1,
+    ];
+
+    protected static ?string $heading = 'Lead Follow-Ups Due · CRM Pipeline';
 
     public static function canView(): bool
     {

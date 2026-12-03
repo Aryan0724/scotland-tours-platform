@@ -61,7 +61,8 @@ final class ChatController extends BaseApiController
         $booking = null;
         if (filled($request->validated('booking_reference'))) {
             $booking = Booking::query()->where('reference', strtoupper((string) $request->validated('booking_reference')))->first();
-            abort_if($booking === null, 422, 'We could not find that booking.');
+            $mine = $booking !== null && ($party instanceof Customer ? $booking->customer_id === $party->id : $booking->driver_id === $party->id);
+            abort_unless($mine, 422, 'We could not find that booking.');
         }
 
         try {
