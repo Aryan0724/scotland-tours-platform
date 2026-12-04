@@ -36,7 +36,7 @@ class UpcomingTrips extends TableWidget
                 TextColumn::make('customer.name')->label('Client'),
                 TextColumn::make('journey')->label('Route Specification')->state(fn (Booking $r): string => $r->journeyLabel())->limit(50),
                 TextColumn::make('vehicleType.name')->label('Vehicle Class')->badge()->color('gray'),
-                TextColumn::make('driver.name')->label('Chauffeur Staged')->placeholder('Needs a driver')->color(fn (Booking $r): ?string => $r->driver_id ? 'success' : 'danger'),
+                TextColumn::make('driver.name')->label('Chauffeur Staged')->placeholder('Needs a driver')->color(fn (Booking $r): string => $r->driver_id ? 'success' : 'danger'),
                 TextColumn::make('status')->label('Dispatch Status')->badge(),
             ])
             ->recordUrl(fn (Booking $r): string => BookingResource::getUrl('view', ['record' => $r]))

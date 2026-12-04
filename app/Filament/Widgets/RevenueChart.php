@@ -19,7 +19,6 @@ class RevenueChart extends ChartWidget
     protected ?string $maxHeight = '280px';
 
     protected int|string|array $columnSpan = [
-        'default' => 'full',
         'xl' => 2,
     ];
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Site\AccountController;
 use App\Http\Controllers\Site\SeoController;
 use App\Http\Controllers\Site\SiteController;
+use Dedoc\Scramble\Http\Middleware\RestrictedDocsAccess;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -44,6 +45,6 @@ Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 Route::get('swagger', fn () => view('swagger'))
-    ->middleware(\Dedoc\Scramble\Http\Middleware\RestrictedDocsAccess::class)
+    ->middleware(RestrictedDocsAccess::class)
     ->name('swagger');
 Route::redirect('api/documentation', '/swagger');

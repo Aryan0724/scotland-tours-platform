@@ -19,7 +19,6 @@ class BookingServicesChart extends ChartWidget
     protected ?string $maxHeight = '280px';
 
     protected int|string|array $columnSpan = [
-        'default' => 'full',
         'xl' => 1,
     ];
 
@@ -36,10 +35,11 @@ class BookingServicesChart extends ChartWidget
     protected function getData(): array
     {
         $breakdown = Booking::query()->revenue()
+            ->toBase()
             ->selectRaw('service_type, COUNT(*) as qty, SUM(total_pence) as revenue')
             ->groupBy('service_type')
             ->get()
-            ->keyBy(fn (Booking $b): string => $b->service_type?->value ?? 'transfer');
+            ->keyBy('service_type');
 
         $labels = [
             'Airport & FBO Transfers',
@@ -47,15 +47,19 @@ class BookingServicesChart extends ChartWidget
             'Hourly Chauffeur Hire',
         ];
 
-        $transferRev = round((int) ($breakdown->get(ServiceType::Transfer->value)?->revenue ?? 0) / 100, 2);
-        $tourRev = round((int) ($breakdown->get(ServiceType::Tour->value)?->revenue ?? 0) / 100, 2);
-        $hourlyRev = round((int) ($breakdown->get(ServiceType::Hourly->value)?->revenue ?? 0) / 100, 2);
+        $transferRow = $breakdown->get(ServiceType::Transfer->value);
+        $tourRow = $breakdown->get(ServiceType::Tour->value);
+        $hourlyRow = $breakdown->get(ServiceType::Hourly->value);
+
+        $transferRev = round((int) ($transferRow !== null ? $transferRow->revenue : 0) / 100, 2);
+        $tourRev = round((int) ($tourRow !== null ? $tourRow->revenue : 0) / 100, 2);
+        $hourlyRev = round((int) ($hourlyRow !== null ? $hourlyRow->revenue : 0) / 100, 2);
 
         // If revenue is 0 across all disciplines, fallback to journey count (never fabricated figures)
         if (($transferRev + $tourRev + $hourlyRev) <= 0) {
-            $transferCount = (int) ($breakdown->get(ServiceType::Transfer->value)?->qty ?? 0);
-            $tourCount = (int) ($breakdown->get(ServiceType::Tour->value)?->qty ?? 0);
-            $hourlyCount = (int) ($breakdown->get(ServiceType::Hourly->value)?->qty ?? 0);
+            $transferCount = (int) ($transferRow !== null ? $transferRow->qty : 0);
+            $tourCount = (int) ($tourRow !== null ? $tourRow->qty : 0);
+            $hourlyCount = (int) ($hourlyRow !== null ? $hourlyRow->qty : 0);
             $values = [$transferCount, $tourCount, $hourlyCount];
         } else {
             $values = [$transferRev, $tourRev, $hourlyRev];

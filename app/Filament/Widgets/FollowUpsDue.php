@@ -17,7 +17,6 @@ class FollowUpsDue extends TableWidget
     protected static ?int $sort = 5;
 
     protected int|string|array $columnSpan = [
-        'default' => 'full',
         'xl' => 1,
     ];
 

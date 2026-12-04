@@ -45,7 +45,7 @@ class OperationsOverview extends StatsOverviewWidget
             ->groupBy('d')
             ->orderBy('d')
             ->pluck('c')
-            ->map(fn ($v): int => (int) $v)
+            ->map(fn ($v): float => (float) $v)
             ->all();
 
         $stats = [
@@ -76,7 +76,7 @@ class OperationsOverview extends StatsOverviewWidget
             $pctChange = $last > 0 ? round((($month - $last) / $last) * 100, 1) : ($month > 0 ? 100 : 0);
 
             $trend = Booking::query()->revenue()->where('pickup_at', '>=', now()->subDays(14)->startOfDay())->where('pickup_at', '<', now()->endOfDay())
-                ->selectRaw('DATE(pickup_at) as d, SUM(total_pence) as t')->groupBy('d')->orderBy('d')->pluck('t')->map(fn ($v): int => (int) $v)->all();
+                ->selectRaw('DATE(pickup_at) as d, SUM(total_pence) as t')->groupBy('d')->orderBy('d')->pluck('t')->map(fn ($v): float => (float) $v)->all();
 
             $stats[] = Stat::make('Booked this month', Money::pence($month)->format())
                 ->description(($pctChange >= 0 ? "+{$pctChange}%" : "{$pctChange}%").' vs last month ('.Money::pence($last)->format().')')
