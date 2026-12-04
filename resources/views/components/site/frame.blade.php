@@ -12,7 +12,7 @@
     }
 @endphp
 <div {{ $attributes->merge(['class' => 'frame']) }}>
-    <img src="{{ $src }}" alt="{{ $alt }}" @if (! $eager) loading="lazy" @endif decoding="async">
+    <img src="{{ $src }}" alt="{{ $alt }}" @if ($eager) fetchpriority="high" @else loading="lazy" @endif decoding="async">
     @if ($tag)<span class="tag">{{ $tag }}</span>@endif
     @if ($caption)<span class="credit">{{ $caption }}</span>@endif
 </div>

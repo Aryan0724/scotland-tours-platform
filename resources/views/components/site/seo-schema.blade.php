@@ -9,6 +9,19 @@
     $email = $site['email'] ?? 'bookings@scotlandtours.co.uk';
     $logoUrl = !empty($site['logo_url']) ? $site['logo_url'] : asset('images/logo.png');
     $heroImg = asset('images/editorial/heritage-hq.png');
+    $socialLinks = array_values(array_filter($site['social'] ?? []));
+    $address = array_filter([
+        '@type' => 'PostalAddress',
+        'streetAddress' => $site['address'] ?? null,
+        'addressLocality' => 'Edinburgh',
+        'addressRegion' => 'Scotland',
+        'addressCountry' => 'GB',
+    ]);
+
+    $reviewStats = \App\Domain\Content\Models\Review::query()
+        ->where('is_published', true)
+        ->selectRaw('COUNT(*) as cnt, ROUND(AVG(rating), 1) as avg_rating')
+        ->first();
 
     $orgSchema = [
         '@context' => 'https://schema.org',
@@ -22,7 +35,7 @@
             'url' => $logoUrl,
         ],
         'image' => $heroImg,
-        'description' => 'Scotland premier luxury airport transfer, executive chauffeur hire, and private Highland tour platform with transparent guaranteed fixed tariffs.',
+        'description' => 'Scotland luxury airport transfer, executive chauffeur hire, and private tour platform with guaranteed fixed tariffs.',
         'telephone' => $phone,
         'email' => $email,
         'priceRange' => '£££',
@@ -37,12 +50,7 @@
             ['@type' => 'City', 'name' => 'St Andrews'],
             ['@type' => 'AdministrativeArea', 'name' => 'Scottish Highlands'],
         ],
-        'address' => [
-            '@type' => 'PostalAddress',
-            'addressLocality' => 'Edinburgh',
-            'addressRegion' => 'Scotland',
-            'addressCountry' => 'GB',
-        ],
+        'address' => $address,
         'openingHoursSpecification' => [
             '@type' => 'OpeningHoursSpecification',
             'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
@@ -58,7 +66,7 @@
                     'itemOffered' => [
                         '@type' => 'Service',
                         'name' => 'Airport & FBO Chauffeur Transfers',
-                        'description' => 'Commercial and private jet arrivals across Edinburgh (EDI), Glasgow (GLA), Aberdeen (ABZ) and Inverness (INV) with live flight radar and 60 minutes free waiting time.',
+                        'description' => 'Commercial and executive arrivals across Edinburgh (EDI), Glasgow (GLA), Aberdeen (ABZ) and Inverness (INV) with flight tracking and waiting allowance.',
                     ],
                 ],
                 [
@@ -66,7 +74,7 @@
                     'itemOffered' => [
                         '@type' => 'Service',
                         'name' => 'Point-to-Point Executive Transfers',
-                        'description' => 'Guaranteed fixed-tariff journeys between Edinburgh, Glasgow, St Andrews, Gleneagles, and major UK cities.',
+                        'description' => 'Guaranteed fixed-tariff journeys between Edinburgh, Glasgow, St Andrews, Gleneagles, and Scottish destinations.',
                     ],
                 ],
                 [
@@ -74,7 +82,7 @@
                     'itemOffered' => [
                         '@type' => 'Service',
                         'name' => 'Hourly As-Directed Chauffeur Hire',
-                        'description' => 'Dedicated vehicle and suited chauffeur for financial roadshows, corporate meetings, and evening events.',
+                        'description' => 'Dedicated vehicle and chauffeur for corporate meetings, roadshows, events, and evening engagements.',
                     ],
                 ],
                 [
@@ -82,12 +90,28 @@
                     'itemOffered' => [
                         '@type' => 'Service',
                         'name' => 'Private Highland Tours',
-                        'description' => 'Curated Glen Coe, Isle of Skye, Loch Ness, and Speyside whisky trail tours in luxury Range Rover and Mercedes-Benz fleet.',
+                        'description' => 'Curated Glen Coe, Loch Ness, St Andrews, and Speyside whisky trail tours with a dedicated executive vehicle and chauffeur.',
                     ],
                 ],
             ],
         ],
     ];
+
+    if ($socialLinks !== []) {
+        $orgSchema['sameAs'] = $socialLinks;
+    }
+    if (! empty($site['licence'])) {
+        $orgSchema['identifier'] = trim((($site['authority'] ?? '') ? $site['authority'] . ' ' : '') . $site['licence']);
+    }
+    if ($reviewStats && (int) $reviewStats->cnt > 0 && $reviewStats->avg_rating !== null) {
+        $orgSchema['aggregateRating'] = [
+            '@type' => 'AggregateRating',
+            'ratingValue' => (float) $reviewStats->avg_rating,
+            'reviewCount' => (int) $reviewStats->cnt,
+            'bestRating' => 5,
+            'worstRating' => 1,
+        ];
+    }
 
     $websiteSchema = [
         '@context' => 'https://schema.org',
@@ -101,6 +125,70 @@
         ],
         'inLanguage' => 'en-GB',
     ];
+
+    $pageSchema = null;
+    if ($page) {
+        $pageUrl = $page->absoluteUrl();
+        $pageImg = \App\Support\Site\SiteData::imageUrl($page->hero_image) ?: $heroImg;
+
+        if ($page->route_id) {
+            $minPence = \App\Domain\Catalog\Models\RouteFare::query()
+                ->where('route_id', $page->route_id)
+                ->min('one_way_pence');
+
+            $pageSchema = array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'Service',
+                'serviceType' => 'Private Chauffeur Route Transfer',
+                'name' => $page->title,
+                'description' => $page->excerpt,
+                'url' => $pageUrl,
+                'image' => $pageImg,
+                'provider' => ['@id' => $siteUrl . '#organization'],
+                'offers' => $minPence ? [
+                    '@type' => 'Offer',
+                    'priceCurrency' => 'GBP',
+                    'price' => number_format(((int) $minPence) / 100, 2, '.', ''),
+                    'availability' => 'https://schema.org/InStock',
+                    'url' => route('site.book', ['route' => $page->route_id]),
+                ] : null,
+            ]);
+        } elseif ($page->location_id) {
+            $fromIds = \App\Support\Site\SiteData::routeIdsForLocation($page->location_id);
+            $minPence = $fromIds
+                ? \App\Domain\Catalog\Models\RouteFare::query()->whereIn('route_id', $fromIds)->min('one_way_pence')
+                : null;
+
+            $pageSchema = array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'Service',
+                'serviceType' => 'Airport Chauffeur Transfer',
+                'name' => $page->title,
+                'description' => $page->excerpt,
+                'url' => $pageUrl,
+                'image' => $pageImg,
+                'provider' => ['@id' => $siteUrl . '#organization'],
+                'offers' => $minPence ? [
+                    '@type' => 'AggregateOffer',
+                    'priceCurrency' => 'GBP',
+                    'lowPrice' => number_format(((int) $minPence) / 100, 2, '.', ''),
+                    'offerCount' => count($fromIds),
+                    'url' => route('site.book'),
+                ] : null,
+            ]);
+        } elseif ($page->layout === \App\Domain\Content\Enums\PageType::Tour->value) {
+            $pageSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'TouristTrip',
+                'name' => $page->title,
+                'description' => $page->excerpt,
+                'url' => $pageUrl,
+                'image' => $pageImg,
+                'touristType' => 'Private Chauffeur Tour',
+                'provider' => ['@id' => $siteUrl . '#organization'],
+            ];
+        }
+    }
 @endphp
 
 <script type="application/ld+json">
@@ -109,3 +197,8 @@
 <script type="application/ld+json">
 {!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
 </script>
+@if ($pageSchema)
+<script type="application/ld+json">
+{!! json_encode($pageSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endif

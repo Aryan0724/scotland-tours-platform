@@ -75,7 +75,7 @@
             @foreach ($items as $s)
                 <a href="{{ $s['url'] }}" class="discipline-card">
                     <div class="discipline-card-media">
-                        <img src="{{ asset($s['image'] ?? 'images/editorial/chauffeur-pickup.png') }}" alt="{{ $s['title'] }}" loading="lazy">
+                        <img src="{{ asset($s['image'] ?? 'images/editorial/chauffeur-pickup.png') }}" alt="{{ $s['title'] }}" loading="lazy" decoding="async">
                         <div class="discipline-card-scrim"></div>
                         @if (!empty($s['badge']))
                             <span class="discipline-badge">{{ $s['badge'] }}</span>

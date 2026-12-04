@@ -1,4 +1,4 @@
-<x-site.shell title="Request Bespoke Quote | Private Highland Tours & Corporate Chauffeur Scotland" description="Bespoke Highland tours, golf transfers to St Andrews, ceremonial wedding fleets, and corporate chauffeur travel across Scotland with itemised fixed quotations.">
+<x-site.shell title="Request a Bespoke Chauffeur Quote" description="Request a bespoke fixed quotation for private Highland tours, golf transfers to St Andrews, weddings, and corporate chauffeur travel across Scotland.">
 <x-site.page-head 
     title="Request a Bespoke Quotation" 
     intro="Private Highland tours, golf transfers to St Andrews, ceremonial wedding fleets, and VIP corporate travel across Scotland. Receive an itemised, fixed-tariff quotation during dispatch hours." 

@@ -1,4 +1,4 @@
-<x-site.shell title="Book Executive Chauffeur & Airport Transfer | Fixed Fare Scotland" description="Book luxury airport transfers, private chauffeur hire, and Highland day tours across Scotland with instant quotes and guaranteed fixed prices.">
+<x-site.shell title="Book Airport Transfers & Chauffeur Hire" description="Book luxury airport transfers, private chauffeur hire, and fixed-fare journeys across Scotland with instant quotes.">
 <section class="pagehead">
     <div class="wrap">
         <x-site.crumbs :items="[['Home', url('/')], ['Book a journey', route('site.book')]]" />

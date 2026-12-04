@@ -10,6 +10,7 @@ use App\Domain\Content\Enums\PageType;
 use App\Domain\Partner\Models\Partner;
 use App\Models\User;
 use App\Support\Audit\LogsChanges;
+use App\Support\Site\SiteData;
 use Datlechin\FilamentMenuBuilder\Contracts\MenuLinkable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -147,27 +148,35 @@ class Page extends FabricatorPage implements MenuLinkable
                 return $faq;
             });
         }
-        if (count($trail) > 1) {
+        if ($this->type() !== PageType::Home) {
             $schema->addBreadcrumbs(function (BreadcrumbListSchema $crumbs) use ($trail): BreadcrumbListSchema {
-                return $crumbs->prependBreadcrumbs(collect($trail)
+                $parents = collect($trail)
                     ->slice(0, -1)
                     ->mapWithKeys(fn (self $p): array => [$p->title => $p->absoluteUrl()])
-                    ->all());
+                    ->all();
+
+                return $crumbs->prependBreadcrumbs(['Home' => url('/'), ...$parents]);
             });
         }
 
         // laravel-seo lets these values win over the stored ones, so stored values come first.
         $stored = $this->seo;
+        $storedRobots = $stored?->getAttributes()['robots'] ?? null;
+        $storedCanonical = $stored?->getAttributes()['canonical_url'] ?? null;
+        $image = SiteData::imageUrl($stored?->image) ?: SiteData::imageUrl($this->hero_image);
 
         return new SEOData(
             title: $stored?->title ?: ($this->type() === PageType::Home ? null : $this->title),
             description: $stored?->description ?: $this->excerpt,
-            image: $stored?->image ?: ($this->hero_image ? asset('storage/'.$this->hero_image) : null),
+            image: $image,
             url: $this->absoluteUrl(),
             published_time: $this->published_at,
             modified_time: $this->updated_at,
             schema: $schema,
             type: $this->type()->ogType(),
+            locale: 'en_GB',
+            robots: $storedRobots ?: ($this->slug === 'legal' ? 'noindex, follow' : null),
+            canonical_url: $storedCanonical ?: $this->absoluteUrl(),
         );
     }
 

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Site;
 
+use App\Domain\Content\Enums\PageType;
 use App\Domain\Content\Models\Page;
 use App\Http\Controllers\Controller;
+use App\Support\Site\SiteData;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Spatie\Sitemap\Sitemap;
@@ -19,20 +21,40 @@ final class SeoController extends Controller
 {
     public function sitemap(): Response
     {
-        $xml = Cache::rememberForever('site:sitemap:v'.Cache::get('site:content-version', 1), function (): string {
+        $originHash = md5(request()->getSchemeAndHttpHost());
+        $xml = Cache::rememberForever('site:sitemap:v'.Cache::get('site:content-version', 1).':'.$originHash, function (): string {
             $sitemap = Sitemap::create()
                 ->add(Url::create(route('site.book'))->setPriority(0.9)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY))
-                ->add(Url::create(route('site.enquiry'))->setPriority(0.8)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY));
+                ->add(Url::create(route('site.enquiry'))->setPriority(0.75)->setChangeFrequency(Url::CHANGE_FREQUENCY_WEEKLY));
 
-            Page::query()->published()->with('parent')->orderBy('id')->each(function (Page $page) use ($sitemap): void {
-                if (str_contains((string) $page->seo?->robots, 'noindex')) {
+            Page::query()->published()->with(['parent', 'seo'])->orderBy('id')->each(function (Page $page) use ($sitemap): void {
+                $robots = (string) ($page->seo?->getAttributes()['robots'] ?? '');
+                if ($page->slug === 'legal' || str_contains($robots, 'noindex')) {
                     return;
                 }
-                $isHome = $page->getUrl() === '/' || empty($page->getUrl());
-                $sitemap->add(Url::create($page->absoluteUrl())
+
+                $isHome = $page->type() === PageType::Home || $page->getUrl() === '/' || empty($page->getUrl());
+                $isLegalDoc = $page->parent?->slug === 'legal';
+                $isCoreLanding = in_array($page->type(), [PageType::Airport, PageType::Route, PageType::Tour, PageType::Service], true);
+
+                [$priority, $freq] = match (true) {
+                    $isHome => [1.0, Url::CHANGE_FREQUENCY_DAILY],
+                    $isLegalDoc => [0.3, Url::CHANGE_FREQUENCY_YEARLY],
+                    $page->type() === PageType::Section => [0.85, Url::CHANGE_FREQUENCY_WEEKLY],
+                    $isCoreLanding => [0.8, Url::CHANGE_FREQUENCY_WEEKLY],
+                    default => [0.7, Url::CHANGE_FREQUENCY_MONTHLY],
+                };
+
+                $tag = Url::create($page->absoluteUrl())
                     ->setLastModificationDate($page->updated_at ?? now())
-                    ->setChangeFrequency($isHome ? Url::CHANGE_FREQUENCY_DAILY : ($page->parent_id ? Url::CHANGE_FREQUENCY_MONTHLY : Url::CHANGE_FREQUENCY_WEEKLY))
-                    ->setPriority($isHome ? 1.0 : ($page->parent_id ? 0.7 : 0.85)));
+                    ->setChangeFrequency($freq)
+                    ->setPriority($priority);
+
+                if ($heroUrl = SiteData::imageUrl($page->hero_image)) {
+                    $tag->addImage($heroUrl, $page->title);
+                }
+
+                $sitemap->add($tag);
             });
 
             return $sitemap->render();

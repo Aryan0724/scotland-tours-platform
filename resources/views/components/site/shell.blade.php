@@ -7,7 +7,14 @@
 ])
 @php
     use RalphJSmit\Laravel\SEO\Support\SEOData;
-    $seoSource = $page ?? new SEOData(title: $title, description: $description, robots: $noindex ? 'noindex, nofollow' : null);
+    $seoSource = $page ?? new SEOData(
+        title: $title,
+        description: $description,
+        image: $noindex ? null : asset('images/editorial/heritage-hq.png'),
+        url: url()->current(),
+        locale: 'en_GB',
+        robots: $noindex ? 'noindex, nofollow' : null,
+    );
     // Built here: Blade's @json can't parse a multi-line array literal.
     $stConfig = [
         'api' => url('/api/v1'),
@@ -103,7 +110,6 @@
     <meta name="geo.position" content="55.9533;-3.1883">
     <meta name="ICBM" content="55.9533, -3.1883">
     {!! seo($seoSource) !!}
-    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ $site['favicon_url'] }}">
     <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
     <link rel="dns-prefetch" href="//fonts.googleapis.com">

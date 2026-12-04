@@ -70,7 +70,7 @@
                 <a href="{{ $post['url'] ?? '/about' }}" class="journal-card">
                     <div class="journal-card-image-wrap">
                         @if ($imgUrl)
-                            <img src="{{ $imgUrl }}" alt="{{ $post['title'] }}" loading="lazy" class="journal-card-img">
+                            <img src="{{ $imgUrl }}" alt="{{ $post['title'] }}" loading="lazy" decoding="async" class="journal-card-img">
                         @else
                             <div class="journal-card-fallback"></div>
                         @endif

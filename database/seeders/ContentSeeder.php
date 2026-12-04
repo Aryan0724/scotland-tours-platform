@@ -1905,7 +1905,7 @@ final class ContentSeeder extends Seeder
             default => 'images/editorial/highlands-autumn.png',
         };
 
-        return Page::query()->updateOrCreate(
+        $page = Page::query()->updateOrCreate(
             ['slug' => $slug],
             [
                 'title' => $title,
@@ -1919,6 +1919,103 @@ final class ContentSeeder extends Seeder
                 ...$extra,
             ]
         );
+
+        $seoDefaults = match ($slug) {
+            '/' => [
+                'description' => 'Fixed-fare airport transfers, executive chauffeur hire, and private tours across Edinburgh, Glasgow, St Andrews, and the Scottish Highlands.',
+            ],
+            'airports' => [
+                'title' => 'Scotland Airport Transfers (EDI, GLA, ABZ, INV)',
+                'description' => 'Guaranteed fixed-fare transfers to and from Edinburgh, Glasgow, Aberdeen, and Inverness airports with flight tracking and terminal meet and greet.',
+            ],
+            'edinburgh-airport' => [
+                'title' => 'Edinburgh Airport Chauffeur Transfers (EDI)',
+                'description' => 'Book fixed-price private transfers from Edinburgh Airport (EDI) to Edinburgh city centre, Glasgow, St Andrews, and Gleneagles with flight tracking.',
+            ],
+            'glasgow-airport' => [
+                'title' => 'Glasgow Airport Chauffeur Transfers (GLA)',
+                'description' => 'Fixed-fare executive transfers from Glasgow Airport (GLA) to Glasgow city centre, Edinburgh, Loch Lomond, and Ayrshire with terminal meet and greet.',
+            ],
+            'routes' => [
+                'title' => 'Popular Scottish Transfer Routes & Fixed Fares',
+                'description' => 'Compare fixed chauffeur fares between Edinburgh Airport, Glasgow, St Andrews, and Gleneagles. Transparent per-car pricing with instant online booking.',
+            ],
+            'edinburgh-airport-to-st-andrews' => [
+                'title' => 'Edinburgh Airport to St Andrews Transfers',
+                'description' => 'Direct private chauffeur transfer from Edinburgh Airport (EDI) to St Andrews hotels and golf courses, with MPV options for passengers and golf bags.',
+            ],
+            'edinburgh-airport-to-gleneagles' => [
+                'title' => 'Edinburgh Airport to Gleneagles Transfers',
+                'description' => 'Direct fixed-fare chauffeur transfer from Edinburgh Airport (EDI) to Gleneagles Hotel in Auchterarder, Perthshire. Instant online booking and receipt.',
+            ],
+            'tours' => [
+                'title' => 'Private Highland & Whisky Tours in Scotland',
+                'description' => 'Private day and multi-day chauffeur tours across Loch Ness, Glen Coe, Speyside distilleries, and St Andrews with flexible itineraries.',
+            ],
+            'loch-ness-and-inverness' => [
+                'title' => 'Loch Ness & Highlands Private Chauffeur Tour',
+                'description' => 'Explore Loch Ness, Glen Coe, and the Scottish Highlands at your own pace in a private executive vehicle with a dedicated driver from your hotel.',
+            ],
+            'speyside-whisky-trail' => [
+                'title' => 'Speyside Whisky Trail Private Chauffeur Tour',
+                'description' => 'Private chauffeur transport across Speyside\'s single malt distilleries so everyone in your group can sample safely with door-to-door pickup.',
+            ],
+            'golf-st-andrews' => [
+                'title' => 'St Andrews & East Neuk Golf Chauffeur Travel',
+                'description' => 'Private chauffeur transfers for golf groups visiting St Andrews, Kingsbarns, and Carnoustie, with spacious V-Class MPV and minibus vehicle options.',
+            ],
+            'services' => [
+                'title' => 'Chauffeur Services, Weddings & Corporate Travel',
+                'description' => 'Executive point-to-point transfers, hourly chauffeur hire, corporate roadshow transport, and wedding travel across Edinburgh, Glasgow, and Scotland.',
+            ],
+            'weddings-and-events' => [
+                'title' => 'Wedding Cars & Event Chauffeur Transport',
+                'description' => 'Private chauffeur cars and multi-passenger shuttles for Scottish weddings and events, coordinated around your ceremony and reception timings.',
+            ],
+            'corporate-travel' => [
+                'title' => 'Corporate Chauffeur Hire & Business Travel',
+                'description' => 'Discreet business and executive chauffeur travel across Edinburgh, Glasgow, and Aberdeen for airport runs, meetings, and corporate events.',
+            ],
+            'point-to-point' => [
+                'title' => 'Point-to-Point Intercity Chauffeur Transfers',
+                'description' => 'Door-to-door fixed-fare private transfers linking Edinburgh, Glasgow, St Andrews, Gleneagles, Aberdeen, and Inverness without surge multipliers.',
+            ],
+            'chauffeur-hire' => [
+                'title' => 'Hourly As-Directed Chauffeur Hire Scotland',
+                'description' => 'Book a dedicated vehicle and driver by the hour or full day across Edinburgh, Glasgow, and Scotland for multi-stop meetings, dining, or bespoke travel.',
+            ],
+            'partners' => [
+                'title' => 'Hotel & Concierge Partner Programme',
+                'description' => 'Partner with Scotland Tours for reliable guest transfers, dedicated hotel booking links, custom pricing, and consolidated statements.',
+            ],
+            'about' => [
+                'title' => 'About Scotland Tours & Our Chauffeur Service',
+                'description' => 'Learn about Scotland Tours\' licensed executive vehicles, vetted drivers, fixed-price booking, and airport transfer standards across Scotland.',
+            ],
+            'contact' => [
+                'title' => 'Contact Us & Chauffeur Enquiry Desk',
+                'description' => 'Contact Scotland Tours by phone, email, WhatsApp, or online enquiry form for airport transfers, private tours, weddings, and corporate bookings.',
+            ],
+            'legal' => [
+                'robots' => 'noindex, follow',
+            ],
+            default => [],
+        };
+
+        if ($seoDefaults !== []) {
+            $seo = $page->seo()->firstOrCreate();
+            $updates = [];
+            foreach (['title', 'description', 'robots'] as $field) {
+                if (filled($seoDefaults[$field] ?? null) && blank($seo->getAttributes()[$field] ?? null)) {
+                    $updates[$field] = $seoDefaults[$field];
+                }
+            }
+            if ($updates !== []) {
+                $seo->update($updates);
+            }
+        }
+
+        return $page;
     }
 
     /** @param array<string, mixed> $data @return array<string, mixed> */

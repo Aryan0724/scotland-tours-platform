@@ -42,7 +42,7 @@
                 <a href="{{ $city['url'] ?? '/services' }}" class="city-card">
                     <div class="city-card-image-wrap">
                         @if ($imgUrl)
-                            <img src="{{ $imgUrl }}" alt="{{ $city['name'] }}" loading="lazy" class="city-card-img">
+                            <img src="{{ $imgUrl }}" alt="{{ $city['name'] }}" loading="lazy" decoding="async" class="city-card-img">
                         @else
                             <div class="city-card-fallback"></div>
                         @endif
