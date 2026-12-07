@@ -42,6 +42,7 @@ use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 /** Drivers: profiles, documents, availability and earnings (admin guide section 6). */
@@ -56,6 +57,12 @@ class DriverResource extends Resource
     protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'first_name';
+
+    /** @return Builder<Driver> */
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->with(['vehicle', 'wallet']);
+    }
 
     public static function form(Schema $schema): Schema
     {

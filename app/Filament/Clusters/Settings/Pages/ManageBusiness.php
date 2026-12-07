@@ -29,15 +29,15 @@ class ManageBusiness extends BaseSettingsPage
     public function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
-            Section::make('Branding')->description('Logo and icon displayed on the website.')->columns(2)->columnSpanFull()->schema([
-                FileUpload::make('logo_path')->label('Website Logo')
+            Section::make('Branding')->description('Logo and icon displayed on the website and admin console.')->columns(2)->columnSpanFull()->schema([
+                FileUpload::make('logo_path')->label('Logo')
                     ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'])
                     ->disk('public')->directory('branding')->maxSize(2048)
-                    ->helperText('PNG, SVG or JPG. Displayed in website header and footer. Defaults to pine stag crest if not uploaded.'),
-                FileUpload::make('favicon_path')->label('Website Favicon')
+                    ->helperText('PNG, SVG or JPG. Shown in the website header/footer and admin sidebar. Defaults to pine stag crest if not uploaded.'),
+                FileUpload::make('favicon_path')->label('Favicon')
                     ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon', 'image/svg+xml'])
                     ->disk('public')->directory('branding')->maxSize(1024)
-                    ->helperText('Square PNG or ICO for browser tab icon. Defaults to standard icon if empty.'),
+                    ->helperText('Square PNG or ICO for browser tab icon on website and admin. Defaults to standard icon if empty.'),
             ]),
             Section::make('Company & Contact')->columns(2)->columnSpanFull()->schema([
                 TextInput::make('name')->label('Trading name')->required(),

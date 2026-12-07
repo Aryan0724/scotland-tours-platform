@@ -6798,3 +6798,37 @@ body {
         margin-top: 0 !important;
     }
 }
+
+.pagehead-btn-whatsapp {
+    --bg: rgba(37, 211, 102, 0.08);
+    --fg: #34D399;
+    --bd: rgba(52, 211, 153, 0.55);
+    padding: 9px 16px;
+    height: 40px;
+    box-shadow: none;
+}
+
+.pagehead-btn-whatsapp:hover,
+.pagehead-btn-whatsapp:focus-visible {
+    --bg: rgba(37, 211, 102, 0.18);
+    --fg: #6EE7B7;
+    --bd: #34D399;
+    box-shadow: none;
+}
+
+.pagehead-btn-quote {
+    --bg: rgba(212, 175, 55, 0.10);
+    --fg: #E6C768;
+    --bd: rgba(212, 175, 55, 0.55);
+    padding: 9px 16px;
+    height: 40px;
+    box-shadow: none;
+}
+
+.pagehead-btn-quote:hover,
+.pagehead-btn-quote:focus-visible {
+    --bg: rgba(212, 175, 55, 0.22);
+    --fg: #F5E096;
+    --bd: #E6C768;
+    box-shadow: none;
+}

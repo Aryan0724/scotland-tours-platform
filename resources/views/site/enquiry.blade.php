@@ -7,6 +7,18 @@
     :crumbs="[['Home', url('/')], ['Request a quote', route('site.enquiry')]]" 
 />
 
+{{-- Interactive Quotation Form --}}
+<section id="quote-form" class="band" style="padding-block:48px 56px;background:#F9FAF8;border-bottom:1px solid #ECEEEA">
+    <div class="wrap" style="max-width:56rem">
+        <x-site.enquiry-form 
+            :service="$service" 
+            :subject="$subject" 
+            heading="Submit Your Journey Specification" 
+            intro="Provide your travel dates, vehicle preference, and custom itinerary. Our Edinburgh dispatch team reviews vehicle staging and provides tailored itemised quotations promptly." 
+        />
+    </div>
+</section>
+
 {{-- 4-Card Quotation Guarantees --}}
 <section class="band" style="padding-block:54px;background:#FFFFFF;border-bottom:1px solid #ECEEEA">
     <div class="wrap">
@@ -43,18 +55,6 @@
                 <p style="font-size:0.80rem;line-height:1.5;color:#5A6860;margin:0">Council-licensed, PVG-checked, uniformed drivers signed to strict client confidentiality NDAs.</p>
             </div>
         </div>
-    </div>
-</section>
-
-{{-- Interactive Quotation Form --}}
-<section class="band" style="padding-block:64px;background:#F9FAF8">
-    <div class="wrap" style="max-width:56rem">
-        <x-site.enquiry-form 
-            :service="$service" 
-            :subject="$subject" 
-            heading="Submit Your Journey Specification" 
-            intro="Provide your travel dates, vehicle preference, and custom itinerary. Our Edinburgh dispatch team reviews vehicle staging and provides tailored itemised quotations promptly." 
-        />
     </div>
 </section>
 

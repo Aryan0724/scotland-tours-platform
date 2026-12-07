@@ -36,6 +36,7 @@ final class DriverLedger
      */
     public function summary(Driver $driver): array
     {
+        $driver->loadMissing('wallet');
         $pending = $this->entries($driver)->where('confirmed', false)->where('type', 'deposit');
 
         return [

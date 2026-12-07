@@ -111,7 +111,8 @@
     <meta name="ICBM" content="55.9533, -3.1883">
     {!! seo($seoSource) !!}
     <link rel="icon" href="{{ $site['favicon_url'] }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
+    <link rel="shortcut icon" href="{{ $site['favicon_url'] }}">
+    <link rel="apple-touch-icon" href="{{ $site['favicon_url'] }}">
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link rel="dns-prefetch" href="//maps.googleapis.com">

@@ -52,6 +52,14 @@ final class SiteComposer
         $whatsapp = filled($business?->whatsapp_number) ? $business->whatsapp_number : ($business === null ? '+44 7700 900123' : null);
         $whatsappClean = $whatsapp !== null ? preg_replace('/[^0-9]/', '', $whatsapp) : '';
 
+        $versionedPublicUrl = static function (string $relativePath, bool $fromStorage = false): string {
+            $diskPath = $fromStorage ? storage_path('app/public/'.$relativePath) : public_path($relativePath);
+            $assetPath = $fromStorage ? 'storage/'.$relativePath : $relativePath;
+            $version = is_file($diskPath) ? '?v='.filemtime($diskPath) : '';
+
+            return asset($assetPath).$version;
+        };
+
         return [
             'site' => [
                 'name' => $business?->name ?? config('app.name'),
@@ -63,8 +71,8 @@ final class SiteComposer
                 'licence' => $business?->phv_operator_licence,
                 'authority' => $business?->licensing_authority,
                 'hours' => $business?->support_hours,
-                'logo_url' => $business?->logo_path ? asset('storage/'.$business->logo_path) : null,
-                'favicon_url' => $business?->favicon_path ? asset('storage/'.$business->favicon_path) : asset('images/favicon.png'),
+                'logo_url' => filled($business?->logo_path) ? $versionedPublicUrl((string) $business->logo_path, true) : null,
+                'favicon_url' => filled($business?->favicon_path) ? $versionedPublicUrl((string) $business->favicon_path, true) : $versionedPublicUrl('images/favicon.png'),
                 'social' => array_filter([
                     'instagram' => $business?->instagram_url,
                     'facebook' => $business?->facebook_url,

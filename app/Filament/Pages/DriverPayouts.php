@@ -66,7 +66,7 @@ class DriverPayouts extends Page implements HasTable
             ->query(
                 Driver::query()
                     ->where('status', DriverStatus::Active)
-                    ->with(['vehicle'])
+                    ->with(['vehicle', 'wallet'])
             )
             ->defaultSort('first_name')
             ->columns([
@@ -200,6 +200,7 @@ class DriverPayouts extends Page implements HasTable
                             $ledger = app(DriverLedger::class);
                             $drivers = Driver::query()
                                 ->where('status', DriverStatus::Active)
+                                ->with(['wallet'])
                                 ->orderBy('first_name')
                                 ->get();
 
@@ -243,7 +244,7 @@ class DriverPayouts extends Page implements HasTable
                     $errors = [];
 
                     foreach ($data['driver_ids'] as $driverId) {
-                        $driver = Driver::findOrFail($driverId);
+                        $driver = Driver::query()->with(['wallet'])->findOrFail($driverId);
                         $balance = $ledger->summary($driver)['balance_pence'];
 
                         if ($balance <= 0) {

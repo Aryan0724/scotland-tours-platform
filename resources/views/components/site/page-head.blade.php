@@ -40,12 +40,12 @@
                     </a>
                 @endif
                 @if (!empty($site['whatsapp_clean']))
-                    <a href="https://wa.me/{{ $site['whatsapp_clean'] }}?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="btn ghost sm" style="border:1px solid #25D366;color:#25D366;padding:9px 16px;height:40px;display:inline-flex;align-items:center;gap:6px">
+                    <a href="https://wa.me/{{ $site['whatsapp_clean'] }}?text=Hello%20Scotland%20Tours%20Concierge" target="_blank" rel="noopener noreferrer" class="btn sm pagehead-btn-whatsapp">
                         <svg width="15" height="15" aria-hidden="true" fill="currentColor"><use href="#i-whatsapp"/></svg>
                         <span>WhatsApp Concierge</span>
                     </a>
                 @endif
-                <a href="{{ route('site.enquiry') }}" class="btn ghost sm" style="border:1px solid rgba(212,175,55,0.4);color:#D4AF37;padding:9px 16px;height:40px;display:inline-flex;align-items:center;gap:6px">
+                <a href="{{ request()->routeIs('site.enquiry') ? '#quote-form' : route('site.enquiry').'#quote-form' }}" class="btn sm pagehead-btn-quote">
                     <span>Request Bespoke Quote</span>
                     <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>

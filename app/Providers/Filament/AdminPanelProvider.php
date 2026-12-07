@@ -59,13 +59,19 @@ class AdminPanelProvider extends PanelProvider
                 try {
                     $path = app(BusinessSettings::class)->favicon_path;
                     if (filled($path)) {
-                        return asset('storage/'.$path);
+                        $fullPath = storage_path('app/public/'.$path);
+                        $version = is_file($fullPath) ? '?v='.filemtime($fullPath) : '';
+
+                        return asset('storage/'.$path).$version;
                     }
                 } catch (Throwable) {
                     // Settings may not be migrated yet.
                 }
 
-                return asset('images/favicon.png');
+                $defaultPath = public_path('images/favicon.png');
+                $version = is_file($defaultPath) ? '?v='.filemtime($defaultPath) : '';
+
+                return asset('images/favicon.png').$version;
             })
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
@@ -74,6 +80,14 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_FOOTER,
                 fn () => view('filament.sidebar-footer')
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
+                fn () => view('filament.login-intro')
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn () => view('filament.login-footer')
             )
             ->colors([
                 'primary' => [
