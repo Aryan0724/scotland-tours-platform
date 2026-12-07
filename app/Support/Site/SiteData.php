@@ -110,7 +110,10 @@ final class SiteData
         }
 
         if (str_starts_with($path, 'images/')) {
-            return asset($path);
+            $full = public_path($path);
+            $version = is_file($full) ? '?v='.filemtime($full) : '';
+
+            return asset($path).$version;
         }
 
         return asset('storage/'.ltrim($path, '/'));

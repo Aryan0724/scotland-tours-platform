@@ -85,10 +85,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Each vehicle valeted before dispatch, supplied with chilled glass Deeside mineral water and fast 5G connectivity.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->map(
@@ -174,10 +174,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Acoustic comfort and generous luggage capacity on every Scottish route.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->comparison(
@@ -356,10 +356,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Maintained to sovereign standards: Mercedes S-Class LWB, V-Class Extra-Long, and Range Rover Autobiography.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->amenities(
@@ -456,10 +456,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Saloon, first class, and extra-long MPV options staged within 5 minutes of EDI.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->map(
@@ -527,10 +527,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Saloon and executive MPV options connecting GLA to Western Scotland resorts.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->partners(
@@ -809,10 +809,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Our Mercedes-Benz V-Class Extra-Long is specially selected for golf parties with tour bags.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
                     ],
                 ]),
                 $this->amenities(
@@ -886,10 +886,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Executive Fleet',
                     'intro' => 'Mercedes-Benz and Range Rover vehicles tailored for couples, business retreats, and golf foursomes.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined executive transit for up to 3 passengers and 2 large suitcases.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship saloon with reclining Nappa leather seating, privacy blinds, and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding up to 7 passengers and 7 golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive luxury tailored for Perthshire country estates and sporting retreats.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined executive transit for up to 3 passengers and 2 large suitcases.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship saloon with reclining Nappa leather seating, privacy blinds, and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding up to 7 passengers and 7 golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive luxury tailored for Perthshire country estates and sporting retreats.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->amenities(
@@ -1001,10 +1001,10 @@ final class ContentSeeder extends Seeder
                         'eyebrow' => 'Sovereign Fleet',
                         'intro' => 'Panoramic glass roofs and acoustic cabin serenity across Scotland\'s scenic routes.',
                         'items' => [
-                            ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Direct golf transfer for duos with standard luggage and club sets.', 'specs' => ['3 passengers', '2 large cases']],
-                            ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                            ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                            ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                            ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Direct golf transfer for duos with standard luggage and club sets.', 'specs' => ['3 passengers', '2 large cases']],
+                            ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                            ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                            ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                         ],
                     ]),
                     $this->amenities(
@@ -1090,10 +1090,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Flagship Mercedes S-Class for bride and groom; Mercedes V-Class for wedding party and guests.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Groom & Parents', 'rate' => 'from £45/hr', 'text' => 'Understated executive saloon for parents of the bride and close party members.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'Bridal Car', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Guest Shuttles', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Castle Estate SUV', 'rate' => 'from £110/hr', 'text' => 'Highland baronial estate vehicle designed for grand gravel driveways and castle grounds.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Groom & Parents', 'rate' => 'from £45/hr', 'text' => 'Understated executive saloon for parents of the bride and close party members.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'Bridal Car', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Guest Shuttles', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Castle Estate SUV', 'rate' => 'from £110/hr', 'text' => 'Highland baronial estate vehicle designed for grand gravel driveways and castle grounds.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->block('steps', [
@@ -1190,10 +1190,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Mobile boardroom amenities with fast 5G Wi-Fi and USB-C laptop power.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'VIP Board SUV', 'rate' => 'from £110/hr', 'text' => 'Highland board retreat transportation with all-wheel drive stability and commanding presence.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'VIP Board SUV', 'rate' => 'from £110/hr', 'text' => 'Highland board retreat transportation with all-wheel drive stability and commanding presence.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->amenities(
@@ -1282,10 +1282,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'E-Class, S-Class, V-Class Extra-Long, and Range Rover Autobiography.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->map(
@@ -1372,10 +1372,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Hourly Tariffs',
                     'intro' => 'Minimum 3 hours booking. Full day (8 hours) discounted packages available.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->map(
@@ -1464,10 +1464,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Maintained in immaculate showroom condition with bottled spring water and guest Wi-Fi.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Understated executive saloon for private hotel transfers and dinner departures.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Highland Estate SUV', 'rate' => 'from £110/hr', 'text' => 'Chauffeured estate vehicle suited for Perthshire, Fife, and Highland sporting estates.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Understated executive saloon for private hotel transfers and dinner departures.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Highland Estate SUV', 'rate' => 'from £110/hr', 'text' => 'Chauffeured estate vehicle suited for Perthshire, Fife, and Highland sporting estates.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->block('steps', [
@@ -1564,10 +1564,10 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Sovereign Fleet',
                     'intro' => 'Every vehicle maintained below 36 months of age and inspected before every dispatch.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
                 $this->gallery(
