@@ -7,6 +7,7 @@ namespace App\Domain\Booking\Models;
 use App\Domain\Booking\Enums\BookingSource;
 use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Enums\CancelledBy;
+use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Enums\PaymentMethod;
 use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Catalog\Models\Location;
@@ -168,6 +169,26 @@ class Booking extends Model
     public function changeRequests(): HasMany
     {
         return $this->hasMany(BookingChangeRequest::class)->latest();
+    }
+
+    public function pendingChangeRequestsCount(): int
+    {
+        return $this->changeRequestsCountFor('pending_change_requests_count', ChangeRequestStatus::Pending);
+    }
+
+    public function approvedChangeRequestsCount(): int
+    {
+        return $this->changeRequestsCountFor('approved_change_requests_count', ChangeRequestStatus::Approved);
+    }
+
+    private function changeRequestsCountFor(string $withCountAttribute, ChangeRequestStatus $status): int
+    {
+        $attributes = $this->getAttributes();
+        if (array_key_exists($withCountAttribute, $attributes)) {
+            return (int) $attributes[$withCountAttribute];
+        }
+
+        return $this->changeRequests()->where('status', $status)->count();
     }
 
     /** @return HasMany<Payment, $this> */

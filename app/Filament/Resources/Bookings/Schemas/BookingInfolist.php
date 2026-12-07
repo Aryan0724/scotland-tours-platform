@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Bookings\Schemas;
 
-use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Pricing\Engine\Money;
 use App\Filament\Resources\Customers\CustomerResource;
@@ -43,18 +42,15 @@ final class BookingInfolist
                     ->label('Changes')
                     ->badge()
                     ->state(function (Booking $r): ?string {
-                        $pending = (int) ($r->getAttribute('pending_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Pending)->count());
+                        $pending = $r->pendingChangeRequestsCount();
                         if ($pending > 0) {
                             return "{$pending} pending — review in the Change requests tab below";
                         }
 
-                        $approved = (int) ($r->getAttribute('approved_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Approved)->count());
-
-                        return $approved > 0 ? 'Amended via approved change request' : null;
+                        return $r->approvedChangeRequestsCount() > 0 ? 'Amended via approved change request' : null;
                     })
-                    ->color(fn (Booking $r): string => ((int) ($r->getAttribute('pending_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Pending)->count())) > 0 ? 'warning' : 'info')
-                    ->visible(fn (Booking $r): bool => ((int) ($r->getAttribute('pending_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Pending)->count())) > 0
-                        || ((int) ($r->getAttribute('approved_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Approved)->count())) > 0)
+                    ->color(fn (Booking $r): string => $r->pendingChangeRequestsCount() > 0 ? 'warning' : 'info')
+                    ->visible(fn (Booking $r): bool => $r->pendingChangeRequestsCount() > 0 || $r->approvedChangeRequestsCount() > 0)
                     ->columnSpanFull(),
                 TextEntry::make('customer_notes')->label('Customer notes')->placeholder('None')->columnSpanFull(),
                 TextEntry::make('internal_notes')->label('Internal notes')->placeholder('None')->columnSpanFull(),

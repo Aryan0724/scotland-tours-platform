@@ -64,16 +64,14 @@ final class BookingsTable
                     ->label('Changes')
                     ->badge()
                     ->state(function (Booking $r): ?string {
-                        $pending = (int) ($r->getAttribute('pending_change_requests_count') ?? 0);
+                        $pending = $r->pendingChangeRequestsCount();
                         if ($pending > 0) {
                             return $pending === 1 ? '1 pending' : "{$pending} pending";
                         }
 
-                        $approved = (int) ($r->getAttribute('approved_change_requests_count') ?? 0);
-
-                        return $approved > 0 ? 'Amended' : null;
+                        return $r->approvedChangeRequestsCount() > 0 ? 'Amended' : null;
                     })
-                    ->color(fn (Booking $r): string => ((int) ($r->getAttribute('pending_change_requests_count') ?? 0)) > 0 ? 'warning' : 'info')
+                    ->color(fn (Booking $r): string => $r->pendingChangeRequestsCount() > 0 ? 'warning' : 'info')
                     ->placeholder('-'),
                 TextColumn::make('payment_status')->label('Payment')->badge()->toggleable(),
                 TextColumn::make('total_pence')
