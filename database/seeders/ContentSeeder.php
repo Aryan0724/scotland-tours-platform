@@ -425,7 +425,7 @@ final class ContentSeeder extends Seeder
                 $this->block('booking_panel', ['booking_mode' => 'transfer']),
                 $this->block('fares_table', [
                     'heading' => 'Fixed fares from Edinburgh Airport',
-                    'intro' => 'One price per car, including VAT, tolls and airport pick-up charges. Night fares (11pm to 6am) add 20%.',
+                    'intro' => 'Locked per-car fares including VAT, tolls and airport pick-up charges. Exact vehicle rates are calculated live for your travel time.',
                 ]),
                 $this->block('image_text', [
                     'heading' => 'Where Your Chauffeur Meets You Inside EDI',
@@ -1539,7 +1539,7 @@ final class ContentSeeder extends Seeder
                     'heading' => 'Founded in Edinburgh\'s Historic New Town',
                     'eyebrow' => 'Scottish Heritage',
                     'badge' => 'Stationed in Charlotte Square',
-                    'image' => 'images/editorial/heritage-hq.png',
+                    'image' => 'images/landing/editorial-charlotte-sq.jpg',
                     'scene' => 'city',
                     'image_side' => 'right',
                     'body' => '<p>Scotland Tours was established to provide reliable, fixed-price executive travel and Highland tours across Scotland.</p><p>Stationed in Edinburgh\'s historic New Town, our dispatch operations coordinate airport transfers, golf travel to St Andrews and Gleneagles, castle weddings, and bespoke Highland tours across all Scottish regions.</p>',
@@ -1562,7 +1562,7 @@ final class ContentSeeder extends Seeder
                 $this->block('fleet', [
                     'heading' => 'The Sovereign Fleet Standard',
                     'eyebrow' => 'Sovereign Fleet',
-                    'intro' => 'Every vehicle maintained below 36 months of age and inspected before every dispatch.',
+                    'intro' => 'Every vehicle is regularly serviced, council-inspected, and hand-valeted before dispatch.',
                     'items' => [
                         ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
                         ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
@@ -1666,8 +1666,14 @@ final class ContentSeeder extends Seeder
                     ],
                 ]),
                 $this->credentials(
-                    'Licensed Governance & Underwriting',
-                    'Licensing'
+                    'Dispatch & Customer Support Standards',
+                    'Service Reliability',
+                    [
+                        ['icon' => 'phone', 'label' => 'Direct Edinburgh Controllers', 'desc' => 'Calls and booking changes are handled by our operations team, never automated menus.'],
+                        ['icon' => 'clock', 'label' => 'Live Flight Monitoring', 'desc' => 'Confirmed airline and FBO arrivals are tracked continuously so pick-up times adjust with your flight.'],
+                        ['icon' => 'shield', 'label' => 'Licensed Booking Office', 'desc' => 'Operating under City of Edinburgh private hire booking office and operator licensing rules.'],
+                        ['icon' => 'fare', 'label' => 'Instant VAT Receipts', 'desc' => 'Card bookings receive automatic confirmation PDFs and itemised VAT receipts by email.'],
+                    ]
                 ),
                 $this->partners(
                     'Hotel Concierge Relationships',
@@ -1695,42 +1701,45 @@ final class ContentSeeder extends Seeder
             'Official booking terms, fixed fare guarantees, cancellation rules, and passenger conditions for Scotland Tours.',
             ['show_in_listings' => true],
             [
-                $this->block('rich_text', ['body' => '<h2>Terms and Conditions of Service</h2>
-<p>These terms and conditions govern your booking and use of executive chauffeur, airport transfer, and private tour services provided by <strong>Scotland Tours</strong> ("we", "us", "our"). We operate as a licensed Scottish private hire vehicle operator under local City Council regulations, maintaining full £10M commercial passenger liability underwriting.</p>
+                $this->block('rich_text', ['body' => '<p>These terms and conditions govern your booking and use of private chauffeur, airport transfer, and Highland tour services provided by <strong>Scotland Tours</strong> ("we", "us", "our"). We operate as a licensed Scottish private hire operator under City Council regulations with commercial hire-and-reward passenger cover.</p>
 
 <h3>1. Contract Formation &amp; Bookings</h3>
-<p>A legally binding contract between you and Scotland Tours is formed when we issue a booking reference and confirmation email upon successful online reservation or written quote acceptance. All reservations are subject to vehicle and chauffeur availability. We reserve the right to decline any booking request at our discretion.</p>
+<p>A binding contract between you and Scotland Tours is formed when we issue a booking reference and written confirmation upon completed reservation or accepted quotation. All bookings are subject to vehicle and chauffeur availability.</p>
 
-<h3>2. Guaranteed Fixed Pricing &amp; Surcharges</h3>
-<p>Every journey booked with Scotland Tours is subject to a guaranteed fixed-fare quotation agreed before travel. Quoted fares are inclusive of standard route navigation, VAT (where applicable), motorway tolls, Queensferry Crossing bridge passage, and airport entry barrier fees.</p>
-<p>Fares are calculated based on the specified pickup point, destination, and travel date. Any unscheduled route diversions, unbooked passenger pickups, or additional stops requested en route will be charged at our published extra-stop rate (£10.00 per stop).</p>
-<p>Night transfers operating between 23:00 and 06:00 are subject to a 20% night-rate surcharge, which is transparently itemised prior to payment.</p>
+<h3>2. Fixed-Fare Pricing &amp; Surcharges</h3>
+<p>Every online and quoted transfer is priced as a fixed fare per vehicle before you confirm your booking. Quoted fares cover VAT (where applicable), standard route navigation, motorway tolls, Queensferry Crossing tolls, and scheduled airport pick-up barrier fees.</p>
+<p>Any time-of-day, seasonal, or event surcharges active for your travel window—along with any requested child seats or additional en-route stops—are calculated transparently and itemised in your quote before payment.</p>
 
-<h3>3. Free Airport Waiting Time &amp; Flight Radar Tracking</h3>
-<p>For all commercial airport collections (including Edinburgh EDI and Glasgow GLA), your fare includes <strong>60 minutes of complimentary waiting time</strong> commencing from the aircraft\'s confirmed landing time. We track commercial flights and private FBO charters continuously via flight radar telemetry; if your flight arrives early or is delayed, your chauffeur\'s arrival time adjusts automatically at no additional fee.</p>
-<p>For non-airport transfers (hotels, offices, or private residences), 15 minutes of complimentary waiting time is included from the agreed collection time. Overstay waiting time beyond the complimentary period is billed at £10.00 per 15-minute increment.</p>
+<h3>3. Complimentary Waiting Time &amp; Flight Tracking</h3>
+<p>Commercial airport collections include <strong>60 minutes of complimentary waiting time</strong> from your flight\'s confirmed landing time. We monitor flight arrivals and adjust pick-up staging automatically if your flight lands early or is delayed.</p>
+<p>For non-airport collections (hotels, railway stations, offices, or private addresses), complimentary waiting time is included as stated on your booking (15 minutes for standard city pick-ups, 20 minutes at major rail stations, and 45 minutes at cruise piers). Additional waiting time beyond the complimentary allowance is charged at our published waiting-time rate.</p>
 
-<h3>4. Cancellation &amp; Refund Policy</h3>
-<p>We provide a transparent, customer-first cancellation guarantee:</p>
+<h3>4. Booking Amendments &amp; Price Adjustments</h3>
+<p>You may request time, passenger, luggage, flight number, or note updates through <strong>Manage booking</strong>. Dispatch reviews every request and confirms acceptance by email. Where an approved change increases the fare (such as upgrading to a larger vehicle), we send a secure Stripe payment link for the extra balance only; where an approved change reduces the fare below what you have already paid, we refund the difference to your original card.</p>
+
+<h3>5. Cancellation &amp; Refund Policy</h3>
 <ul>
-    <li><strong>Cancellations made 24 hours or more before scheduled pick-up:</strong> You will receive a <strong>100% full refund</strong> processed immediately to your original payment card.</li>
-    <li><strong>Cancellations made with less than 24 hours\' notice:</strong> Non-refundable, as chauffeur staging and dedicated vehicle allocation will have already commenced.</li>
+    <li><strong>24 hours or more before scheduled pick-up:</strong> Cancelled online for a <strong>100% full refund</strong> to your original payment method.</li>
+    <li><strong>Less than 24 hours before scheduled pick-up:</strong> Non-refundable once vehicle allocation and chauffeur staging are underway.</li>
 </ul>
 
-<h3>5. Vehicle Allocation &amp; Luggage Capacities</h3>
-<p>Passengers must ensure that their chosen vehicle category accommodates all travellers and luggage:</p>
+<h3>6. Vehicle Classes &amp; Luggage Capacity</h3>
+<p>Please select a vehicle category that comfortably fits your party size and luggage:</p>
 <ul>
-    <li><strong>Executive &amp; First Class Saloons (Mercedes-Benz E-Class &amp; S-Class):</strong> Maximum 3 passengers and 2 large suitcases.</li>
-    <li><strong>Executive MPVs (Mercedes-Benz V-Class Extra-Long):</strong> Maximum 7 passengers and 7 large suitcases, or 7 golf travel flight bags.</li>
+    <li><strong>Standard &amp; Executive Saloons:</strong> Up to 3 passengers and 2 large suitcases.</li>
+    <li><strong>Executive MPVs:</strong> Up to 7 passengers and 7 large suitcases (or golf travel bags).</li>
+    <li><strong>Minibus:</strong> Up to 16 passengers and 16 suitcases.</li>
 </ul>
-<p>If excess luggage cannot be safely secured in the vehicle luggage compartment without obstructing passenger vision or comfort, carriage may be refused in accordance with UK road safety regulations.</p>
+<p>For road safety under UK transport rules, luggage must be safely stowed in the boot and not obstruct driver visibility or passenger seating.</p>
 
-<h3>6. Passenger Safety, Conduct &amp; Vehicle Care</h3>
-<p>In accordance with UK transport law, smoking, vaping, and the consumption of open alcoholic beverages in our vehicles is strictly prohibited. Passengers are expected to conduct themselves respectfully. We reserve the right to terminate a journey without refund if a passenger exhibits dangerous or abusive behaviour. Any soiling or vehicle damage requiring professional valeting will incur a cleaning charge of up to £150.</p>
-
-<h3>7. Limitation of Liability &amp; Scots Law</h3>
-<p>While every reasonable precaution and scheduling buffer is maintained, Scotland Tours cannot accept liability for missed flights or appointments caused by severe Highland weather conditions, major road closures, or external traffic incidents beyond our operational control. These terms are governed exclusively by and construed in accordance with the laws of Scotland.</p>']),
-                $this->credentials('Governance & Underwriting', 'Regulatory Compliance'),
+<h3>7. Passenger Conduct &amp; Governing Law</h3>
+<p>Smoking, vaping, and open alcohol are prohibited inside all licensed vehicles under Scottish private hire law. Passengers are responsible for any damage or specialist valeting required due to passenger soiling. While we build generous routing buffers, we cannot accept liability for flights or appointments missed due to severe weather, road closures, or external traffic incidents outside our control. These terms are governed by the laws of Scotland.</p>']),
+                $this->credentials('Contract & Licensing Standards', 'Regulatory Compliance', [
+                    ['icon' => 'shield', 'label' => 'Council Private Hire Licensed', 'desc' => 'Vehicles and drivers operate under Scottish local authority private hire licensing conditions.'],
+                    ['icon' => 'fare', 'label' => 'Locked Upfront Fares', 'desc' => 'All tolls, VAT and terminal entry charges are itemised cleanly prior to payment.'],
+                    ['icon' => 'cal', 'label' => '24-Hour Free Cancellation', 'desc' => 'Cancel at least 24 hours before scheduled pick-up for a full automatic refund.'],
+                    ['icon' => 'check', 'label' => 'Scots Law Jurisdiction', 'desc' => 'Written booking confirmations, itemised VAT receipts and transparent amendment terms.'],
+                ]),
                 $this->contactCards('Legal & Dispatch Support', 'Edinburgh Operations Desk', 'Contact our Edinburgh compliance team for contractual queries.'),
             ]
         );
@@ -1744,44 +1753,38 @@ final class ContentSeeder extends Seeder
             'How Scotland Tours protects, collects, and processes your personal travel data under UK GDPR and the Data Protection Act 2018.',
             ['show_in_listings' => true],
             [
-                $this->block('rich_text', ['body' => '<h2>Privacy Policy &amp; Data Protection</h2>
-<p><strong>Scotland Tours</strong> ("we", "us", "our") is dedicated to protecting the privacy, confidentiality, and security of all clients. This Privacy Policy details how we handle personal data in accordance with the <strong>UK General Data Protection Regulation (UK GDPR)</strong> and the <strong>Data Protection Act 2018</strong>.</p>
+                $this->block('rich_text', ['body' => '<p><strong>Scotland Tours</strong> ("we", "us", "our") is committed to protecting the privacy and security of every passenger, account holder, and corporate partner. This notice explains how we collect, use, and safeguard personal data in compliance with the <strong>UK General Data Protection Regulation (UK GDPR)</strong> and the <strong>Data Protection Act 2018</strong>.</p>
 
-<h3>1. Who We Are (Data Controller)</h3>
-<p>The data controller responsible for your personal information is Scotland Tours, with registered operations at Charlotte Square, Edinburgh, Scotland, EH2 4ET. For any privacy queries or data requests, contact our compliance team at <strong>concierge@scotlandtours.co.uk</strong>.</p>
+<h3>1. Data Controller &amp; Contact</h3>
+<p>The data controller responsible for your personal information is Scotland Tours. For privacy questions, subject access requests, or erasure requests, please reach our compliance desk using the official email and Edinburgh office details listed at the foot of this page.</p>
 
-<h3>2. Information We Collect</h3>
-<p>We collect and process the following information when you book, request a quotation, or manage a reservation:</p>
+<h3>2. Personal Data We Collect</h3>
 <ul>
-    <li><strong>Contact Information:</strong> Full name, email address, and mobile telephone number.</li>
-    <li><strong>Journey Details:</strong> Pick-up address, destination postcode, flight numbers, journey timings, passenger counts, and special itinerary requests.</li>
-    <li><strong>Payment Information:</strong> Cardholder name, billing postcode, and masked transaction tokens. All online payments are handled directly by Stripe (Level 1 PCI-DSS certified). We never store full card numbers or security CVV codes on our servers.</li>
-    <li><strong>Technical Telemetry:</strong> Anonymised browser data, device type, IP address, and cookie consent preferences.</li>
+    <li><strong>Contact Details:</strong> Full name, email address, and mobile telephone number.</li>
+    <li><strong>Journey Records:</strong> Pick-up and drop-off addresses, postcodes, flight numbers, pick-up timestamps, passenger and luggage counts, and driver instructions.</li>
+    <li><strong>Payment Metadata:</strong> Cardholder confirmation references and transaction statuses processed via Stripe (PCI-DSS Level 1). We never see or store full card numbers or CVV security codes.</li>
+    <li><strong>Technical Logs:</strong> IP address, browser session identifiers, and optional analytics consent choices.</li>
 </ul>
 
-<h3>3. Lawful Basis for Processing</h3>
-<p>We process your personal information strictly under the following lawful grounds:</p>
+<h3>3. Lawful Bases for Processing</h3>
 <ul>
-    <li><strong>Contractual Performance:</strong> To calculate fixed fares, assign vetted chauffeurs, track your landing flight, and execute your transport service.</li>
-    <li><strong>Legitimate Interests:</strong> To deliver real-time driver arrival notifications, communicate journey updates, and maintain operational dispatch reliability.</li>
-    <li><strong>Legal Obligation:</strong> To maintain private hire driver and passenger journey records as mandated by Scottish City Council licensing regulations and UK tax requirements.</li>
+    <li><strong>Contract Performance:</strong> To calculate quotes, confirm reservations, dispatch licensed chauffeurs, and track landing flights.</li>
+    <li><strong>Legitimate Interests:</strong> To deliver live trip updates, driver arrival alerts, and dispatch customer support.</li>
+    <li><strong>Legal Obligation:</strong> To keep statutory journey logs and financial records required by Scottish council licensing and HMRC tax rules.</li>
 </ul>
 
-<h3>4. Data Sharing &amp; Third Parties</h3>
-<p>We operate a strict policy: <strong>we never sell, rent, or monetize client personal data</strong>. We share your information solely with trusted entities directly involved in fulfilling your reservation:</p>
-<ul>
-    <li>Your assigned, council-licensed chauffeur (name, phone number, and pickup itinerary only).</li>
-    <li>Stripe UK for encrypted payment authorization and refund processing.</li>
-    <li>Transactional communication providers (email and SMS notification gateways).</li>
-</ul>
+<h3>4. Who We Share Data With</h3>
+<p><strong>We never sell or rent personal data.</strong> Details are shared strictly where required to complete your journey: with your assigned licensed chauffeur (name, phone, and itinerary only), Stripe for encrypted payment and refund processing, and configured email/SMS notification providers.</p>
 
-<h3>5. Data Retention &amp; Security</h3>
-<p>We maintain strict administrative, cryptographic, and operational safeguards to protect your personal information against unauthorised access. Booking records are retained for the statutory period required by private hire licensing regulations and HMRC financial reporting standards (up to 6 years), after which they are securely purged or irreversibly anonymised.</p>
-
-<h3>6. Your Statutory Rights</h3>
-<p>Under UK GDPR, you maintain comprehensive rights regarding your personal data, including the right to request access to your records, rectify inaccurate details, request erasure, or restrict data processing. To exercise any of these statutory rights, please email <strong>concierge@scotlandtours.co.uk</strong>.</p>']),
-                $this->credentials('Data Protection & GDPR', 'Information Commissioner Standards'),
-                $this->contactCards('Data Protection Officer', 'Charlotte Square Office', 'Contact our Edinburgh privacy and compliance desk.'),
+<h3>5. Retention &amp; Your Statutory Rights</h3>
+<p>Statutory booking and invoice records are retained for up to six years to satisfy HMRC and private hire licensing rules, after which personal data is deleted or anonymised. Under UK GDPR you have the right to request a copy of your data, ask us to correct inaccuracies, or request erasure where statutory retention no longer applies.</p>']),
+                $this->credentials('Data Protection & GDPR', 'Information Commissioner Standards', [
+                    ['icon' => 'shield', 'label' => 'UK GDPR & DPA 2018', 'desc' => 'All passenger records are handled under UK data protection law with strict purpose limitation.'],
+                    ['icon' => 'lock', 'label' => 'Stripe PCI-DSS Level 1', 'desc' => 'Card details go directly to Stripe over TLS; full PAN and CVV numbers never touch our servers.'],
+                    ['icon' => 'card', 'label' => 'Zero Data Resale', 'desc' => 'Client contact details and itineraries are never sold, rented, or shared with marketing brokers.'],
+                    ['icon' => 'check', 'label' => 'Access & Erasure Rights', 'desc' => 'Request a copy, correction, or deletion of your customer record directly through our compliance desk.'],
+                ]),
+                $this->contactCards('Data Protection Desk', 'Edinburgh Office', 'Contact our compliance desk for UK GDPR access or erasure requests.'),
             ]
         );
 
@@ -1794,33 +1797,30 @@ final class ContentSeeder extends Seeder
             'Information regarding cookies, local storage tokens, and privacy controls on the Scotland Tours booking platform.',
             ['show_in_listings' => true],
             [
-                $this->block('rich_text', ['body' => '<h2>Cookie &amp; Browser Storage Policy</h2>
-<p>This Cookie Policy explains how <strong>Scotland Tours</strong> uses browser cookies and local storage technologies on our website to ensure a secure, fast, and seamless booking experience.</p>
+                $this->block('rich_text', ['body' => '<p>This policy explains how <strong>Scotland Tours</strong> uses browser cookies and browser storage to keep sign-in sessions secure and preserve your booking details across steps.</p>
 
-<h3>1. What Are Cookies and Local Storage?</h3>
-<p>Cookies and browser local storage entries are small text data elements saved to your smartphone, tablet, or computer when you access web pages. They enable the platform to remember your journey specifications as you navigate between vehicle selection and checkout.</p>
-
-<h3>2. Essential Storage (Strictly Necessary)</h3>
-<p>These technical storage elements are required for core website security, route calculations, and checkout functions. They cannot be deactivated:</p>
+<h3>1. Strictly Necessary Cookies &amp; Session Storage</h3>
+<p>These essential items are required for security, multi-step booking, and guest booking management, and cannot be disabled:</p>
 <ul>
-    <li><strong>Session cookie &amp; XSRF-TOKEN:</strong> Essential security and session cookies required for account sign-in and Cross-Site Request Forgery protection on forms.</li>
-    <li><strong>st:draft (Session Storage):</strong> Preserves your pickup point, destination, date, and passenger counts between the quick-quote bar and checkout.</li>
-    <li><strong>st:catalogue (Session Storage):</strong> Caches vehicle classes, airport locations, and extras briefly (5 minutes) so search suggestions respond immediately.</li>
-    <li><strong>st:manage:* (Session Storage):</strong> Stores temporary access tokens so guests can view or manage a newly placed booking immediately.</li>
-    <li><strong>st:tracking (Session Storage):</strong> Records campaign referral parameters (such as UTM or ad click identifiers) associated with a booking or enquiry.</li>
-    <li><strong>st:consent (Local Storage):</strong> Records your privacy choice regarding optional analytics so the cookie banner is not repeatedly displayed.</li>
+    <li><strong>Session &amp; XSRF-TOKEN cookies:</strong> Maintain your authenticated session and protect every form submission against Cross-Site Request Forgery.</li>
+    <li><strong>st:draft (Session Storage):</strong> Keeps your chosen pick-up, destination, date, and passenger count while you move between quote and checkout.</li>
+    <li><strong>st:catalogue (Session Storage):</strong> Caches public vehicle classes and terminal lists briefly (5 minutes) so address and airport selectors respond rapidly.</li>
+    <li><strong>st:manage:* (Session Storage):</strong> Stores temporary manage-booking tokens after reference lookup so you can view or amend your reservation.</li>
+    <li><strong>st:tracking (Session Storage):</strong> Captures referral UTM parameters during your visit if you submit a booking or enquiry.</li>
+    <li><strong>st:consent (Local Storage):</strong> Remembers your analytics consent choice so the cookie notice is not shown on every page load.</li>
 </ul>
 
-<h3>3. Optional Analytics &amp; Performance</h3>
-<p>With your explicit consent, we may utilize privacy-focused analytics (such as Google Analytics) to assess aggregate website traffic, popular Scottish airport routes, and device screen resolutions. These cookies never track sensitive financial data, full names, or travel itineraries. Analytical scripts are activated only after you select "Accept" on our cookie consent banner.</p>
+<h3>2. Optional Analytics</h3>
+<p>Only when you choose <strong>Accept</strong> on our cookie banner do we load optional analytics scripts to understand general route demand and site performance. No card details or personal itineraries are shared with analytics tools.</p>
 
-<h3>4. Controlling and Managing Your Preferences</h3>
-<p>You maintain complete control over your cookie preferences at all times:</p>
-<ul>
-    <li>Click the <strong>Cookie settings</strong> button situated in the footer of any page to modify or withdraw your analytics consent instantly.</li>
-    <li>You may also configure your browser settings to decline or clear cookies. Please note that disabling essential cookies may impact your ability to complete online reservations.</li>
-</ul>']),
-                $this->credentials('Privacy Transparency', 'Consent Framework'),
+<h3>3. Managing Your Preferences</h3>
+<p>You can update or withdraw optional consent at any time using the <strong>Cookie settings</strong> control in the website footer, or clear site cookies through your browser settings.</p>']),
+                $this->credentials('Privacy Transparency', 'Consent Framework', [
+                    ['icon' => 'lock', 'label' => 'Essential Security First', 'desc' => 'Core session and CSRF cookies protect every sign-in, quote lookup, and checkout request.'],
+                    ['icon' => 'sliders', 'label' => 'Opt-In Analytics Only', 'desc' => 'Optional analytics scripts stay inactive unless you explicitly accept them in the banner.'],
+                    ['icon' => 'shield', 'label' => 'No Third-Party Ad Brokers', 'desc' => 'Browser storage is never used to sell passenger profiles or cross-site ad audiences.'],
+                    ['icon' => 'check', 'label' => 'Instant Footer Controls', 'desc' => 'Change or withdraw your analytics consent at any moment from the website footer.'],
+                ]),
                 $this->contactCards('Cookie Preference Inquiries', 'Edinburgh Operations Desk', 'Questions regarding website cookies or tracking preferences.'),
             ]
         );
