@@ -127,3 +127,21 @@ it('renders the receipt, booking confirmation and quotation as PDFs', function (
     $mail = (new QuotationNotification($quotation))->toMail(Notification::route('mail', 'ailsa@example.com'));
     expect($mail->rawAttachments)->toHaveCount(1);
 });
+
+it('downloads the booking confirmation PDF over HTTP for authorised staff only', function (): void {
+    $booking = receiptBooking();
+
+    $this->get(route('admin.bookings.confirmation-pdf', $booking))
+        ->assertRedirect();
+
+    $this->actingAs(staff(Role::Customer), 'web')
+        ->get(route('admin.bookings.confirmation-pdf', $booking))
+        ->assertForbidden();
+
+    $response = $this->actingAs(staff(Role::OperationsManager), 'web')
+        ->get(route('admin.bookings.confirmation-pdf', $booking))
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/pdf');
+
+    expect(substr((string) $response->getContent(), 0, 4))->toBe('%PDF');
+});

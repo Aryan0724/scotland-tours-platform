@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Domain\Booking\Models\Booking;
+use App\Domain\Documents\Support\DocumentPdf;
 use App\Http\Controllers\Site\AccountController;
 use App\Http\Controllers\Site\SeoController;
 use App\Http\Controllers\Site\SiteController;
 use Dedoc\Scramble\Http\Middleware\RestrictedDocsAccess;
+use Filament\Http\Middleware\Authenticate as FilamentAuthenticate;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -40,6 +44,18 @@ Route::name('site.')->group(function (): void {
         Route::post('account/logout', [AccountController::class, 'logout'])->name('logout');
     });
 });
+
+Route::middleware(['auth', FilamentAuthenticate::class])
+    ->get('admin/bookings/{booking}/confirmation-pdf', function (Booking $booking, DocumentPdf $pdf): Response {
+        abort_unless(auth()->user()?->can('view', $booking) ?? false, 403);
+        abort_if($booking->isReturnLeg(), 404);
+
+        return response($pdf->render($pdf->confirmation($booking)), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="Booking '.$booking->reference.'.pdf"',
+        ]);
+    })
+    ->name('admin.bookings.confirmation-pdf');
 
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');

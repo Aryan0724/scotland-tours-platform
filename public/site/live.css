@@ -7062,6 +7062,15 @@ body {
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid #DCE5DF;
+    background: #FFFFFF;
+}
+
+[data-manage] .field select {
+    height: 46px;
+    padding: 0 12px;
+    font: inherit;
 }
 
 @media (max-width: 760px) {

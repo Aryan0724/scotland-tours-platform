@@ -19,6 +19,7 @@ use App\Domain\Messaging\Notifications\TemplatedNotification;
 use App\Domain\Payments\Actions\SendPaymentLink;
 use App\Domain\Pricing\Engine\Money;
 use App\Models\User;
+use App\Settings\IntegrationSettings;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -287,6 +288,18 @@ final class BookingActions
                     : NotificationFacade::route('mail', $to)->notify($notification);
 
                 activity('booking')->performedOn($record)->causedBy(self::user())->withProperties(['to' => $to])->log("Resent: {$data['template']}");
+
+                $provider = app(IntegrationSettings::class)->mail_provider;
+                if ($provider === 'log') {
+                    Notification::make()->warning()
+                        ->title("Email written to log only (not sent to {$to})")
+                        ->body('Configure SMTP, Postmark or Mailgun under Settings → Email and SMS providers to send live emails.')
+                        ->persistent()
+                        ->send();
+
+                    return;
+                }
+
                 Notification::make()->success()->title("Email sent to {$to}")->send();
             });
     }

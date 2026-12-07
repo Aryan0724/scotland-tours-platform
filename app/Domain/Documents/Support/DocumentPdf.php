@@ -88,7 +88,7 @@ final readonly class DocumentPdf
             'meta' => [
                 'Booking reference' => $booking->reference,
                 'Booked on' => $this->date($booking->created_at),
-                'Payment' => $booking->payment_method->getLabel(),
+                'Payment' => $booking->payment_method?->getLabel() ?? 'Pending',
             ],
             'intro' => $this->documents->confirmation_intro,
             'footer' => $this->documents->confirmation_footer,
@@ -321,13 +321,19 @@ final readonly class DocumentPdf
 
     private function logo(): ?string
     {
-        $path = $this->documents->logo_path;
+        $path = filled($this->documents->logo_path)
+            ? $this->documents->logo_path
+            : $this->business->logo_path;
+
         if (blank($path) || ! Storage::disk('public')->exists($path)) {
             return null;
         }
 
         $bytes = Storage::disk('public')->get($path);
-        $mime = (new \finfo(FILEINFO_MIME_TYPE))->buffer((string) $bytes) ?: 'image/png';
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->buffer((string) $bytes) ?: '';
+        if (! in_array($mime, ['image/png', 'image/jpeg', 'image/gif'], true)) {
+            return null;
+        }
 
         return "data:{$mime};base64,".base64_encode((string) $bytes);
     }

@@ -27,7 +27,7 @@ final class DocumentActions
         return self::make('confirmationPdf', 'Confirmation PDF')
             ->authorize(fn (Booking $record): bool => auth()->user()->can('view', $record))
             ->visible(fn (Booking $record): bool => ! $record->isReturnLeg())
-            ->action(fn (Booking $record): StreamedResponse => self::download(app(DocumentPdf::class)->confirmation($record), "Booking {$record->reference}.pdf"));
+            ->url(fn (Booking $record): string => route('admin.bookings.confirmation-pdf', $record), shouldOpenInNewTab: true);
     }
 
     public static function quotation(): Action

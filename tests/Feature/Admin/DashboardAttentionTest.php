@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Domain\Booking\Enums\BookingSource;
 use App\Domain\Booking\Enums\BookingStatus;
+use App\Domain\Booking\Enums\PaymentMethod;
 use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
@@ -60,6 +62,9 @@ it('confirms a pending booking from ViewBooking without strict missing-attribute
         'luggage' => 2,
         'status' => BookingStatus::Pending,
         'payment_status' => PaymentStatus::Unpaid,
+        'payment_method' => PaymentMethod::Card,
+        'source' => BookingSource::Website,
+        'quote_snapshot' => ['lines' => [], 'total_pence' => 3500],
         'quoted_total_pence' => 3500,
         'total_pence' => 3500,
     ]);

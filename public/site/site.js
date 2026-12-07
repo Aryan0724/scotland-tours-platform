@@ -717,14 +717,29 @@
         (b.can_cancel ? '<h2 class="h3">Cancel</h2><p class="small muted" data-cancel-info>Checking your refund…</p><button class="btn ghost" type="button" data-cancel><span class="label">Cancel this booking</span></button><p class="notice err" data-cancel-err hidden></p>' : '<p class="muted">This booking can no longer be changed online. Please call us.</p>') +
         '</aside></div>';
       if (b.can_cancel) cancelPreview();
-      var cf = $('[data-change]', out); if (cf) cf.addEventListener('submit', submitChange);
+      var cf = $('[data-change]', out); if (cf) {
+        cf.addEventListener('submit', submitChange);
+        var vsel = cf.elements.vehicle_type_id;
+        if (vsel) {
+          loadCatalogue().then(function (cat) {
+            if (!cat || !cat.vehicle_types) return;
+            var curId = b.vehicle_type ? b.vehicle_type.id : null;
+            vsel.innerHTML = cat.vehicle_types.map(function (v) {
+              return '<option value="' + v.id + '"' + (v.id === curId ? ' selected' : '') + '>' +
+                esc(v.name) + ' (up to ' + v.passengers + ' pax, ' + v.luggage + ' cases)</option>';
+            }).join('');
+          }).catch(function () {});
+        }
+      }
       var cb = $('[data-cancel]', out); if (cb) cb.addEventListener('click', doCancel);
     }
 
     function changeForm(b) {
+      var curVeh = b.vehicle_type ? '<option value="' + b.vehicle_type.id + '" selected>' + esc(b.vehicle_type.name) + '</option>' : '';
       return '<form class="card card-pad stack" data-change novalidate><h2 class="h3">Change something</h2>' +
-        '<p class="small muted">We will confirm by email. If the price changes we will tell you first.</p><div class="grid2">' +
+        '<p class="small muted">We will confirm by email. Fares are fixed per vehicle; upgrading your car or changing into a surcharge window updates the price for approval.</p><div class="grid2">' +
         '<div class="field"><label>New pick-up time</label><input type="datetime-local" name="pickup_at" value="' + ukLocal(b.pickup_at) + '"></div>' +
+        '<div class="field"><label>Vehicle class</label><select name="vehicle_type_id">' + curVeh + '</select></div>' +
         '<div class="field"><label>Passengers</label><input type="number" name="passengers" min="1" max="16" value="' + b.passengers + '"></div>' +
         '<div class="field"><label>Large cases</label><input type="number" name="luggage" min="0" max="16" value="' + b.luggage + '"></div>' +
         '<div class="field"><label>Flight number</label><input name="flight_number" value="' + esc(b.flight_number || '') + '"></div></div>' +
@@ -737,6 +752,10 @@
       ev.preventDefault();
       var f = ev.target, body = {}, b = current;
       var at = toIso(f.elements.pickup_at.value); if (at && at !== ukLocal(b.pickup_at)) body.pickup_at = at;
+      if (f.elements.vehicle_type_id) {
+        var vt = Number(f.elements.vehicle_type_id.value);
+        if (vt && (!b.vehicle_type || vt !== b.vehicle_type.id)) body.vehicle_type_id = vt;
+      }
       if (Number(f.elements.passengers.value) !== b.passengers) body.passengers = Number(f.elements.passengers.value);
       if (Number(f.elements.luggage.value) !== b.luggage) body.luggage = Number(f.elements.luggage.value);
       if ((f.elements.flight_number.value || '') !== (b.flight_number || '')) body.flight_number = f.elements.flight_number.value || null;
@@ -745,7 +764,16 @@
       if (!Object.keys(body).length) { show(e1, 'Nothing has changed yet.'); return; }
       var btn = $('button[type=submit]', f); busy(btn, true, 'Sending…');
       api('POST', '/bookings/' + encodeURIComponent(b.reference) + '/change-requests', body, hdr())
-        .then(function (d) { show(ok, d.message + (d.new_total ? ' New price: ' + d.new_total.formatted + '.' : '')); })
+        .then(function (d) {
+          var note = d.message;
+          if (d.new_total) {
+            var diff = d.new_total.pence - (b.total ? b.total.pence : 0);
+            if (diff > 0) note += ' New price: ' + d.new_total.formatted + ' (+£' + (diff / 100).toFixed(2) + ' once approved).';
+            else if (diff < 0) note += ' New price: ' + d.new_total.formatted + ' (-£' + (Math.abs(diff) / 100).toFixed(2) + ' refund once approved).';
+            else note += ' Price remains ' + d.new_total.formatted + '.';
+          }
+          show(ok, note);
+        })
         .catch(function (e) { show(e1, e.message); }).then(function () { busy(btn, false); });
     }
 
