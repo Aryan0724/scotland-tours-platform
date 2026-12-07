@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Bookings\Schemas;
 
+use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Pricing\Engine\Money;
 use App\Filament\Resources\Customers\CustomerResource;
@@ -38,6 +39,23 @@ final class BookingInfolist
                     ->state(fn (Booking $r): ?string => $r->returnLeg ? "{$r->returnLeg->reference} on ".$r->returnLeg->pickup_at->format('D j M, H:i') : ($r->outward ? "Return leg of {$r->outward->reference}" : null))
                     ->placeholder('One way'),
                 TextEntry::make('flags')->badge()->placeholder('None')->columnSpanFull(),
+                TextEntry::make('changes_notice')
+                    ->label('Changes')
+                    ->badge()
+                    ->state(function (Booking $r): ?string {
+                        $pending = (int) ($r->getAttribute('pending_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Pending)->count());
+                        if ($pending > 0) {
+                            return "{$pending} pending — review in the Change requests tab below";
+                        }
+
+                        $approved = (int) ($r->getAttribute('approved_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Approved)->count());
+
+                        return $approved > 0 ? 'Amended via approved change request' : null;
+                    })
+                    ->color(fn (Booking $r): string => ((int) ($r->getAttribute('pending_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Pending)->count())) > 0 ? 'warning' : 'info')
+                    ->visible(fn (Booking $r): bool => ((int) ($r->getAttribute('pending_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Pending)->count())) > 0
+                        || ((int) ($r->getAttribute('approved_change_requests_count') ?? $r->changeRequests()->where('status', ChangeRequestStatus::Approved)->count())) > 0)
+                    ->columnSpanFull(),
                 TextEntry::make('customer_notes')->label('Customer notes')->placeholder('None')->columnSpanFull(),
                 TextEntry::make('internal_notes')->label('Internal notes')->placeholder('None')->columnSpanFull(),
             ]),
@@ -76,6 +94,12 @@ final class BookingInfolist
                         ->visible(fn (Booking $r): bool => $r->fare_override_reason !== null)
                         ->state(fn (Booking $r): string => 'Quoted '.Money::pence($r->quoted_total_pence)->format().'. Reason: '.$r->fare_override_reason),
                     TextEntry::make('paid_pence')->label('Paid')->money('GBP', divideBy: 100),
+                    TextEntry::make('balance_due')
+                        ->label('Balance due')
+                        ->state(fn (Booking $r): string => Money::pence($r->balancePence())->format())
+                        ->color('danger')
+                        ->weight('bold')
+                        ->visible(fn (Booking $r): bool => $r->balancePence() > 0),
                     TextEntry::make('refunded_pence')->label('Refunded')->money('GBP', divideBy: 100)->visible(fn (Booking $r): bool => $r->refunded_pence > 0),
                     TextEntry::make('tax_pence')->label('Includes VAT')->money('GBP', divideBy: 100),
                 ]),

@@ -9,6 +9,7 @@ use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Models\Booking;
+use App\Domain\Pricing\Engine\Money;
 use App\Filament\Resources\Bookings\BookingActions;
 use App\Support\Auth\Permission;
 use Filament\Actions\ActionGroup;
@@ -59,16 +60,26 @@ final class BookingsTable
                     ->placeholder('Needs a driver')
                     ->color(fn (Booking $r): ?string => $r->driver_id === null && $r->status === BookingStatus::Confirmed ? 'danger' : null),
                 TextColumn::make('status')->badge()->sortable(),
-                TextColumn::make('pending_change_requests_count')
+                TextColumn::make('changes_state')
                     ->label('Changes')
                     ->badge()
-                    ->color('warning')
-                    ->formatStateUsing(fn (?int $state): ?string => ($state ?? 0) > 0 ? ($state === 1 ? '1 pending' : "{$state} pending") : null)
+                    ->state(function (Booking $r): ?string {
+                        $pending = (int) ($r->getAttribute('pending_change_requests_count') ?? 0);
+                        if ($pending > 0) {
+                            return $pending === 1 ? '1 pending' : "{$pending} pending";
+                        }
+
+                        $approved = (int) ($r->getAttribute('approved_change_requests_count') ?? 0);
+
+                        return $approved > 0 ? 'Amended' : null;
+                    })
+                    ->color(fn (Booking $r): string => ((int) ($r->getAttribute('pending_change_requests_count') ?? 0)) > 0 ? 'warning' : 'info')
                     ->placeholder('-'),
                 TextColumn::make('payment_status')->label('Payment')->badge()->toggleable(),
                 TextColumn::make('total_pence')
                     ->label('Fare')
                     ->money('GBP', divideBy: 100)
+                    ->description(fn (Booking $r): ?string => $r->balancePence() > 0 && $r->paid_pence > 0 ? 'Due: '.Money::pence($r->balancePence())->format() : null)
                     ->alignEnd()
                     ->sortable(),
                 TextColumn::make('source')->badge()->toggleable(isToggledHiddenByDefault: true),

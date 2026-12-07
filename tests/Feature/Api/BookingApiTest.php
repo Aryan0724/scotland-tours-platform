@@ -2,12 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Domain\Booking\Actions\ReviewChangeRequest;
 use App\Domain\Booking\Enums\BookingStatus;
+use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\VehicleType;
 use App\Domain\Customer\Models\Customer;
 use App\Domain\Messaging\Notifications\StaffAlert;
+use App\Domain\Payments\Actions\RecordPayment;
+use App\Domain\Payments\Actions\SendPaymentLink;
 use App\Domain\Payments\Contracts\PaymentGateway;
 use App\Models\User;
 use App\Support\Api\ManageToken;
@@ -155,4 +159,38 @@ it('lets a sanctum-authenticated customer create and manage bookings without X-M
     $this->withToken($token)->getJson("/api/v1/bookings/{$reference}")->assertOk();
     $this->withToken($token)->postJson("/api/v1/bookings/{$reference}/cancel")->assertOk();
     expect(Booking::query()->where('reference', $reference)->value('status'))->toBe(BookingStatus::Cancelled);
+});
+
+it('updates payment status to unpaid and collects only the extra difference when a paid booking increases in fare', function (): void {
+    $manager = staff(Role::OperationsManager);
+    $this->postJson('/api/v1/bookings', bookingPayload())->assertCreated();
+    $booking = Booking::query()->firstOrFail();
+
+    app(RecordPayment::class)->handle($booking, 'pi_initial', 3500, 'card');
+    expect($booking->refresh()->payment_status)->toBe(PaymentStatus::Paid)
+        ->and($booking->balancePence())->toBe(0);
+
+    $this->postJson("/api/v1/bookings/{$booking->reference}/change-requests", [
+        'vehicle_type_id' => VehicleType::query()->where('code', 'executive')->value('id'),
+    ], ['X-Manage-Token' => ManageToken::for($booking)])
+        ->assertStatus(202)
+        ->assertJsonPath('new_total.pence', 7800);
+
+    $changeRequest = $booking->changeRequests()->firstOrFail();
+    app(ReviewChangeRequest::class)->approve($changeRequest, $manager);
+
+    $booking->refresh();
+    expect($booking->total_pence)->toBe(7800)
+        ->and($booking->paid_pence)->toBe(3500)
+        ->and($booking->balancePence())->toBe(4300)
+        ->and($booking->payment_status)->toBe(PaymentStatus::Unpaid);
+
+    app(SendPaymentLink::class)->handle($booking, $manager);
+    expect($booking->refresh()->payment_status)->toBe(PaymentStatus::LinkSent)
+        ->and($booking->payments()->latest('id')->value('amount_pence'))->toBe(4300);
+
+    app(RecordPayment::class)->handle($booking, 'pi_extra', 4300, 'payment_link');
+    expect($booking->refresh()->paid_pence)->toBe(7800)
+        ->and($booking->balancePence())->toBe(0)
+        ->and($booking->payment_status)->toBe(PaymentStatus::Paid);
 });

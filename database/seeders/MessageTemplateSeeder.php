@@ -29,8 +29,8 @@ final class MessageTemplateSeeder extends Seeder
         ],
         'payment_link' => [
             'Complete your booking {{reference}}',
-            "Hello {{customer_name}},\n\nThank you for booking with {{business_name}}. Please pay {{total}} using the secure link below to confirm your trip on {{pickup_at}}.",
-            '{{business_name}}: pay {{total}} to confirm booking {{reference}}: {{payment_url}}',
+            "Hello {{customer_name}},\n\nThank you for booking with {{business_name}}. Please pay {{balance}} using the secure link below for your trip on {{pickup_at}}.",
+            '{{business_name}}: pay {{balance}} for booking {{reference}}: {{payment_url}}',
         ],
         'trip_reminder' => [
             'Your trip tomorrow: {{reference}}',
@@ -45,8 +45,8 @@ final class MessageTemplateSeeder extends Seeder
         'driver_on_the_way' => [null, null, '{{business_name}}: {{driver_name}} is on the way in a {{vehicle_description}} ({{vehicle_plate}}).'],
         'driver_arrived' => [null, null, '{{business_name}}: {{driver_name}} has arrived at {{pickup}}. Phone {{driver_phone}}'],
         'booking_changed' => [
-            'Booking updated: {{reference}}',
-            "Hello {{customer_name}},\n\nYour booking has been updated.\n\n{{pickup_at}}\nFrom: {{pickup}}\nTo: {{dropoff}}\nTotal: {{total}}",
+            'Change request accepted: {{reference}}',
+            "Hello {{customer_name}},\n\nYour booking change request has been accepted and your trip details are updated:\n\n{{pickup_at}}\nFrom: {{pickup}}\nTo: {{dropoff}}\nTotal: {{total}}\nBalance due: {{balance}}",
             null,
         ],
         'booking_cancelled' => [

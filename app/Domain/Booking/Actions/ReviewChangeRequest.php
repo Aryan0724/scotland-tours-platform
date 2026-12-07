@@ -6,6 +6,7 @@ namespace App\Domain\Booking\Actions;
 
 use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Enums\ChangeRequestStatus;
+use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Events\BookingChanged;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
 use App\Domain\Booking\Models\BookingChangeRequest;
@@ -58,6 +59,12 @@ final readonly class ReviewChangeRequest
                     'total_pence' => $request->new_total_pence,
                     'tax_pence' => (int) ($request->new_quote_snapshot['tax_pence'] ?? 0),
                 ]);
+
+                if ($booking->balancePence() > 0 && in_array($booking->payment_status, [PaymentStatus::Paid, PaymentStatus::LinkSent, PaymentStatus::PartiallyRefunded], true)) {
+                    $booking->forceFill(['payment_status' => PaymentStatus::Unpaid]);
+                } elseif ($booking->balancePence() === 0 && $booking->paid_pence > 0 && $booking->payment_status === PaymentStatus::Unpaid) {
+                    $booking->forceFill(['payment_status' => PaymentStatus::Paid]);
+                }
             }
 
             $driverChangedTrip = $booking->driver_id !== null && $booking->isDirty(['pickup_at', 'pickup_address', 'dropoff_address', 'passengers', 'vehicle_type_id']);

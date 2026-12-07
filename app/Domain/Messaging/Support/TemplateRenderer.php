@@ -18,7 +18,7 @@ final readonly class TemplateRenderer
 {
     public const PLACEHOLDERS = [
         'customer_name', 'reference', 'pickup_at', 'pickup_date', 'pickup_time', 'pickup', 'dropoff', 'vehicle',
-        'passengers', 'flight', 'total', 'refund_amount', 'driver_name', 'driver_phone', 'vehicle_description',
+        'passengers', 'flight', 'total', 'balance', 'refund_amount', 'driver_name', 'driver_phone', 'vehicle_description',
         'vehicle_plate', 'manage_url', 'payment_url', 'review_url', 'business_name', 'business_phone', 'free_waiting_minutes',
         'document', 'expires_on', 'chat_from', 'ticket_reference', 'ticket_title', 'ticket_reply',
     ];
@@ -57,6 +57,7 @@ final readonly class TemplateRenderer
                 'passengers' => $subject->passengers,
                 'flight' => $subject->flight_number,
                 'total' => Money::pence($subject->total_pence)->format(),
+                'balance' => Money::pence($subject->balancePence())->format(),
                 'driver_name' => $subject->driver?->first_name,
                 'driver_phone' => $subject->driver?->phone,
                 'vehicle_description' => $subject->vehicle ? trim("{$subject->vehicle->colour} {$subject->vehicle->make} {$subject->vehicle->model}") : null,

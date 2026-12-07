@@ -83,6 +83,7 @@ class BookingResource extends Resource
             ->with(['customer', 'driver', 'vehicleType', 'partner'])
             ->withCount([
                 'changeRequests as pending_change_requests_count' => fn (Builder $query) => $query->where('status', ChangeRequestStatus::Pending),
+                'changeRequests as approved_change_requests_count' => fn (Builder $query) => $query->where('status', ChangeRequestStatus::Approved),
             ]);
     }
 
