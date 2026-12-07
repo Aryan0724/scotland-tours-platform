@@ -11,7 +11,7 @@
             @foreach ($items as $item)
                 <article class="fleet-card">
                     <div class="fleet-img-wrap">
-                        <x-site.frame :image="$item['image'] ?? null" :scene="$item['scene'] ?? 'car1'" :caption="$item['caption'] ?? null" :tag="$item['tag'] ?? null" :alt="$item['title'] ?? ''" class="fleet-frame" />
+                        <x-site.frame :image="$item['image'] ?? null" :scene="$item['scene'] ?? 'car1'" :caption="$item['caption'] ?? null" :alt="$item['title'] ?? ''" class="fleet-frame" />
                         @if (filled($item['tag'] ?? null))
                             <span class="fleet-category-badge">{{ $item['tag'] }}</span>
                         @endif

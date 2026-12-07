@@ -1,17 +1,17 @@
 @props([
-    'heading' => 'Pre-Journey Dispatch Protocol',
-    'eyebrow' => 'Operational Telemetry',
-    'subtitle' => 'Every transfer begins three hours before engine ignition with forensic dispatch preparation.',
+    'heading' => 'How Your Journey Is Prepared',
+    'eyebrow' => 'Behind Every Pickup',
+    'subtitle' => 'Our dispatch desk begins preparing each transfer hours before your chauffeur arrives at your door or terminal.',
     'steps' => [],
 ])
 
 @php
     if (empty($steps)) {
         $steps = [
-            ['time' => 'T-180 Min', 'title' => '40-Point Valet & Mechanical Check', 'desc' => 'Vehicle undergoes hand-wash, interior steam sterilisation, Nappa leather conditioning, and chilled spring water stocking.'],
-            ['time' => 'T-90 Min', 'title' => 'Live ATC & Trunk Road Telemetry', 'desc' => 'Dispatch cross-references your flight tail or airline code with Traffic Scotland sensors across the M8, A9, and Queensferry Crossing.'],
-            ['time' => 'T-30 Min', 'title' => 'On-Station Arrivals Positioning', 'desc' => 'Your chauffeur arrives inside the designated terminal bay or concierge porte-cochère thirty minutes ahead of schedule.'],
-            ['time' => 'Touchdown', 'title' => 'Digital Nameboard & Porterage', 'desc' => 'Greeting inside arrivals hall, direct luggage handling to boot, and smooth departure at fixed agreed tariff.'],
+            ['time' => 'T-180 Min', 'title' => 'Full Valet & Cabin Check', 'desc' => 'Your car is hand-washed, cabin leather refreshed, child seats fitted if requested, and chilled Deeside water stocked.'],
+            ['time' => 'T-90 Min', 'title' => 'Flight & Route Monitoring', 'desc' => 'Dispatch checks live flight telemetry alongside Traffic Scotland road sensors across the M8, A9 and Forth crossings.'],
+            ['time' => 'T-30 Min', 'title' => 'Early Terminal Positioning', 'desc' => 'Your chauffeur arrives at the terminal bay or hotel entrance well ahead of your scheduled pickup time.'],
+            ['time' => 'Touchdown', 'title' => 'Arrivals Meet & Luggage Escort', 'desc' => 'A warm greeting inside arrivals with a clear nameboard, luggage assistance and a smooth departure at your locked fare.'],
         ];
     }
 @endphp

@@ -1,7 +1,7 @@
 @aware(['page'])
 @props(['heading' => '', 'text' => null, 'image' => null, 'scene' => 'hero', 'caption' => null, 'show_booking' => true, 'booking_mode' => 'transfer'])
 @php
-    $heroImage = $image ?: 'images/editorial/highlands-autumn.png';
+    $heroImage = $image ?: 'images/landing/hero-glencoe.jpg';
     $isHome = ($page?->layout === 'home' || $page?->slug === '/' || $page?->slug === '' || blank($page));
 @endphp
 <section class="hero sovereign-hero" aria-label="Introduction">
@@ -15,7 +15,7 @@
                 <span class="badge-icon-box">
                     <svg class="badge-svg" width="13" height="13" aria-hidden="true"><use href="#i-shield"/></svg>
                 </span>
-                <span class="badge-txt">Scottish Govt Licensed Chauffeurs</span>
+                <span class="badge-txt">Council-Licensed Scottish Chauffeurs</span>
             </div>
             <h1>{{ $heading }}</h1>
             @if ($text)<p class="hero-desc">{{ $text }}</p>@endif
@@ -33,20 +33,20 @@
     {{-- Marquee Credentials Ticker --}}
     <div class="marquee-ribbon" aria-hidden="true">
         <div class="marquee-track">
-            <span>LICENSED SCOTTISH PHV</span> <span class="sep">★</span>
-            <span>LIVE FLIGHT RADAR DISPATCH</span> <span class="sep">★</span>
-            <span>FIXED VAT-INCLUSIVE PRICING</span> <span class="sep">★</span>
-            <span>GLENEAGLES &amp; ST ANDREWS TRANSFERS</span> <span class="sep">★</span>
-            <span>SIGNATURE FBO PRIVATE AVIATION</span> <span class="sep">★</span>
-            <span>ROSPA ADVANCED CHAUFFEURS</span> <span class="sep">★</span>
-            <span>EDINBURGH &amp; GLASGOW VIP FLEET</span> <span class="sep">★</span>
-            <span>LICENSED SCOTTISH PHV</span> <span class="sep">★</span>
-            <span>LIVE FLIGHT RADAR DISPATCH</span> <span class="sep">★</span>
-            <span>FIXED VAT-INCLUSIVE PRICING</span> <span class="sep">★</span>
-            <span>GLENEAGLES &amp; ST ANDREWS TRANSFERS</span> <span class="sep">★</span>
-            <span>SIGNATURE FBO PRIVATE AVIATION</span> <span class="sep">★</span>
-            <span>ROSPA ADVANCED CHAUFFEURS</span> <span class="sep">★</span>
-            <span>EDINBURGH &amp; GLASGOW VIP FLEET</span> <span class="sep">★</span>
+            <span>COUNCIL-LICENSED CHAUFFEURS</span> <span class="sep">★</span>
+            <span>LIVE FLIGHT TRACKING</span> <span class="sep">★</span>
+            <span>FIXED VAT-INCLUSIVE FARES</span> <span class="sep">★</span>
+            <span>EDINBURGH &amp; GLASGOW AIRPORTS</span> <span class="sep">★</span>
+            <span>ST ANDREWS &amp; GLENEAGLES</span> <span class="sep">★</span>
+            <span>PRIVATE HIGHLAND TOURS</span> <span class="sep">★</span>
+            <span>60 MIN COMPLIMENTARY WAIT</span> <span class="sep">★</span>
+            <span>COUNCIL-LICENSED CHAUFFEURS</span> <span class="sep">★</span>
+            <span>LIVE FLIGHT TRACKING</span> <span class="sep">★</span>
+            <span>FIXED VAT-INCLUSIVE FARES</span> <span class="sep">★</span>
+            <span>EDINBURGH &amp; GLASGOW AIRPORTS</span> <span class="sep">★</span>
+            <span>ST ANDREWS &amp; GLENEAGLES</span> <span class="sep">★</span>
+            <span>PRIVATE HIGHLAND TOURS</span> <span class="sep">★</span>
+            <span>60 MIN COMPLIMENTARY WAIT</span> <span class="sep">★</span>
         </div>
     </div>
 
@@ -56,7 +56,7 @@
             <div class="stats-grid">
                 <div class="stat-col">
                     <span class="stat-num">100<small>%</small></span>
-                    <span class="stat-lbl">Fixed Fares (No Surges)</span>
+                    <span class="stat-lbl">Fixed Fares Up Front</span>
                 </div>
                 <div class="stat-col">
                     <span class="stat-num">60<small>m</small></span>
@@ -64,11 +64,11 @@
                 </div>
                 <div class="stat-col">
                     <span class="stat-num">24<small>h</small></span>
-                    <span class="stat-lbl">Free Cancellation Window</span>
+                    <span class="stat-lbl">Free Cancellation</span>
                 </div>
                 <div class="stat-col">
-                    <span class="stat-num">Live</span>
-                    <span class="stat-lbl">Flight Radar Tracking</span>
+                    <span class="stat-num">24/7</span>
+                    <span class="stat-lbl">Live Flight Tracking</span>
                 </div>
             </div>
         </div>

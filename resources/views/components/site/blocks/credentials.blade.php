@@ -1,16 +1,16 @@
 @props([
-    'heading' => 'Credentials, Licences & Passenger Safety',
-    'eyebrow' => 'Vetted Governance',
+    'heading' => 'Vetted Drivers, Licensed Vehicles & Full Cover',
+    'eyebrow' => 'Licensing & Safety',
     'items' => [],
 ])
 
 @php
     if (empty($items)) {
         $items = [
-            ['icon' => 'shield', 'label' => 'Council Private Hire Licensed', 'desc' => 'City of Edinburgh & Glasgow Council plated executive vehicles inspected bi-annually.'],
-            ['icon' => 'greet', 'label' => 'Enhanced PVG / Disclosure', 'desc' => 'Every chauffeur undergoes rigorous criminal record vetting prior to induction.'],
-            ['icon' => 'card', 'label' => '£10M Public Hire Liability', 'desc' => 'Full hire & reward commercial passenger underwriting across Scotland and the UK.'],
-            ['icon' => 'check', 'label' => 'RoSPA Gold Advanced Driving', 'desc' => 'Highland all-weather defensive driving certification across all senior chauffeurs.'],
+            ['icon' => 'shield', 'label' => 'Council Private Hire Licensed', 'desc' => 'Plated and inspected under City of Edinburgh and Scottish local authority private hire regulations.'],
+            ['icon' => 'greet', 'label' => 'PVG & Background Checked', 'desc' => 'Every chauffeur completes enhanced disclosure checks and reference verification before driving for guests.'],
+            ['icon' => 'card', 'label' => '£10M Public Liability Cover', 'desc' => 'Comprehensive hire-and-reward commercial passenger insurance across Scotland and the UK.'],
+            ['icon' => 'check', 'label' => 'Advanced All-Weather Driving', 'desc' => 'Experienced drivers trained for Scottish Highland single-track roads and winter conditions.'],
         ];
     }
 @endphp

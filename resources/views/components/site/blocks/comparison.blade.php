@@ -1,19 +1,19 @@
 @props([
-    'heading' => 'Scotland Tours vs Standard Taxi & App Hailing',
-    'eyebrow' => 'Service Benchmark',
-    'subtitle' => 'Why discerning travellers, corporate clients, and five-star concierges choose Scotland Tours.',
+    'heading' => 'Scotland Tours vs Standard Taxis & Ride Apps',
+    'eyebrow' => 'Why Travellers Switch',
+    'subtitle' => 'A clear look at why hotel concierges, golf groups and corporate assistants pre-book with us.',
     'rows' => [],
 ])
 
 @php
     if (empty($rows)) {
         $rows = [
-            ['criterion' => 'Fare Guarantee', 'sovereign' => '100% Fixed at Quote Time (All Tolls & VAT Included)', 'standard' => 'Surge Pricing & Unpredictable Live Meter'],
-            ['criterion' => 'Arrivals Waiting Allowance', 'sovereign' => '60 Minutes Complimentary Waiting Post-Touchdown', 'standard' => '5 Minutes Free, Then Per-Minute Penalties'],
-            ['criterion' => 'Flight Delay Protection', 'sovereign' => 'Real-Time Radar & ATC Auto-Sync Without Fees', 'standard' => 'Driver Cancels or Extra Hour Waiting Charged'],
-            ['criterion' => 'Chauffeur Credentialing', 'sovereign' => 'RoSPA Gold Certified + Enhanced PVG Vetting + NDA', 'standard' => 'Minimal Unverified App Registration'],
-            ['criterion' => 'Vehicle Fleet Age', 'sovereign' => 'Current-Generation LWB Mercedes & Range Rover (<36 mo)', 'standard' => 'Mixed Age, High Mileage, Variable Cleanliness'],
-            ['criterion' => 'Private Jet FBO Clearance', 'sovereign' => 'Direct Signature EDI & Glasgow Jet Centre Apron Access', 'standard' => 'Public Terminal Barrier Drop-Off Only'],
+            ['criterion' => 'Fare Guarantee', 'sovereign' => 'Locked fixed price at booking (tolls, barrier fees & VAT included)', 'standard' => 'Surge multipliers and unpredictable running meters'],
+            ['criterion' => 'Airport Waiting Time', 'sovereign' => '60 minutes complimentary waiting after actual touchdown', 'standard' => '5 minutes free, then per-minute waiting fees'],
+            ['criterion' => 'Flight Delay Handling', 'sovereign' => 'Live flight tracking automatically adjusts pickup at zero cost', 'standard' => 'Driver cancels or extra waiting hour charged'],
+            ['criterion' => 'Driver Standards', 'sovereign' => 'Council-licensed, PVG-vetted local chauffeurs in formal attire', 'standard' => 'Unvetted casual app drivers unfamiliar with Highland routes'],
+            ['criterion' => 'Fleet Quality & Space', 'sovereign' => 'Late-model Mercedes-Benz & Range Rover fleet with golf bag room', 'standard' => 'Mixed vehicle age and limited boot space'],
+            ['criterion' => 'Private FBO Access', 'sovereign' => 'Direct airside coordination at EDI Signature & Glasgow Jet Centre', 'standard' => 'Public terminal drop-off lane only'],
         ];
     }
 @endphp

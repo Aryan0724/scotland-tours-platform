@@ -10,9 +10,9 @@
         $items = $pages->map(function (Page $p) {
             $facts = SiteData::tourFacts($p);
             $tourImage = $p->hero_image ?: match ($p->slug) {
-                'speyside-whisky-trail' => 'images/editorial/glencoe-tour.png',
-                'golf-st-andrews' => 'images/editorial/heritage-hq.png',
-                default => 'images/editorial/highlands-autumn.png',
+                'speyside-whisky-trail' => 'images/landing/tour-speyside.jpg',
+                'golf-st-andrews' => 'images/landing/tour-golf-st-andrews.jpg',
+                default => 'images/landing/tour-loch-ness.jpg',
             };
             return [
                 'title' => $p->title,

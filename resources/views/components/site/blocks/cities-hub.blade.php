@@ -1,17 +1,17 @@
 @props([
-    'heading' => 'Explore Our Scottish Cities & Resorts',
-    'eyebrow' => 'Destinations Covered',
-    'subtitle' => 'Dedicated city-to-city chauffeur intelligence across the Lowlands, East Coast, and Highlands.',
+    'heading' => 'Explore Scotland’s Capitals, Coast & Highlands',
+    'eyebrow' => 'Cities & Estates',
+    'subtitle' => 'Local route knowledge and fixed-fare transfers across Scotland’s signature cities, links courses and sporting estates.',
     'items' => [],
 ])
 
 @php
     if (empty($items)) {
         $items = [
-            ['name' => 'Edinburgh', 'region' => 'Capital & Lothians', 'image_url' => 'images/editorial/heritage-hq.png', 'transfer_time' => 'EDI: 25 mins', 'from_price' => '£65', 'url' => '/airports/edinburgh-airport'],
-            ['name' => 'Glasgow', 'region' => 'Greater Glasgow & Clyde', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'transfer_time' => 'GLA: 20 mins', 'from_price' => '£55', 'url' => '/airports/glasgow-airport'],
-            ['name' => 'St Andrews', 'region' => 'Kingdom of Fife · Golf', 'image_url' => 'images/editorial/highlands-autumn.png', 'transfer_time' => 'EDI: 70 mins', 'from_price' => '£160', 'url' => '/routes/edinburgh-airport-to-st-andrews'],
-            ['name' => 'Gleneagles', 'region' => 'Perthshire Sporting Estate', 'image_url' => 'images/editorial/glencoe-tour.png', 'transfer_time' => 'EDI: 55 mins', 'from_price' => '£140', 'url' => '/routes/edinburgh-airport-to-gleneagles'],
+            ['name' => 'Edinburgh', 'region' => 'Capital & Lothians', 'image_url' => 'images/landing/city-edinburgh.jpg', 'transfer_time' => 'EDI: 25 mins', 'from_price' => '£65', 'url' => '/airports/edinburgh-airport'],
+            ['name' => 'Glasgow', 'region' => 'Clyde & West Coast', 'image_url' => 'images/landing/city-glasgow.jpg', 'transfer_time' => 'GLA: 20 mins', 'from_price' => '£55', 'url' => '/airports/glasgow-airport'],
+            ['name' => 'St Andrews', 'region' => 'Kingdom of Fife · Golf', 'image_url' => 'images/landing/city-standrews.jpg', 'transfer_time' => 'EDI: 70 mins', 'from_price' => '£160', 'url' => '/routes/edinburgh-airport-to-st-andrews'],
+            ['name' => 'Gleneagles', 'region' => 'Perthshire Sporting Estate', 'image_url' => 'images/landing/city-gleneagles.jpg', 'transfer_time' => 'EDI: 55 mins', 'from_price' => '£140', 'url' => '/routes/edinburgh-airport-to-gleneagles'],
         ];
     }
 @endphp

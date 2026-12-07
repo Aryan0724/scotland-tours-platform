@@ -3,7 +3,7 @@
     <div class="wrap">
         <div class="conversion-box">
             <div class="conversion-content">
-                <span class="conversion-eyebrow">Immediate Chauffeur Orchestration</span>
+                <span class="conversion-eyebrow">Direct Dispatch · 24/7</span>
                 <h2 class="conversion-title">{{ html_entity_decode((string) $heading, ENT_QUOTES, 'UTF-8') }}</h2>
                 @if ($text)<p class="conversion-text">{{ html_entity_decode((string) $text, ENT_QUOTES, 'UTF-8') }}</p>@endif
                 <div class="conversion-acts">

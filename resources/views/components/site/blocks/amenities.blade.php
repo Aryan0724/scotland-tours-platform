@@ -1,19 +1,19 @@
 @props([
-    'heading' => 'Curated Details Inside Every Vehicle',
-    'eyebrow' => 'In-Cabin Hospitality',
-    'subtitle' => 'Thoughtful physical touches that turn transit hours into restorative calm.',
+    'heading' => 'Thoughtful Details Inside Every Cabin',
+    'eyebrow' => 'Onboard Comfort',
+    'subtitle' => 'Every vehicle is prepared before pickup so you can work, rest or simply enjoy the Scottish landscape.',
     'items' => [],
 ])
 
 @php
     if (empty($items)) {
         $items = [
-            ['icon' => 'wifi', 'title' => 'High-Speed 5G Cabin Wi-Fi', 'desc' => 'Multi-carrier dual-SIM routers stay locked during Highland valley climbs.'],
-            ['icon' => 'water', 'title' => 'Deeside Scottish Spring Water', 'desc' => 'Complimentary glass-bottled still & sparkling spring water per passenger.'],
-            ['icon' => 'power', 'title' => 'USB-C PD & Wireless Qi', 'desc' => 'Fast-charge executive consoles ready for MacBook Air, iPhone & tablets.'],
-            ['icon' => 'shield', 'title' => 'Highland Weather Readiness', 'desc' => 'Golf-sized twin-canopy umbrellas & cashmere travel throws stocked seasonally.'],
-            ['icon' => 'paper', 'title' => 'Morning Broadsheets', 'desc' => 'Financial Times, The Scotsman & The Times arranged on corporate request.'],
-            ['icon' => 'child', 'title' => 'Sanitised Isofix Seating', 'desc' => 'Group 0+, 1, and booster seats installed ahead of your flight landing.'],
+            ['icon' => 'wifi', 'title' => 'High-Speed 5G Cabin Wi-Fi', 'desc' => 'Dual-SIM connectivity keeps calls and emails steady even across Highland glens.'],
+            ['icon' => 'water', 'title' => 'Deeside Scottish Spring Water', 'desc' => 'Chilled glass-bottled still and sparkling Scottish spring water for every passenger.'],
+            ['icon' => 'power', 'title' => 'USB-C PD & Wireless Charging', 'desc' => 'Fast-charge ports ready for laptops, tablets and phones in both front and rear rows.'],
+            ['icon' => 'shield', 'title' => 'All-Weather Readiness', 'desc' => 'Large golf umbrellas and warm wool travel throws stocked for coastal links and mountain stops.'],
+            ['icon' => 'paper', 'title' => 'Morning Newspapers', 'desc' => 'Financial Times, The Scotsman or The Times arranged upon request for corporate journeys.'],
+            ['icon' => 'child', 'title' => 'Sanitised Isofix Child Seats', 'desc' => 'Group 0+, 1 and booster seats fitted securely ahead of your arrival at no extra cost.'],
         ];
     }
 @endphp

@@ -733,8 +733,8 @@ final class ContentSeeder extends Seeder
                 'duration' => 'Full day, bespoke',
                 'area' => 'Central Belt to Inverness',
                 'price' => 'from £495',
-                'summary' => 'A custom chauffeur itinerary through the Highlands to Loch Ness, taking in dramatic mountain passes, Urquhart Castle views, and scenic stops. Admissions and tasting fees booked separately.',
-                'image' => 'images/editorial/highlands-autumn.png',
+                'summary' => 'Journey north through Glen Coe and the Great Glen to Urquhart Castle and Loch Ness, with unhurried viewpoint and lunch stops shaped around the weather and light. Admissions booked separately.',
+                'image' => 'images/landing/tour-loch-ness.jpg',
                 'badge' => 'Highland Classic',
             ],
             [
@@ -744,8 +744,8 @@ final class ContentSeeder extends Seeder
                 'duration' => 'Full day, bespoke',
                 'area' => 'Speyside distilleries',
                 'price' => 'from £450',
-                'summary' => 'Dedicated chauffeur travel connecting Speyside\'s world-renowned single malt distilleries. Your chauffeur navigates so everyone in your party tastes safely. Tasting tours booked separately.',
-                'image' => 'images/editorial/glencoe-tour.png',
+                'summary' => 'Visit single malt distilleries along the River Spey—from Dufftown and Craigellachie to family-run cooperages—while your dedicated chauffeur handles every mile. Tastings booked separately.',
+                'image' => 'images/landing/tour-speyside.jpg',
                 'badge' => 'Whisky Specialist',
             ],
             [
@@ -755,8 +755,8 @@ final class ContentSeeder extends Seeder
                 'duration' => 'Single or multi-day',
                 'area' => 'St Andrews, Kingsbarns, Carnoustie',
                 'price' => 'from £380',
-                'summary' => 'Door-to-door chauffeur travel between Scotland\'s championship links. Our Mercedes-Benz V-Class accommodates up to 7 golfers with 7 tour bags. Course green fees booked separately.',
-                'image' => 'images/editorial/heritage-hq.png',
+                'summary' => 'Punctual links transfers for fourballs visiting the Old Course, Kingsbarns and Carnoustie, with our Mercedes-Benz V-Class holding up to 7 golfers and 7 full-size travel bags. Green fees booked separately.',
+                'image' => 'images/landing/tour-golf-st-andrews.jpg',
                 'badge' => 'Championship Golf',
             ],
         ];
@@ -1633,163 +1633,163 @@ final class ContentSeeder extends Seeder
             '/',
             PageType::Home,
             null,
-            'Airport transfers, chauffeur hire and private tours across Scotland at fixed prices.',
-            [],
+            'Fixed-fare airport transfers, executive chauffeur hire and private Highland tours across Edinburgh, Glasgow, St Andrews and Scotland.',
+            ['hero_image' => 'images/landing/hero-glencoe.jpg'],
             [
-                // 1. Cinematic Hero with Live Booking Console
+                // 1. Hero with Live Booking Console
                 $this->block('hero', [
-                    'heading' => 'Airport transfers and private tours across Scotland',
-                    'text' => 'Edinburgh, Glasgow, Aberdeen, St Andrews, Gleneagles and the Highlands. Fixed fares, licensed chauffeurs and live flight tracking 24/7.',
-                    'image' => 'images/editorial/highlands-autumn.png',
+                    'heading' => 'Private chauffeurs and bespoke tours across Scotland',
+                    'text' => 'Door-to-door airport transfers, executive travel and private Highland journeys across Edinburgh, Glasgow, St Andrews, Gleneagles and the North. Fixed fares, vetted local drivers and live flight tracking.',
+                    'image' => 'images/landing/hero-glencoe.jpg',
                     'scene' => 'hero',
                     'show_booking' => true,
                     'booking_mode' => 'transfer',
                 ]),
 
-                // 2. Sovereign Standards (6 Pillars)
+                // 2. Service Standards (6 Pillars)
                 $this->block('promises', [
-                    'heading' => 'Uncompromising Poise on Every Mile',
-                    'eyebrow' => 'Scotland Tours Standard',
-                    'subtitle' => 'Every detail—from tyre tread checks to chilled glass Deeside water—is governed by strict dispatch protocol.',
+                    'heading' => 'Thoughtful service on every mile',
+                    'eyebrow' => 'The Scotland Tours Standard',
+                    'subtitle' => 'From flight touchdown in Edinburgh to single-track passes in the Highlands, every journey runs to a calm, predictable standard.',
                     'items' => [
-                        ['icon' => 'shield', 'title' => 'Licensed & Underwritten', 'text' => 'Scottish council-plated executive vehicles with enhanced PVG vetted chauffeurs and £10M cover.'],
-                        ['icon' => 'plane', 'title' => 'Live Flight Telemetry', 'text' => 'We track commercial & FBO flights from take-off. Delays never trigger extra waiting surcharges.'],
-                        ['icon' => 'fare', 'title' => 'Transparent Fixed Tariffs', 'text' => 'The fare calculated before confirmation covers VAT, terminal drop-off charges, and motorway tolls.'],
-                        ['icon' => 'phone', 'title' => '24/7 Edinburgh Dispatch', 'text' => 'Real human route controllers stationed at Charlotte Square around the clock.'],
-                        ['icon' => 'greet', 'title' => 'Inside Terminal Meet & Greet', 'text' => 'Formal dressed chauffeurs await inside arrivals holding bespoke digital nameboards with luggage assistance.'],
-                        ['icon' => 'cal', 'title' => 'Free 24-Hour Cancellation', 'text' => 'Plans shift—cancel up to 24 hours prior to scheduled pickup for an automatic 100% card refund.'],
+                        ['icon' => 'shield', 'title' => 'Council-Licensed & Insured', 'text' => 'Every vehicle holds a Scottish local authority private hire plate, driven by PVG-vetted chauffeurs with £10M commercial passenger cover.'],
+                        ['icon' => 'plane', 'title' => 'Live Flight Tracking', 'text' => 'We follow commercial arrivals and private FBO tail numbers from departure. Delays adjust your pickup automatically with zero waiting surcharges.'],
+                        ['icon' => 'fare', 'title' => 'All-Inclusive Fixed Fares', 'text' => 'The fare confirmed at booking covers VAT, airport barrier charges, bridge crossings and motorway tolls—never metered surge pricing.'],
+                        ['icon' => 'phone', 'title' => '24/7 Edinburgh Dispatch', 'text' => 'Speak directly with our Charlotte Square operations desk day or night whenever your flight or schedule changes.'],
+                        ['icon' => 'greet', 'title' => 'Arrivals Hall Meet & Greet', 'text' => 'Your chauffeur waits inside the terminal with a clear nameboard, assists with suitcases and golf bags, and walks you to the car.'],
+                        ['icon' => 'cal', 'title' => 'Free 24-Hour Cancellation', 'text' => 'Plans shift. Cancel up to 24 hours before your scheduled pickup for a full, automatic refund to your original card.'],
                     ],
                 ]),
 
                 // 3. Three-Step Reservation Workflow
                 $this->block('steps', [
-                    'heading' => 'From Quote to Confirmation in Three Steps',
-                    'eyebrow' => 'Effortless Reservation',
+                    'heading' => 'Booked and confirmed in minutes',
+                    'eyebrow' => 'Simple Reservation',
                     'items' => [
-                        ['title' => 'Enter Route & Schedule', 'text' => 'Select Airport, Point-to-Point or Hourly Hire and confirm passenger & luggage capacity.'],
-                        ['title' => 'Select Vehicle & Extras', 'text' => 'Compare live fixed pricing across S-Class LWB, V-Class, Range Rover and add child seats.'],
-                        ['title' => 'Instant Dispatch Confirmation', 'text' => 'Receive immediate booking reference, VAT receipt, and live chauffeur telemetry.'],
+                        ['title' => 'Enter Route & Schedule', 'text' => 'Choose Airport Transfer, Point-to-Point, Hourly Hire or Day Tour, then set your passenger and luggage count.'],
+                        ['title' => 'Pick Your Vehicle', 'text' => 'Compare locked per-car fares across our Mercedes-Benz saloon, MPV and Highland touring fleet and add any child seats.'],
+                        ['title' => 'Meet Your Chauffeur', 'text' => 'Receive instant booking confirmation, a VAT receipt, and your driver\'s name and direct mobile number before you travel.'],
                     ],
                 ]),
 
-                // 4. Live Sovereign Fleet Showcase
+                // 4. Fleet Showcase
                 $this->block('fleet', [
-                    'heading' => 'Acoustic Serenity in Every Cabin Class',
-                    'eyebrow' => 'Sovereign Fleet',
-                    'intro' => 'Inspect our live fleet categories—each maintained below 36 months of age and valeted before dispatch.',
+                    'heading' => 'Modern Mercedes-Benz and Highland touring vehicles',
+                    'eyebrow' => 'Our Fleet',
+                    'intro' => 'Every car is hand-valeted before dispatch and stocked with chilled Scottish spring water, USB-C fast charging and cabin Wi-Fi.',
                     'items' => [
-                        ['title' => 'Mercedes-Benz E-Class Saloon', 'image' => 'images/editorial/heritage-hq.png', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined business transit across Edinburgh, Glasgow and airport links.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/editorial/chauffeur-pickup.png', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Flagship executive saloon with reclining Nappa leather seats and acoustic glass.', 'specs' => ['3 passengers', '2 large cases']],
-                        ['title' => 'Mercedes-Benz V-Class Extra-Long', 'image' => 'images/editorial/edinburgh-fbo.png', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Conference lounge seating holding 7 passengers and 7 tour golf bags.', 'specs' => ['7 passengers', '7 large cases']],
-                        ['title' => 'Range Rover Autobiography LWB', 'image' => 'images/editorial/glencoe-tour.png', 'scene' => 'car2', 'tag' => 'Luxury Highland SUV', 'rate' => 'from £110/hr', 'text' => 'All-wheel drive sovereign elevation tailored for Glen Coe and Highland tracks.', 'specs' => ['4 passengers', '4 large cases']],
+                        ['title' => 'Mercedes-Benz E-Class', 'image' => 'images/landing/fleet-eclass.jpg', 'scene' => 'car1', 'tag' => 'Executive Saloon', 'rate' => 'from £45/hr', 'text' => 'Refined saloon comfort for Edinburgh and Glasgow airport runs, city transfers and day-to-day business travel.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz S-Class LWB', 'image' => 'images/landing/fleet-sclass.jpg', 'scene' => 'car1', 'tag' => 'First Class Saloon', 'rate' => 'from £85/hr', 'text' => 'Long-wheelbase flagship with reclining leather seating, acoustic glass and generous rear legroom for intercity routes.', 'specs' => ['3 passengers', '2 large cases']],
+                        ['title' => 'Mercedes-Benz V-Class', 'image' => 'images/landing/fleet-vclass.jpg', 'scene' => 'car2', 'tag' => 'Executive MPV', 'rate' => 'from £90/hr', 'text' => 'Spacious conference-style cabin built for families, St Andrews golf foursomes and delegations with full luggage.', 'specs' => ['7 passengers', '7 large cases']],
+                        ['title' => 'Range Rover Autobiography', 'image' => 'images/landing/fleet-rangerover.jpg', 'scene' => 'car2', 'tag' => 'Highland 4×4', 'rate' => 'from £110/hr', 'text' => 'Elevated all-wheel-drive touring across Glen Coe, Rannoch Moor and the Highlands in effortless composure.', 'specs' => ['4 passengers', '4 large cases']],
                     ],
                 ]),
 
                 // 5. Popular Fixed-Price Routes Matrix
                 $this->block('routes_list', [
-                    'heading' => 'Most Requested Scottish Routes',
+                    'heading' => 'Most requested Scottish routes',
                     'eyebrow' => 'Fixed Fare Matrix',
-                    'intro' => 'Guaranteed locked pricing between Scotland\'s airports, city capitals, and championship estates.',
+                    'intro' => 'Locked per-car fares between Scotland\'s main airports, city centres and championship golf resorts.',
                     'items' => array_values(array_filter([
-                        ['route_id' => $route('edinburgh-airport-to-edinburgh-city-centre'), 'text' => 'Direct to Princes Street, the Old Town and New Town hotels.'],
-                        ['route_id' => $route('edinburgh-airport-to-glasgow-city-centre'), 'text' => 'Terminal pick-up to George Square, the SEC and the Hydro.'],
-                        ['route_id' => $route('edinburgh-airport-to-st-andrews'), 'text' => 'Golfers\' transfer with room for clubs.'],
-                        ['route_id' => $route('edinburgh-airport-to-gleneagles'), 'text' => 'A quiet drive into Perthshire for golf and spa weekends.'],
+                        ['route_id' => $route('edinburgh-airport-to-edinburgh-city-centre'), 'text' => 'Direct door-to-door transfers to New Town townhouses, the Old Town and Princes Street hotels.'],
+                        ['route_id' => $route('edinburgh-airport-to-glasgow-city-centre'), 'text' => 'Smooth M8 motorway transfers straight to George Square, Finnieston, the SEC and city hotels.'],
+                        ['route_id' => $route('edinburgh-airport-to-st-andrews'), 'text' => 'Across the Forth and into Fife with space for golf travel covers, caddies and weekend luggage.'],
+                        ['route_id' => $route('edinburgh-airport-to-gleneagles'), 'text' => 'A relaxed drive north into Strathearn for spa retreats, championship golf and country breaks.'],
                     ], fn ($i) => $i['route_id'] !== null)),
-                    'note' => 'Times are typical and depend on traffic. Prices shown are the lowest fare; every car is priced when you book.',
+                    'note' => 'Journey times depend on live traffic. Fares shown are starting saloon prices; exact per-vehicle prices are calculated when you book.',
                 ]),
 
-                // 6. Complete Services Portfolio (Disciplines)
+                // 6. Services Portfolio (Disciplines)
                 $this->serviceDisciplines(
-                    'Every Scottish Journey Arranged',
-                    'Service Disciplines',
-                    'Book instant airport and city transfers online, or request bespoke concierge orchestration for weddings, tours, and roadshows.'
+                    'Every Scottish journey arranged',
+                    'How We Travel',
+                    'Book fixed-fare airport and intercity transfers online, or plan bespoke multi-day tours, weddings and corporate schedules with our dispatch desk.'
                 ),
 
                 // 7. Interactive Scotland Network Map & Hubs
                 $this->map(
-                    'Scotland Chauffeur & Transfer Network',
-                    'Interactive Network',
-                    'Live routes connecting Edinburgh, Glasgow, St Andrews, Gleneagles, Aberdeen and Inverness with fixed fares.'
+                    'Live chauffeur network and route hubs',
+                    'Coverage Across Scotland',
+                    'Explore key pickup corridors across Edinburgh, Glasgow, St Andrews, Gleneagles, Aberdeen and the Highlands.'
                 ),
 
                 // 8. Scottish Airport Gateways
                 $this->airportHubs(
-                    'Commercial Terminals & Private Aviation FBOs',
-                    'Aviation Gateways',
-                    'Select your arrival airport for terminal meeting guides, airside luggage transfers, and live fare tables.'
+                    'Commercial terminals and private FBOs',
+                    'Airports & Aviation',
+                    'Choose your arrival airport for terminal meeting points, flight tracking details and fixed-fare tables.'
                 ),
 
-                // 9. Private Aviation FBO Dossier
+                // 9. Private Aviation FBO Protocol
                 $this->aviation(
-                    'Tail-Number Telemetry & FBO Apron Transfers',
-                    'Private Aviation Protocol',
-                    'Seamlessly connecting private jet charters at Edinburgh Signature FBO, Glasgow Jet Centre, and Aberdeen Heliports directly to castle estates.'
+                    'Tail-number tracking and FBO apron transfers',
+                    'Private Charter Handling',
+                    'Coordinating directly with ground handlers at Edinburgh Signature FBO, Glasgow Jet Centre and Aberdeen Dyce for seamless ramp-to-estate arrivals.'
                 ),
 
                 // 10. Scottish Cities & Destinations Hub
                 $this->citiesHub(
-                    'Explore Our Scottish Cities & Resorts',
-                    'Destinations Covered',
-                    'Dedicated city-to-city chauffeur intelligence across Edinburgh, Glasgow, St Andrews, and Perthshire.'
+                    'Explore Scotland\'s capitals, coast and Highlands',
+                    'Cities & Estates',
+                    'Local route knowledge and fixed-fare transfers across Scotland\'s signature cities, links courses and sporting estates.'
                 ),
 
                 // 11. Heritage Editorial Split
                 $this->block('image_text', [
-                    'heading' => 'Scottish Chauffeur Craftsmanship & Fixed-Price Serenity',
-                    'eyebrow' => 'Chauffeur Standards',
-                    'badge' => 'Edinburgh New Town HQ',
-                    'image' => 'images/editorial/heritage-hq.png',
+                    'heading' => 'Edinburgh craftsmanship, modern reliability',
+                    'eyebrow' => 'Our Approach',
+                    'badge' => '24 Charlotte Square, Edinburgh',
+                    'image' => 'images/landing/editorial-charlotte-sq.jpg',
                     'scene' => 'city',
                     'image_side' => 'right',
                     'button_label' => 'About Scotland Tours',
                     'button_url' => '/about',
-                    'body' => '<p>Based in Edinburgh\'s New Town, Scotland Tours bridges traditional British personal service with transparent fixed pricing and live flight tracking.</p><p>Unlike ride-hailing marketplaces, every chauffeur is council-licensed and held to strict dress, etiquette, and defensive driving standards—never rotating casual drivers.</p>',
+                    'body' => '<p>Operating from Edinburgh\'s New Town, Scotland Tours pairs unhurried Scottish hospitality with clear, fixed pricing and real-time flight monitoring.</p><p>Unlike app-based ride marketplaces, every journey is handled by vetted, council-licensed chauffeurs who know our cities, country estates and mountain passes personally.</p>',
                 ]),
 
                 // 12. Bespoke Highland Tours Spotlight
                 $this->block('tours_list', [
-                    'heading' => 'Highland, Castle and Whisky Tours',
-                    'eyebrow' => 'Curated Expeditions',
-                    'intro' => 'Private tours with a local driver. We plan single or multi-day routes around your preferred pace.',
+                    'heading' => 'Highland, castle and whisky tours',
+                    'eyebrow' => 'Curated Day & Multi-Day Tours',
+                    'intro' => 'Travel in a private car with a local driver who knows the quiet viewpoints, hidden lochs and best lunch stops.',
                     'source' => 'pages',
                     'page_ids' => array_map(fn (Page $p) => (string) $p->id, $tourPages),
                 ]),
 
                 // 13. Highland Expeditions Spotlight
                 $this->block('image_text', [
-                    'heading' => 'Glen Coe, Loch Ness & NC500 in Whisper-Quiet Luxury',
-                    'eyebrow' => 'Bespoke Highland Expeditions',
-                    'badge' => 'Multi-Day NC500 Specialists',
-                    'image' => 'images/editorial/glencoe-tour.png',
+                    'heading' => 'Glen Coe, Eilean Donan & Skye at your own pace',
+                    'eyebrow' => 'Bespoke Touring',
+                    'badge' => 'Multi-Day Highland Routes',
+                    'image' => 'images/landing/editorial-eilean-donan.jpg',
                     'scene' => 'loch',
                     'image_side' => 'left',
-                    'button_label' => 'Design Your Highland Tour',
+                    'button_label' => 'Explore Private Tours',
                     'button_url' => '/tours',
-                    'body' => '<p>Skip crowded coach tours and focus on the dramatic sweeps of Rannoch Moor, Eilean Donan Castle, and private Speyside whisky casks while a local expert navigates every single-track pass.</p><p>Flexible pacing tailored around Scottish golden-hour photography stops, safe single-malt tastings, and panoramic Range Rover comfort.</p>',
+                    'body' => '<p>Leave fixed coach timetables behind. Pause above Rannoch Moor when the mist clears, linger at Eilean Donan Castle at low tide, or detour for fresh Loch Fyne seafood along the way.</p><p>Whether you want a crisp one-day Highland loop from Edinburgh or a five-day Skye and NC500 itinerary, your driver adapts the day around you.</p>',
                 ]),
 
                 // 14. Occasions (Weddings & Corporate)
                 $this->block('occasions', [
-                    'heading' => 'Ceremonial & Executive Occasions',
-                    'eyebrow' => 'Tailored Orchestration',
-                    'subtitle' => 'From historic Scottish castle weddings to corporate investor roadshows, every detail is timed to the minute.',
+                    'heading' => 'Weddings, events and corporate travel',
+                    'eyebrow' => 'Special Occasions & Business',
+                    'subtitle' => 'Carefully timed vehicle movements for castle celebrations, diplomatic visits and multi-stop business days.',
                     'items' => [
                         [
-                            'title' => 'Weddings and events',
-                            'image' => 'images/editorial/baronial-wedding.png',
+                            'title' => 'Weddings and private events',
+                            'image' => 'images/landing/occasion-wedding.jpg',
                             'scene' => 'estate',
-                            'text' => 'Coordinated timings for ceremonies at castles, country houses and venues across Scotland.',
-                            'points' => ['Cars for the couple, family and guests', 'Guest shuttles between hotel and venue', 'Hand-dressed satin ribbons in ivory or silver'],
+                            'text' => 'Coordinated arrivals for couples, families and guests at historic castles, country houses and city venues.',
+                            'points' => ['Bridal and family cars dressed in ivory or silver ribbon', 'Timed guest shuttles between hotels and ceremony venues', 'Dedicated dispatch coordinator on call throughout the day'],
                             'button_label' => 'Ask about your date',
                             'button_url' => '/services/weddings-and-events',
                         ],
                         [
-                            'title' => 'Corporate travel',
-                            'image' => 'images/editorial/heritage-hq.png',
+                            'title' => 'Corporate & executive travel',
+                            'image' => 'images/landing/occasion-corporate.jpg',
                             'scene' => 'city',
-                            'text' => 'Discreet executive travel between Edinburgh and Glasgow, with monthly invoicing and one point of contact.',
-                            'points' => ['Multi-stop days and investor roadshows', 'Event transport and VIP arrivals', 'NDA-protected in-cabin confidentiality'],
+                            'text' => 'Discreet business travel across Edinburgh, Glasgow and Aberdeen with consolidated monthly invoicing and one point of contact.',
+                            'points' => ['Multi-stop investor roadshows and board schedules', 'Airport VIP arrivals and hospitality transfers', 'Strict driver confidentiality and quiet cabin workspace'],
                             'button_label' => 'Open a business account',
                             'button_url' => '/services/corporate-travel',
                         ],
@@ -1798,89 +1798,112 @@ final class ContentSeeder extends Seeder
 
                 // 15. In-Cabin Hospitality Amenities Grid
                 $this->amenities(
-                    'Curated Details Inside Every Vehicle',
-                    'In-Cabin Hospitality',
-                    'Thoughtful physical touches that turn transit hours into restorative calm.'
+                    'Thoughtful details inside every cabin',
+                    'Onboard Comfort',
+                    'Every vehicle is prepared before pickup so you can work, rest or simply enjoy the Scottish landscape.'
                 ),
 
                 // 16. Dispatch Protocol Timeline
                 $this->timeline(
-                    'Pre-Journey Dispatch Protocol',
-                    'Operational Telemetry',
-                    'Every transfer begins three hours before engine ignition with forensic dispatch preparation.'
+                    'How your journey is prepared',
+                    'Behind Every Pickup',
+                    'Our dispatch desk begins preparing each transfer hours before your chauffeur arrives at your door or terminal.'
                 ),
 
-                // 17. Sovereign vs Standard Rideshare Comparison
+                // 17. Service Benchmark Comparison
                 $this->comparison(
-                    'Scotland Tours vs Standard Taxi & App Hailing',
-                    'Service Benchmark',
-                    'Why discerning travellers, corporate clients, and five-star concierges choose Scotland Tours.'
+                    'Scotland Tours vs standard taxis and ride apps',
+                    'Why Travellers Switch',
+                    'A clear look at why hotel concierges, golf groups and corporate assistants pre-book with us.'
                 ),
 
                 // 18. Partner Hotels & Five-Star Estates
                 $this->partners(
-                    'Direct Door-to-Concierge Estate Coverage',
-                    'Concierge Partnerships',
-                    'We maintain daily relationships with Scotland\'s finest five-star hotels, castle estates, and sporting resorts.'
+                    'Daily transfers to Scotland\'s landmark hotels',
+                    'Trusted by Concierges',
+                    'Seamless door-to-concierge pickups and drop-offs at five-star city hotels, championship resorts and Highland retreats.'
                 ),
 
                 // 19. Photographic Dossier Gallery
                 $this->gallery(
-                    'Across City, Loch & Aviation Apron',
-                    'Photographic Dossier',
-                    'Real moments captured across our Edinburgh headquarters, Scottish Highlands expeditions, and castle ceremonies.',
+                    'From city flagstones to Highland passes',
+                    'Across Scotland',
+                    'Real landscapes and gateways across our daily routes—from Edinburgh\'s Old Town and the Forth to Skye and the Aberdeenshire coast.',
                     [
-                        ['title' => 'Autumn Colours Through Rannoch Moor', 'caption' => 'Highland road expedition in golden light', 'image_url' => 'images/editorial/highlands-autumn.png', 'link_url' => '/tours'],
-                        ['title' => 'Private Aviation FBO Handling · EDI', 'caption' => 'Signature Flight Support airside coordination', 'image_url' => 'images/editorial/edinburgh-fbo.png', 'link_url' => '/airports/edinburgh-airport'],
-                        ['title' => 'Glen Coe Sovereign Highland Tours', 'caption' => 'Whisper-quiet luxury through dramatic passes', 'image_url' => 'images/editorial/glencoe-tour.png', 'link_url' => '/tours'],
-                        ['title' => 'Scottish Baronial Castle Weddings', 'caption' => 'Silver ribbon dressing and multi-car escort', 'image_url' => 'images/editorial/baronial-wedding.png', 'link_url' => '/services/weddings-and-events'],
-                        ['title' => 'Executive Terminal Meet & Greet', 'caption' => 'Suited chauffeur awaiting inside arrivals', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'link_url' => '/airports'],
-                        ['title' => 'Edinburgh Dispatch Headquarters', 'caption' => '24 Charlotte Square operations active 24/7', 'image_url' => 'images/editorial/heritage-hq.png', 'link_url' => '/about'],
+                        ['title' => 'Buachaille Etive Mòr & Rannoch Moor', 'caption' => 'Gateway to Glen Coe in clear Highland light', 'image_url' => 'images/landing/gallery-rannoch.jpg', 'link_url' => '/tours'],
+                        ['title' => 'Private Aviation FBO Handling', 'caption' => 'Direct tarmac coordination for charter arrivals', 'image_url' => 'images/landing/gallery-aviation.jpg', 'link_url' => '/airports/edinburgh-airport'],
+                        ['title' => 'The Quiraing, Isle of Skye', 'caption' => 'Multi-day Hebridean itineraries at your own pace', 'image_url' => 'images/landing/gallery-skye.jpg', 'link_url' => '/tours'],
+                        ['title' => 'Dunnottar Castle & Aberdeenshire Coast', 'caption' => 'Clifftop fortress excursions from Aberdeen & Edinburgh', 'image_url' => 'images/landing/gallery-dunnottar.jpg', 'link_url' => '/tours'],
+                        ['title' => 'Victoria Street, Edinburgh Old Town', 'caption' => 'Door-to-door city pickups across the capital', 'image_url' => 'images/landing/gallery-edinburgh-castle.jpg', 'link_url' => '/services/point-to-point'],
+                        ['title' => 'Queensferry Crossing Over the Forth', 'caption' => 'The scenic gateway north to Fife, St Andrews and Perthshire', 'image_url' => 'images/landing/gallery-queensferry.jpg', 'link_url' => '/routes/edinburgh-airport-to-st-andrews'],
                     ]
                 ),
 
-                // 20. Sovereign Journal (Travel Intelligence)
+                // 20. Travel Notes / Journal
                 $this->journal(
-                    'Travel Intelligence & Seasonal Guides',
-                    'The Sovereign Journal',
-                    'Dispatches from our senior chauffeurs on aviation logistics, golf trips, and Scottish Highland routing.'
+                    'Seasonal guides and route briefings',
+                    'Travel Notes',
+                    'Practical insights from our senior drivers on airport arrivals, golf luggage, distillery trails and castle events.'
                 ),
 
-                // 21. Verified Client Praise / Testimonials
+                // 21. Guest Impressions / Testimonials
                 $this->testimonials(
-                    'Trusted Across Five Continents',
-                    'Chauffeur Standards',
-                    'Executive airport transfers, golf travel and Highland tours executed with council-licensed chauffeurs.'
+                    'Trusted by travellers from around the world',
+                    'Guest Impressions',
+                    'Consistent punctuality, immaculate vehicles and local drivers across airport arrivals, golf trips and Highland tours.',
+                    [
+                        [
+                            'name' => 'Charlotte Mercer',
+                            'location' => 'London · Heathrow to Edinburgh',
+                            'rating' => 5,
+                            'text' => 'Our evening flight into EDI was delayed by nearly two hours, yet our driver was waiting inside arrivals with a warm welcome and chilled water. Effortless from start to finish.',
+                            'service' => 'EDI Airport Transfer',
+                        ],
+                        [
+                            'name' => 'Graham & David Reid',
+                            'location' => 'Chicago · Golf Fourball',
+                            'rating' => 5,
+                            'text' => 'Four sets of hard golf travel cases and luggage fit into the V-Class with room to spare. Punctual every morning between Edinburgh, St Andrews and Kingsbarns.',
+                            'service' => 'St Andrews Golf',
+                        ],
+                        [
+                            'name' => 'Dr. Alistair & Priya Nair',
+                            'location' => 'Singapore · 3-Day Highland Tour',
+                            'rating' => 5,
+                            'text' => 'Having a local driver who knew the quiet viewpoints above Glen Coe and booked our Speyside lunch stop transformed our trip. Nothing ever felt rushed.',
+                            'service' => 'Private Highland Tour',
+                        ],
+                    ]
                 ),
 
                 // 22. Frequently Asked Questions
-                $this->faq('Frequently Asked Questions', [
-                    ['How far in advance should I reserve my Scottish chauffeur?', 'We recommend reserving airport transfers at least 12–24 hours ahead. For Peak Festival August dates, castle weddings, or multi-day Highland expeditions, booking 2–4 weeks prior secures specific flagship models.'],
-                    ['Do you track commercial and private jet flights automatically?', 'Yes. Whether you share an airline code like BA1442 or a private charter tail number, our dispatch centre monitors radar telemetry continuously and adjusts terminal positioning without late fees.'],
-                    ['What is included in your cancellation guarantee?', 'Cancel more than 24 hours before pickup for an automatic 100% refund. Inside 12 hours our concierge always seeks to accommodate flight schedule shifts.'],
-                    ['Are airport drop-off fees, bridge tolls, and UK VAT included?', 'Every fixed fare displayed by our quote engine is 100% inclusive of VAT, airport pickup/dropoff barrier fees, and all Scottish motorway tolls.'],
-                    ['Can your V-Class fleet accommodate golf foursomes with tour bags?', 'Yes. Our Mercedes-Benz V-Class Extra-Long is specifically commissioned for St Andrews, Troon, and Carnoustie golf transfers—holding up to 7 passengers plus 7 large tour cases cleanly.'],
-                    ['Where will my driver meet me at the airport?', 'Inside the arrivals hall holding a bespoke digital nameboard. You will receive your chauffeur\'s name and direct mobile number prior to landing.'],
+                $this->faq('Good to know before you book', [
+                    ['How far in advance should I reserve my Scottish chauffeur?', 'We recommend booking airport transfers at least 12–24 hours ahead. For August Festival dates, castle weddings, or multi-day Highland tours, reserving 2–4 weeks early secures your preferred vehicle class.'],
+                    ['Do you track commercial and private flights automatically?', 'Yes. Whether you provide an airline flight code such as BA1442 or a private charter tail number, we monitor live flight telemetry and adjust your pickup automatically with zero delay fees.'],
+                    ['What is your cancellation policy?', 'Cancel more than 24 hours before your scheduled pickup for a full, automatic refund. Inside 24 hours, our Edinburgh dispatch desk always does its best to accommodate schedule changes.'],
+                    ['Are airport barrier fees, tolls and UK VAT included?', 'Yes. Every fixed fare quoted online includes UK VAT, airport pickup and drop-off charges, and all bridge or motorway tolls.'],
+                    ['Can your Mercedes V-Class fit golf foursomes with travel bags?', 'Yes. Our extra-long Mercedes-Benz V-Class carries up to 7 passengers and 7 full-size hard golf travel cases comfortably.'],
+                    ['Where will my driver meet me at the airport?', 'Inside the arrivals hall holding a clear nameboard. You will also receive your driver\'s name and direct mobile number by text and email before you land.'],
                 ]),
 
                 // 23. Governance, Credentials & Compliance
                 $this->credentials(
-                    'Credentials, Licences & Passenger Safety',
-                    'Vetted Governance'
+                    'Vetted drivers, licensed vehicles and full cover',
+                    'Licensing & Safety'
                 ),
 
                 $this->block('enquiry_form', [
-                    'heading' => 'Request a Tailored Chauffeur Itinerary',
-                    'intro' => 'Highland tours, airport arrivals, or ceremonial wedding fleets—receive an itemised locked quote within 60 minutes.',
+                    'heading' => 'Plan a bespoke tour, wedding or corporate schedule',
+                    'intro' => 'Share your dates, passenger numbers and route ideas. Our Edinburgh desk replies with a clear, itemised quote within the hour.',
                     'service' => 'transfer',
                 ]),
                 // 24. Direct Dispatch Final Conversion CTA
                 $this->cta(
-                    'Reserve Your Chauffeur in Under Two Minutes',
-                    'Live fixed fares calculated instantly, transparent VAT receipts, and 24/7 dispatch supervision from Charlotte Square.',
+                    'Ready to confirm your Scottish journey?',
+                    'Calculate a fixed fare online in under two minutes, with instant VAT receipts and 24/7 dispatch support from Charlotte Square.',
                     'Calculate Quote & Book',
                     '/book',
-                    '24/7 Sovereign Dispatch'
+                    'Direct Dispatch · 24/7'
                 ),
             ]
         );
@@ -1895,14 +1918,14 @@ final class ContentSeeder extends Seeder
     private function page(string $title, string $slug, PageType $type, ?Page $parent, ?string $excerpt, array $extra = [], array $blocks = [], bool $listed = true): Page
     {
         $defaultHeroImage = match ($slug) {
-            'airports', 'edinburgh-airport' => 'images/editorial/edinburgh-fbo.png',
-            'glasgow-airport' => 'images/editorial/chauffeur-pickup.png',
-            'tours', 'edinburgh-airport-to-st-andrews' => 'images/editorial/glencoe-tour.png',
-            'services', 'weddings-and-events' => 'images/editorial/baronial-wedding.png',
-            'point-to-point' => 'images/editorial/chauffeur-pickup.png',
-            'corporate-travel', 'chauffeur-hire', 'partners', 'about', 'legal' => 'images/editorial/heritage-hq.png',
-            'contact' => 'images/editorial/glencoe-tour.png',
-            default => 'images/editorial/highlands-autumn.png',
+            'airports', 'edinburgh-airport' => 'images/landing/service-airport.jpg',
+            'glasgow-airport' => 'images/landing/city-glasgow.jpg',
+            'tours', 'edinburgh-airport-to-st-andrews' => 'images/landing/editorial-eilean-donan.jpg',
+            'services', 'weddings-and-events' => 'images/landing/occasion-wedding.jpg',
+            'point-to-point' => 'images/landing/service-intercity.jpg',
+            'corporate-travel', 'chauffeur-hire', 'partners', 'about', 'legal' => 'images/landing/editorial-charlotte-sq.jpg',
+            'contact' => 'images/landing/city-edinburgh.jpg',
+            default => 'images/landing/hero-glencoe.jpg',
         };
 
         $page = Page::query()->updateOrCreate(

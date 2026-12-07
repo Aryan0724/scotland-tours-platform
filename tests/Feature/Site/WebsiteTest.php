@@ -13,7 +13,7 @@ beforeEach(fn () => seedWebsite());
 
 it('serves the home page from the page builder, with SEO tags and menus', function (): void {
     $this->get('/')->assertOk()
-        ->assertSee('Airport transfers and private tours across Scotland')
+        ->assertSee('Private chauffeurs and bespoke tours across Scotland')
         ->assertSee('<meta name="description"', false)
         ->assertSee('Weddings &amp; events', false)       // header menu
         ->assertSee('data-quick-book', false);           // booking form

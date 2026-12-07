@@ -1,16 +1,16 @@
 @props([
-    'heading' => 'Tail-Number Telemetry & FBO Apron Transfers',
-    'eyebrow' => 'Private Aviation Protocol',
-    'subtitle' => 'Seamlessly connecting private jet charters at Edinburgh, Glasgow, and Aberdeen directly to castle estates and boardrooms.',
+    'heading' => 'Tail-Number Tracking & FBO Apron Transfers',
+    'eyebrow' => 'Private Charter Handling',
+    'subtitle' => 'Coordinating directly with ground handlers at Edinburgh Signature FBO, Glasgow Jet Centre and Aberdeen Dyce for seamless ramp-to-estate arrivals.',
     'items' => [],
 ])
 
 @php
     if (empty($items)) {
         $items = [
-            ['code' => 'EDI-FBO', 'title' => 'Signature Flight Support · Edinburgh', 'desc' => 'Direct liaison with ramp ground handlers, apron airside clearances, and discreet VIP luggage custody.', 'url' => '/airports/edinburgh-airport'],
-            ['code' => 'GLA-FBO', 'title' => 'Jet Centre · Glasgow International', 'desc' => 'Executive airside apron positioning thirty minutes prior to wheels-down regardless of weather divert.', 'url' => '/airports/glasgow-airport'],
-            ['code' => 'ABZ-HELI', 'title' => 'Aberdeen Private & Offshore Terminals', 'desc' => 'Priority executive saloons & Range Rovers serving Dyce North Sea corporate and energy charters.', 'url' => '/airports'],
+            ['code' => 'EDI-FBO', 'title' => 'Signature Flight Support · Edinburgh', 'desc' => 'Direct liaison with ramp handlers for airside clearances, tail-number tracking and discreet luggage transfer.', 'url' => '/airports/edinburgh-airport'],
+            ['code' => 'GLA-FBO', 'title' => 'Jet Centre · Glasgow Airport', 'desc' => 'Vehicles positioned airside ahead of wheels-down for West Coast transfers, Loch Lomond and Ayrshire golf.', 'url' => '/airports/glasgow-airport'],
+            ['code' => 'ABZ-HELI', 'title' => 'Aberdeen Private & Heliport Terminals', 'desc' => 'Executive saloons and 4x4s serving Dyce corporate aviation, Royal Deeside estates and energy charters.', 'url' => '/airports'],
         ];
     }
 @endphp
