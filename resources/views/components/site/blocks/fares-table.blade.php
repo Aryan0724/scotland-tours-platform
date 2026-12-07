@@ -19,8 +19,8 @@
                     <tr>
                         <th scope="row">@if ($row['page_url'] && $row['page_url'] !== $page?->getUrl())<a href="{{ $row['page_url'] }}">{{ $row['label'] }}</a>@else{{ $row['label'] }}@endif
                             @if ($row['minutes'])<span class="th-sub">About {{ $row['minutes'] }} min</span>@endif</th>
-                        @foreach ($types as $type)<td>{{ $row['fares'][$type->id] ?? '–' }}</td>@endforeach
-                        <td><a class="link" href="{{ route('site.book', ['route' => $row['route']->id]) }}">Book <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                        @foreach ($types as $type)<td data-label="{{ $type->name }}">{{ $row['fares'][$type->id] ?? '–' }}</td>@endforeach
+                        <td class="fares-book-cell"><a class="link" href="{{ route('site.book', ['route' => $row['route']->id]) }}">Book <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
                     </tr>
                 @endforeach
             </tbody>
