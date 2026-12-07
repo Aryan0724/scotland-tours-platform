@@ -10,7 +10,7 @@
         $items = [
             ['code' => 'EDI-FBO', 'title' => 'Signature Flight Support · Edinburgh', 'desc' => 'Direct liaison with ramp handlers for airside clearances, tail-number tracking and discreet luggage transfer.', 'url' => '/airports/edinburgh-airport'],
             ['code' => 'GLA-FBO', 'title' => 'Jet Centre · Glasgow Airport', 'desc' => 'Vehicles positioned airside ahead of wheels-down for West Coast transfers, Loch Lomond and Ayrshire golf.', 'url' => '/airports/glasgow-airport'],
-            ['code' => 'ABZ-HELI', 'title' => 'Aberdeen Private & Heliport Terminals', 'desc' => 'Executive saloons and 4x4s serving Dyce corporate aviation, Royal Deeside estates and energy charters.', 'url' => '/airports'],
+            ['code' => 'ABZ-HELI', 'title' => 'Aberdeen Private & Heliport Terminals', 'desc' => 'Executive saloons and 4x4s serving Dyce corporate aviation, Royal Deeside estates and energy charters.', 'url' => route('site.book', ['from' => 'Aberdeen Airport'])],
         ];
     }
 @endphp

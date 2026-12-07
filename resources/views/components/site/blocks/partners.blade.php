@@ -1,3 +1,4 @@
+@aware(['page'])
 @props([
     'heading' => 'Direct Door-to-Concierge Estate Coverage',
     'eyebrow' => 'Concierge Partnerships',
@@ -6,16 +7,54 @@
 ])
 
 @php
+    $fromName = $page?->location?->name;
+
     if (empty($items)) {
         $items = [
-            ['name' => 'The Balmoral Edinburgh', 'location' => 'Princes Street · Edinburgh', 'url' => '/airports/edinburgh-airport'],
-            ['name' => 'The Gleneagles Hotel', 'location' => 'Auchterarder · Perthshire', 'url' => '/routes/edinburgh-airport-to-gleneagles'],
-            ['name' => 'Old Course Hotel', 'location' => 'St Andrews · Fife', 'url' => '/routes/edinburgh-airport-to-st-andrews'],
-            ['name' => 'Cameron House', 'location' => 'Loch Lomond · Dunbartonshire', 'url' => '/airports/glasgow-airport'],
-            ['name' => 'The Fife Arms', 'location' => 'Braemar · Royal Deeside', 'url' => '/tours'],
-            ['name' => 'Inverlochy Castle', 'location' => 'Fort William · Highlands', 'url' => '/tours'],
-            ['name' => 'Waldorf Astoria Caledonian', 'location' => 'West End · Edinburgh', 'url' => '/airports/edinburgh-airport'],
-            ['name' => 'Prestonfield House', 'location' => 'Priestfield Road · Edinburgh', 'url' => '/airports/edinburgh-airport'],
+            [
+                'name' => 'The Balmoral Edinburgh',
+                'location' => 'Princes Street · Edinburgh',
+                'url' => route('site.book', array_filter(['from' => $fromName, 'to' => 'The Balmoral'])),
+            ],
+            [
+                'name' => 'The Gleneagles Hotel',
+                'location' => 'Auchterarder · Perthshire',
+                'url' => ($fromName && $fromName !== 'Edinburgh Airport')
+                    ? route('site.book', ['from' => $fromName, 'to' => 'Gleneagles Hotel'])
+                    : url('/routes/edinburgh-airport-to-gleneagles'),
+            ],
+            [
+                'name' => 'Old Course Hotel',
+                'location' => 'St Andrews · Fife',
+                'url' => ($fromName && $fromName !== 'Edinburgh Airport')
+                    ? route('site.book', ['from' => $fromName, 'to' => 'Old Course Hotel'])
+                    : url('/routes/edinburgh-airport-to-st-andrews'),
+            ],
+            [
+                'name' => 'Cameron House',
+                'location' => 'Loch Lomond · Dunbartonshire',
+                'url' => route('site.enquiry', ['service' => 'transfer', 'subject' => ($fromName ? "{$fromName} to " : '').'Cameron House, Loch Lomond']).'#quote-form',
+            ],
+            [
+                'name' => 'The Fife Arms',
+                'location' => 'Braemar · Royal Deeside',
+                'url' => route('site.enquiry', ['service' => 'tour', 'subject' => ($fromName ? "{$fromName} to " : '').'The Fife Arms, Braemar']).'#quote-form',
+            ],
+            [
+                'name' => 'Inverlochy Castle',
+                'location' => 'Fort William · Highlands',
+                'url' => route('site.enquiry', ['service' => 'tour', 'subject' => ($fromName ? "{$fromName} to " : '').'Inverlochy Castle, Fort William']).'#quote-form',
+            ],
+            [
+                'name' => 'Waldorf Astoria Caledonian',
+                'location' => 'West End · Edinburgh',
+                'url' => route('site.enquiry', ['service' => 'transfer', 'subject' => ($fromName ? "{$fromName} to " : '').'Waldorf Astoria Caledonian, Edinburgh']).'#quote-form',
+            ],
+            [
+                'name' => 'Prestonfield House',
+                'location' => 'Priestfield Road · Edinburgh',
+                'url' => route('site.enquiry', ['service' => 'transfer', 'subject' => ($fromName ? "{$fromName} to " : '').'Prestonfield House, Edinburgh']).'#quote-form',
+            ],
         ];
     }
 @endphp

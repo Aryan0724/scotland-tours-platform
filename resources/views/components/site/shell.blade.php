@@ -211,7 +211,7 @@
                                 </div>
                                 <div class="dropdown-footer">
                                     <a href="{{ url('/airports') }}" class="dropdown-all-link">
-                                        <span>View all airport hubs &amp; meet protocol</span>
+                                        <span>View all airport hubs</span>
                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                                     </a>
                                 </div>
