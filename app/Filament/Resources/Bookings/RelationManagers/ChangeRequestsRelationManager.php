@@ -7,6 +7,7 @@ namespace App\Filament\Resources\Bookings\RelationManagers;
 use App\Domain\Booking\Actions\ReviewChangeRequest;
 use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
+use App\Domain\Booking\Models\Booking;
 use App\Domain\Booking\Models\BookingChangeRequest;
 use App\Domain\Pricing\Engine\Money;
 use App\Models\User;
@@ -16,6 +17,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 /** Change requests from customers and partners, waiting for staff approval. */
 class ChangeRequestsRelationManager extends RelationManager
@@ -28,6 +30,22 @@ class ChangeRequestsRelationManager extends RelationManager
     public function isReadOnly(): bool
     {
         return false;
+    }
+
+    public static function getBadge(Model $ownerRecord, string $pageClass): ?string
+    {
+        if (! $ownerRecord instanceof Booking) {
+            return null;
+        }
+
+        $pending = $ownerRecord->changeRequests()->where('status', ChangeRequestStatus::Pending)->count();
+
+        return $pending > 0 ? "{$pending} pending" : null;
+    }
+
+    public static function getBadgeColor(Model $ownerRecord, string $pageClass): ?string
+    {
+        return 'warning';
     }
 
     public function table(Table $table): Table

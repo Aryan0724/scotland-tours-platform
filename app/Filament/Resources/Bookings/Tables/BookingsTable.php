@@ -6,6 +6,7 @@ namespace App\Filament\Resources\Bookings\Tables;
 
 use App\Domain\Booking\Enums\BookingSource;
 use App\Domain\Booking\Enums\BookingStatus;
+use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Enums\PaymentStatus;
 use App\Domain\Booking\Models\Booking;
 use App\Filament\Resources\Bookings\BookingActions;
@@ -58,6 +59,12 @@ final class BookingsTable
                     ->placeholder('Needs a driver')
                     ->color(fn (Booking $r): ?string => $r->driver_id === null && $r->status === BookingStatus::Confirmed ? 'danger' : null),
                 TextColumn::make('status')->badge()->sortable(),
+                TextColumn::make('pending_change_requests_count')
+                    ->label('Changes')
+                    ->badge()
+                    ->color('warning')
+                    ->formatStateUsing(fn (?int $state): ?string => ($state ?? 0) > 0 ? ($state === 1 ? '1 pending' : "{$state} pending") : null)
+                    ->placeholder('-'),
                 TextColumn::make('payment_status')->label('Payment')->badge()->toggleable(),
                 TextColumn::make('total_pence')
                     ->label('Fare')
@@ -100,6 +107,9 @@ final class BookingsTable
                         true: fn (Builder $q) => $q->whereNotNull('driver_id'),
                         false: fn (Builder $q) => $q->whereNull('driver_id'),
                     ),
+                Filter::make('pending_changes')
+                    ->label('Pending change requests')
+                    ->query(fn (Builder $q): Builder => $q->whereHas('changeRequests', fn (Builder $sub) => $sub->where('status', ChangeRequestStatus::Pending))),
             ])
             ->recordActions([
                 ViewAction::make(),

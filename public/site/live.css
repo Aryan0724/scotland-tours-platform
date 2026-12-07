@@ -925,6 +925,20 @@ dl.kv dt {
     height: 30px;
 }
 
+.auth-crest-wrap.has-logo {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(212, 175, 55, 0.55);
+    padding: 4px;
+    overflow: hidden;
+}
+
+.auth-crest-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
 .auth-brand-text {
     display: flex;
     flex-direction: column;
@@ -1073,6 +1087,20 @@ dl.kv dt {
 .auth-crest-svg-mobile {
     width: 24px;
     height: 24px;
+}
+
+.auth-crest-wrap-mobile.has-logo {
+    background: #FFFFFF;
+    border: 1px solid #D4AF37;
+    padding: 3px;
+    overflow: hidden;
+}
+
+.auth-crest-img-mobile {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .auth-brand-link-mobile b {
@@ -2798,6 +2826,17 @@ footer .legal button.linklike:hover {
     height: 48px;
 }
 
+.gallery-fallback-logo {
+    width: 68px;
+    height: 68px;
+    padding: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #D4AF37;
+    object-fit: contain;
+    display: block;
+}
+
 .gallery-overlay {
     position: absolute;
     inset: 0;
@@ -3670,6 +3709,20 @@ footer .legal button.linklike:hover {
     height: 28px;
 }
 
+.credential-icon-wrap.has-logo {
+    background: #FFFFFF;
+    border: 1px solid #D4AF37;
+    padding: 5px;
+    overflow: hidden;
+}
+
+.credential-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
 .credential-label {
     font-size: 0.92rem;
     font-weight: 700;
@@ -4167,6 +4220,20 @@ footer .legal button.linklike:hover {
     justify-content: center;
     margin-bottom: 14px;
     box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+}
+
+.discipline-crest-pill.has-logo {
+    background: #FFFFFF;
+    padding: 3px;
+    overflow: hidden;
+}
+
+.discipline-crest-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
 }
 
 .discipline-title {
@@ -6979,6 +7046,31 @@ body {
     .footer-nav-col:nth-child(4) {
         grid-column: 1 / -1 !important;
         margin-top: 0 !important;
+    }
+}
+
+/* Manage Booking form responsive bounds & mobile bottom-bar clearance */
+[data-manage] .grid2 > *,
+[data-manage] .field {
+    min-width: 0;
+}
+
+[data-manage] .field input,
+[data-manage] .field textarea,
+[data-manage] .field select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+    [data-manage] {
+        padding-bottom: 84px;
+    }
+
+    [data-manage] .card.card-pad {
+        padding: 18px 14px;
     }
 }
 

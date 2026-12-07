@@ -1454,7 +1454,7 @@ final class ContentSeeder extends Seeder
                     'heading' => 'A Flawless Extension of Your Concierge Desk',
                     'eyebrow' => 'Seamless Synergy',
                     'badge' => 'Hotel Partnerships',
-                    'image' => 'images/editorial/chauffeur-pickup.png',
+                    'image' => 'images/landing/journal-gleneagles.jpg',
                     'scene' => 'estate',
                     'image_side' => 'right',
                     'body' => '<p>When a guest steps off a flight at Edinburgh or Glasgow, their five-star hotel experience begins at baggage reclaim. Our chauffeurs greet them with formal dignity, handle their luggage, and provide a quiet, restorative journey straight to your porte-cochère.</p><p>We provide your front desk with a dedicated reservation portal, ensuring instant fixed pricing and zero administrative burden.</p>',

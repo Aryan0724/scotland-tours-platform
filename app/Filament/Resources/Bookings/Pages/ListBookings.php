@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Filament\Resources\Bookings\Pages;
 
 use App\Domain\Booking\Enums\BookingStatus;
+use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Models\Booking;
+use App\Domain\Booking\Models\BookingChangeRequest;
 use App\Filament\Resources\Bookings\BookingResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
@@ -37,6 +39,10 @@ class ListBookings extends ListRecords
                 ->modifyQueryUsing(fn (Builder $query) => $query->needsDriver()->where('pickup_at', '>=', now()->subHours(2)))
                 ->badge(static fn (): int => Booking::query()->needsDriver()->where('pickup_at', '>=', now()->subHours(2))->count())
                 ->badgeColor('danger'),
+            'change_requests' => Tab::make('Change requests')
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereHas('changeRequests', fn (Builder $q) => $q->where('status', ChangeRequestStatus::Pending)))
+                ->badge(static fn (): int => BookingChangeRequest::query()->where('status', ChangeRequestStatus::Pending)->count())
+                ->badgeColor('warning'),
             'pending' => Tab::make('Pending payment')
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', BookingStatus::Pending)),
             'completed' => Tab::make('Completed')

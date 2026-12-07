@@ -6,6 +6,8 @@
 ])
 
 @php
+    $crestLogoUrl = !empty($site['logo_url']) ? $site['logo_url'] : \App\Support\Site\SiteData::imageUrl('images/logo.png');
+
     if (empty($items)) {
         $items = [
             [
@@ -75,15 +77,19 @@
             @foreach ($items as $s)
                 <a href="{{ $s['url'] }}" class="discipline-card">
                     <div class="discipline-card-media">
-                        <img src="{{ asset($s['image'] ?? 'images/editorial/chauffeur-pickup.png') }}" alt="{{ $s['title'] }}" loading="lazy" decoding="async">
+                        <img src="{{ \App\Support\Site\SiteData::imageUrl($s['image'] ?? 'images/editorial/chauffeur-pickup.png') }}" alt="{{ $s['title'] }}" loading="lazy" decoding="async">
                         <div class="discipline-card-scrim"></div>
                         @if (!empty($s['badge']))
                             <span class="discipline-badge">{{ $s['badge'] }}</span>
                         @endif
                     </div>
                     <div class="discipline-card-body">
-                        <div class="discipline-crest-pill">
-                            <svg width="18" height="18" aria-hidden="true"><use href="#i-crest"/></svg>
+                        <div class="discipline-crest-pill{{ $crestLogoUrl ? ' has-logo' : '' }}">
+                            @if ($crestLogoUrl)
+                                <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] ?? 'Scotland Tours' }}" class="discipline-crest-img" loading="lazy" decoding="async">
+                            @else
+                                <svg width="18" height="18" aria-hidden="true"><use href="#i-crest"/></svg>
+                            @endif
                         </div>
                         <h3 class="discipline-title">{{ $s['title'] }}</h3>
                         <p class="discipline-desc">{{ $s['description'] }}</p>

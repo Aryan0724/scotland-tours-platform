@@ -6,6 +6,7 @@ namespace App\Domain\Booking\Actions;
 
 use App\Domain\Booking\Data\JourneyData;
 use App\Domain\Booking\Enums\ChangeRequestStatus;
+use App\Domain\Booking\Events\BookingChangeRequested;
 use App\Domain\Booking\Exceptions\BookingRuleViolation;
 use App\Domain\Booking\Models\Booking;
 use App\Domain\Booking\Models\BookingChangeRequest;
@@ -39,16 +40,45 @@ final readonly class RequestBookingChange
         $quote = null;
 
         if ($requote && ! $booking->isReturnLeg()) {
-            $quote = $this->quotes->handle($this->journeyWith($booking, $changes))['quote'];
+            $hasStoredPlaces = $this->hasResolvablePlaces($booking, $changes);
+            if ($hasStoredPlaces) {
+                $quote = $this->quotes->handle($this->journeyWith($booking, $changes))['quote'];
+            }
         }
 
-        return $booking->changeRequests()->create([
+        $changeRequest = $booking->changeRequests()->create([
             'requested_by' => $requestedBy,
             'changes' => $changes,
             'new_total_pence' => $quote?->total->pence,
             'new_quote_snapshot' => $quote?->toArray(),
             'status' => ChangeRequestStatus::Pending,
         ]);
+
+        if ($requestedBy !== 'staff') {
+            event(new BookingChangeRequested($changeRequest->loadMissing('booking.customer')));
+        }
+
+        return $changeRequest;
+    }
+
+    /** @param array<string, mixed> $changes */
+    private function hasResolvablePlaces(Booking $booking, array $changes): bool
+    {
+        $hasPickup = isset($changes['pickup'])
+            || $booking->pickup_location_id !== null
+            || ($booking->pickup_latitude !== null && $booking->pickup_longitude !== null);
+
+        if (! $hasPickup) {
+            return false;
+        }
+
+        if ($booking->service_type === ServiceType::Hourly) {
+            return true;
+        }
+
+        return isset($changes['dropoff'])
+            || $booking->dropoff_location_id !== null
+            || ($booking->dropoff_latitude !== null && $booking->dropoff_longitude !== null);
     }
 
     /** @param array<string, mixed> $changes */

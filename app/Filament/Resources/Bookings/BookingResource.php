@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Bookings;
 
+use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Models\Booking;
+use App\Domain\Booking\Models\BookingChangeRequest;
 use App\Filament\Resources\Bookings\Pages\CreateBooking;
 use App\Filament\Resources\Bookings\Pages\EditBooking;
 use App\Filament\Resources\Bookings\Pages\ListBookings;
@@ -77,7 +79,11 @@ class BookingResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->with(['customer', 'driver', 'vehicleType', 'partner']);
+        return parent::getEloquentQuery()
+            ->with(['customer', 'driver', 'vehicleType', 'partner'])
+            ->withCount([
+                'changeRequests as pending_change_requests_count' => fn (Builder $query) => $query->where('status', ChangeRequestStatus::Pending),
+            ]);
     }
 
     /** @return list<string> */
@@ -99,18 +105,30 @@ class BookingResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
-        $count = Booking::query()->needsDriver()->where('pickup_at', '<=', now()->addDays(2))->count();
+        $unassigned = Booking::query()->needsDriver()->where('pickup_at', '<=', now()->addDays(2))->count();
+        $pendingChanges = BookingChangeRequest::query()->where('status', ChangeRequestStatus::Pending)->count();
+        $total = $unassigned + $pendingChanges;
 
-        return $count > 0 ? (string) $count : null;
+        return $total > 0 ? (string) $total : null;
     }
 
     public static function getNavigationBadgeColor(): ?string
     {
-        return 'danger';
+        $unassigned = Booking::query()->needsDriver()->where('pickup_at', '<=', now()->addDays(2))->count();
+
+        return $unassigned > 0 ? 'danger' : 'warning';
     }
 
     public static function getNavigationBadgeTooltip(): ?string
     {
-        return 'Jobs in the next 48 hours that still need a driver';
+        $unassigned = Booking::query()->needsDriver()->where('pickup_at', '<=', now()->addDays(2))->count();
+        $pendingChanges = BookingChangeRequest::query()->where('status', ChangeRequestStatus::Pending)->count();
+
+        $parts = array_filter([
+            $unassigned > 0 ? "{$unassigned} needing a driver in the next 48 hours" : null,
+            $pendingChanges > 0 ? "{$pendingChanges} change requests waiting for review" : null,
+        ]);
+
+        return $parts !== [] ? implode(' · ', $parts) : 'Bookings';
     }
 }

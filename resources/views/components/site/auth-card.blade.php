@@ -1,4 +1,7 @@
 @props(['title', 'intro' => null])
+@php
+    $crestLogoUrl = !empty($site['logo_url']) ? $site['logo_url'] : \App\Support\Site\SiteData::imageUrl('images/logo.png');
+@endphp
 <x-site.shell :title="$title" noindex :bare="true">
 <div class="auth-split">
     {{-- Left Editorial Showcase Panel --}}
@@ -8,8 +11,12 @@
 
         <div class="auth-editorial-top">
             <a href="{{ url('/') }}" class="auth-brand-link">
-                <div class="auth-crest-wrap">
-                    <svg class="auth-crest-svg" aria-hidden="true"><use href="#i-crest"/></svg>
+                <div class="auth-crest-wrap{{ $crestLogoUrl ? ' has-logo' : '' }}">
+                    @if ($crestLogoUrl)
+                        <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] ?? 'Scotland Tours' }}" class="auth-crest-img">
+                    @else
+                        <svg class="auth-crest-svg" aria-hidden="true"><use href="#i-crest"/></svg>
+                    @endif
                 </div>
                 <div class="auth-brand-text">
                     <span class="auth-brand-name">Scotland Tours</span>
@@ -51,8 +58,12 @@
     <main class="auth-main">
         <div class="auth-mobile-header">
             <a href="{{ url('/') }}" class="auth-brand-link-mobile">
-                <div class="auth-crest-wrap-mobile">
-                    <svg class="auth-crest-svg-mobile" aria-hidden="true"><use href="#i-crest"/></svg>
+                <div class="auth-crest-wrap-mobile{{ $crestLogoUrl ? ' has-logo' : '' }}">
+                    @if ($crestLogoUrl)
+                        <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] ?? 'Scotland Tours' }}" class="auth-crest-img-mobile">
+                    @else
+                        <svg class="auth-crest-svg-mobile" aria-hidden="true"><use href="#i-crest"/></svg>
+                    @endif
                 </div>
                 <div>
                     <b>Scotland Tours</b>

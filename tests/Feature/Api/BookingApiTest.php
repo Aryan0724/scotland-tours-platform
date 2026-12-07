@@ -7,6 +7,7 @@ use App\Domain\Booking\Models\Booking;
 use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\VehicleType;
 use App\Domain\Customer\Models\Customer;
+use App\Domain\Messaging\Notifications\StaffAlert;
 use App\Domain\Payments\Contracts\PaymentGateway;
 use App\Models\User;
 use App\Support\Api\ManageToken;
@@ -14,6 +15,7 @@ use App\Support\Auth\Role;
 use Illuminate\Support\Facades\Notification;
 
 use function Tests\Feature\seedPlatform;
+use function Tests\Feature\staff;
 
 beforeEach(function (): void {
     seedPlatform();
@@ -107,6 +109,7 @@ it('lets a customer look up, preview and cancel with the manage token only', fun
 });
 
 it('records a change request for staff to approve, priced up front', function (): void {
+    $manager = staff(Role::OperationsManager);
     $this->postJson('/api/v1/bookings', bookingPayload(['payment_method' => 'pay_driver']))->assertCreated();
     $booking = Booking::query()->firstOrFail();
 
@@ -118,6 +121,8 @@ it('records a change request for staff to approve, priced up front', function ()
 
     expect($booking->changeRequests()->count())->toBe(1)
         ->and($booking->refresh()->total_pence)->toBe(3500); // unchanged until approved
+
+    Notification::assertSentTo($manager, StaffAlert::class, fn (StaffAlert $alert): bool => str_contains($alert->title, $booking->reference));
 });
 
 it('leaves the booking pending if the card provider fails', function (): void {

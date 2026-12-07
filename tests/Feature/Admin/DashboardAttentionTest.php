@@ -20,6 +20,7 @@ it('surfaces failed payments and tickets to answer for a manager', function (): 
 
     Livewire::test(OperationsOverview::class)
         ->assertSee('Failed payments')
+        ->assertSee('Change requests')
         ->assertSee('Tickets to answer');
 });
 
@@ -29,5 +30,6 @@ it('hides the finance and helpdesk stats from a role without those permissions',
 
     Livewire::test(OperationsOverview::class)
         ->assertDontSee('Failed payments')
+        ->assertDontSee('Change requests')
         ->assertDontSee('Tickets to answer');
 });

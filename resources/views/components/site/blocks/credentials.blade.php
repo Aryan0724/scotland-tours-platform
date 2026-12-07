@@ -5,6 +5,8 @@
 ])
 
 @php
+    $crestLogoUrl = !empty($site['logo_url']) ? $site['logo_url'] : \App\Support\Site\SiteData::imageUrl('images/logo.png');
+
     if (empty($items)) {
         $items = [
             ['icon' => 'shield', 'label' => 'Council Private Hire Licensed', 'desc' => 'Plated and inspected under City of Edinburgh and Scottish local authority private hire regulations.'],
@@ -32,8 +34,12 @@
         <div class="credentials-grid">
             @foreach ($items as $item)
                 <div class="credential-card">
-                    <div class="credential-icon-wrap">
-                        <svg class="credential-icon" viewBox="0 0 24 24"><use href="#i-crest"/></svg>
+                    <div class="credential-icon-wrap{{ $crestLogoUrl ? ' has-logo' : '' }}">
+                        @if ($crestLogoUrl)
+                            <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] ?? 'Scotland Tours' }}" class="credential-logo-img" loading="lazy" decoding="async">
+                        @else
+                            <svg class="credential-icon" viewBox="0 0 24 24"><use href="#i-crest"/></svg>
+                        @endif
                     </div>
                     <strong class="credential-label">{{ $item['label'] }}</strong>
                     <p class="credential-desc">{{ $item['desc'] }}</p>

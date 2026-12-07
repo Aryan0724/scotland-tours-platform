@@ -7,6 +7,7 @@ namespace App\Domain\Messaging\Listeners;
 use App\Domain\Booking\Enums\BookingStatus;
 use App\Domain\Booking\Events\BookingCancelled;
 use App\Domain\Booking\Events\BookingChanged;
+use App\Domain\Booking\Events\BookingChangeRequested;
 use App\Domain\Booking\Events\BookingCompleted;
 use App\Domain\Booking\Events\BookingConfirmed;
 use App\Domain\Booking\Events\BookingCreated;
@@ -50,6 +51,7 @@ final readonly class BookingMessages
         $events->listen(BookingCancelled::class, [self::class, 'onCancelled']);
         $events->listen(BookingRefunded::class, [self::class, 'onRefunded']);
         $events->listen(BookingChanged::class, [self::class, 'onChanged']);
+        $events->listen(BookingChangeRequested::class, [self::class, 'onChangeRequested']);
         $events->listen(LeadCaptured::class, [self::class, 'onLeadCaptured']);
     }
 
@@ -166,6 +168,28 @@ final readonly class BookingMessages
         $event->booking->driver?->notify(new TemplatedNotification('driver_job_changed', $event->booking));
     }
 
+    public function onChangeRequested(BookingChangeRequested $event): void
+    {
+        $request = $event->changeRequest->loadMissing('booking.customer');
+        $b = $request->booking;
+
+        $summary = implode(', ', array_map(
+            static fn (string|int $field): string => str_replace('_', ' ', (string) $field),
+            array_keys($request->changes),
+        ));
+
+        $fare = $request->new_total_pence !== null
+            ? ' · New fare: '.Money::pence($request->new_total_pence)->format()
+            : '';
+
+        $this->alertStaff([Permission::BookingsApproveChanges, Permission::BookingsUpdate], new StaffAlert(
+            "Change request on {$b->reference}",
+            ucfirst($request->requested_by)." requested changes ({$summary}){$fare}",
+            $this->adminUrl($b),
+            'warning',
+        ));
+    }
+
     public function onLeadCaptured(LeadCaptured $event): void
     {
         if (! $this->settings->alert_on_new_lead) {
@@ -184,9 +208,10 @@ final readonly class BookingMessages
             : $this->alertStaff(Permission::CrmManage, $alert);
     }
 
-    private function alertStaff(string $permission, StaffAlert $alert): void
+    /** @param  string|list<string>  $permissions */
+    private function alertStaff(string|array $permissions, StaffAlert $alert): void
     {
-        $staff = User::permission($permission)->where('is_active', true)->get();
+        $staff = User::permission($permissions)->where('is_active', true)->get();
         Notification::send($staff, $alert);
 
         foreach ($this->settings->alert_emails as $email) {

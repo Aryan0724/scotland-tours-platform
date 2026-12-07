@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Filament\Widgets;
 
+use App\Domain\Booking\Enums\ChangeRequestStatus;
 use App\Domain\Booking\Models\Booking;
+use App\Domain\Booking\Models\BookingChangeRequest;
 use App\Domain\Crm\Models\Lead;
 use App\Domain\Fleet\Models\Document;
 use App\Domain\Helpdesk\Models\Ticket;
@@ -12,6 +14,7 @@ use App\Domain\Payments\Enums\PaymentRecordStatus;
 use App\Domain\Payments\Models\Payment;
 use App\Domain\Pricing\Engine\Money;
 use App\Filament\Pages\Dispatch;
+use App\Filament\Resources\Bookings\BookingResource;
 use App\Filament\Resources\Leads\LeadResource;
 use App\Filament\Resources\Payments\PaymentResource;
 use App\Filament\Resources\Tickets\TicketResource;
@@ -94,6 +97,16 @@ class OperationsOverview extends StatsOverviewWidget
                 ->icon('heroicon-o-credit-card')
                 ->color($failed > 0 ? 'danger' : 'success')
                 ->url($failed > 0 ? PaymentResource::getUrl('index') : null);
+        }
+
+        if ($user?->can(Permission::BookingsApproveChanges) || $user?->can(Permission::BookingsUpdate)) {
+            $pendingChanges = BookingChangeRequest::query()->where('status', ChangeRequestStatus::Pending)->count();
+            $stats[] = Stat::make('Change requests', (string) $pendingChanges)
+                ->description($pendingChanges > 0 ? 'Customer amendments waiting' : 'No pending changes')
+                ->descriptionIcon($pendingChanges > 0 ? 'heroicon-m-pencil-square' : 'heroicon-m-check-badge')
+                ->icon('heroicon-o-arrow-path')
+                ->color($pendingChanges > 0 ? 'warning' : 'success')
+                ->url(BookingResource::getUrl('index', ['tab' => 'change_requests']));
         }
 
         if ($user?->can(Permission::HelpdeskView)) {

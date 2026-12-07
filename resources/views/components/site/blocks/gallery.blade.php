@@ -22,6 +22,10 @@
             @endif
         </div>
 
+        @php
+            $crestLogoUrl = !empty($site['logo_url']) ? $site['logo_url'] : \App\Support\Site\SiteData::imageUrl('images/logo.png');
+        @endphp
+
         <div class="gallery-grid">
             @foreach ($items as $item)
                 @php
@@ -40,7 +44,11 @@
                             <img src="{{ $imgUrl }}" alt="{{ $item['title'] ?? 'Gallery image' }}" loading="lazy" class="gallery-img">
                         @else
                             <div class="gallery-fallback">
-                                <svg class="gallery-fallback-icon" viewBox="0 0 24 24"><use href="#i-crest"/></svg>
+                                @if ($crestLogoUrl)
+                                    <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] ?? 'Scotland Tours' }}" class="gallery-fallback-logo" loading="lazy" decoding="async">
+                                @else
+                                    <svg class="gallery-fallback-icon" viewBox="0 0 24 24"><use href="#i-crest"/></svg>
+                                @endif
                             </div>
                         @endif
 
