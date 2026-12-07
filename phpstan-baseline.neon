@@ -67,19 +67,7 @@ parameters:
 			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
 
 		-
-			message: '#^Parameter \#1 \$array of function array_intersect_key expects array, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
-
-		-
 			message: '#^Parameter \#1 \$status of static method App\\Domain\\Booking\\Exceptions\\BookingRuleViolation\:\:notEditable\(\) expects App\\Domain\\Booking\\Enums\\BookingStatus, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
-
-		-
-			message: '#^Parameter \#2 \$changes of class App\\Domain\\Booking\\Events\\BookingChanged constructor expects array\<string, mixed\>, string given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Domain/Booking/Actions/ReviewChangeRequest.php
@@ -815,24 +803,6 @@ parameters:
 			identifier: method.nonObject
 			count: 1
 			path: app/Filament/Resources/Bookings/BookingResource.php
-
-		-
-			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<\(int\|string\), mixed\>\|iterable\<\(int\|string\), mixed\>\|null, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Filament/Resources/Bookings/RelationManagers/ChangeRequestsRelationManager.php
-
-		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: app/Filament/Resources/Bookings/RelationManagers/ChangeRequestsRelationManager.php
-
-		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: app/Filament/Resources/Bookings/RelationManagers/ChangeRequestsRelationManager.php
 
 		-
 			message: '#^Cannot call method getLabel\(\) on string\.$#'

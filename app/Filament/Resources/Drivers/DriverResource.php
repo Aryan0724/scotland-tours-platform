@@ -58,7 +58,6 @@ class DriverResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'first_name';
 
-    /** @return Builder<Driver> */
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()->with(['vehicle', 'wallet']);
