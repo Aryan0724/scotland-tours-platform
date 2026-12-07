@@ -96,6 +96,21 @@
             'desc' => 'Executive arrivals & West Coast transfers',
             'url' => url('/airports/glasgow-airport'),
         ],
+        [
+            'title' => 'Dundee Airport (DND)',
+            'desc' => 'St Andrews Links & private charter arrivals',
+            'url' => url('/airports/dundee-airport'),
+        ],
+        [
+            'title' => 'Aberdeen Airport (ABZ)',
+            'desc' => 'Dyce terminals, heliports & Royal Deeside',
+            'url' => url('/airports/aberdeen-airport'),
+        ],
+        [
+            'title' => 'Inverness Airport (INV)',
+            'desc' => 'Dalcross Highland & Loch Ness gateway',
+            'url' => url('/airports/inverness-airport'),
+        ],
     ];
 @endphp
 <!DOCTYPE html>

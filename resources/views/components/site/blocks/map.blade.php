@@ -12,7 +12,7 @@
             ['name' => 'Glasgow', 'region' => 'Greater Glasgow & Clyde', 'code' => 'GLA', 'transfer_time' => '20 mins', 'from_price' => '£55', 'tagline' => 'George Square & West Coast links', 'url' => '/airports/glasgow-airport'],
             ['name' => 'St Andrews', 'region' => 'Kingdom of Fife', 'code' => 'GOLF', 'transfer_time' => '70 mins', 'from_price' => '£160', 'tagline' => 'Old Course Golf Links & Rusacks', 'url' => '/routes/edinburgh-airport-to-st-andrews'],
             ['name' => 'Gleneagles', 'region' => 'Perthshire Estates', 'code' => 'HOTEL', 'transfer_time' => '55 mins', 'from_price' => '£140', 'tagline' => '850-Acre Five-Star Resort & PGA', 'url' => '/routes/edinburgh-airport-to-gleneagles'],
-            ['name' => 'Aberdeen', 'region' => 'Royal Deeside & North East', 'code' => 'ABZ', 'transfer_time' => '120 mins', 'from_price' => '£260', 'tagline' => 'Dyce Terminal & Commercial Hub', 'url' => route('site.book', ['from' => 'Aberdeen Airport'])],
+            ['name' => 'Aberdeen', 'region' => 'Royal Deeside & North East', 'code' => 'ABZ', 'transfer_time' => '120 mins', 'from_price' => '£260', 'tagline' => 'Dyce Terminal & Commercial Hub', 'url' => '/airports/aberdeen-airport'],
             ['name' => 'Highlands & Skye', 'region' => 'Glen Coe & Loch Ness', 'code' => 'TOUR', 'transfer_time' => 'Full Day', 'from_price' => '£495', 'tagline' => 'Private Range Rover Bespoke Expeditions', 'url' => '/tours'],
         ];
     }

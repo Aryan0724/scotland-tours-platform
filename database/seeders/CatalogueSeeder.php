@@ -43,8 +43,12 @@ final class CatalogueSeeder extends Seeder
             'Your driver waits in the arrivals hall holding a name board, beside the Costa Coffee opposite the exit from baggage reclaim.'],
         'glasgow-airport' => [LocationType::Airport, 'Glasgow Airport', 'GLA', 'Paisley PA3 2SW', 'PA3 2SW', 55.8719, -4.4331, null, 60,
             'Your driver waits in international arrivals holding a name board, by the WHSmith.'],
-        'aberdeen-airport' => [LocationType::Airport, 'Aberdeen Airport', 'ABZ', 'Dyce, Aberdeen AB21 7DU', 'AB21 7DU', 57.2019, -2.1978, null, 60, null],
-        'inverness-airport' => [LocationType::Airport, 'Inverness Airport', 'INV', 'Inverness IV2 7JB', 'IV2 7JB', 57.5425, -4.0475, null, 60, null],
+        'aberdeen-airport' => [LocationType::Airport, 'Aberdeen Airport', 'ABZ', 'Dyce, Aberdeen AB21 7DU', 'AB21 7DU', 57.2019, -2.1978, null, 60,
+            'Your driver waits inside the main terminal arrivals concourse holding a name board.'],
+        'inverness-airport' => [LocationType::Airport, 'Inverness Airport', 'INV', 'Inverness IV2 7JB', 'IV2 7JB', 57.5425, -4.0475, null, 60,
+            'Your driver waits inside the terminal arrivals hall holding a name board.'],
+        'dundee-airport' => [LocationType::Airport, 'Dundee Airport', 'DND', 'Riverside Drive, Dundee DD2 1UH', 'DD2 1UH', 56.4525, -3.0258, null, 60,
+            'Your driver waits inside the main terminal arrivals concourse holding a name board.'],
         'edinburgh-waverley' => [LocationType::Station, 'Edinburgh Waverley station', null, 'Edinburgh EH1 1BB', 'EH1 1BB', 55.9520, -3.1890, 'edinburgh-city-centre', 20,
             'Meet at the main ticket hall, under the departure boards.'],
         'glasgow-central' => [LocationType::Station, 'Glasgow Central station', null, 'Gordon Street, Glasgow G1 3SL', 'G1 3SL', 55.8590, -4.2580, 'glasgow-city-centre', 20, null],
@@ -67,6 +71,7 @@ final class CatalogueSeeder extends Seeder
         ['Edinburgh city centre to South Queensferry cruise pier', 'zone:edinburgh-city-centre', 'location:south-queensferry-cruise', 10, 30, ['saloon' => 4000, 'executive' => 8000, 'mpv' => 9000, 'minibus' => 13000]],
         ['Inverness Airport to Inverness', 'location:inverness-airport', 'zone:inverness', 9, 15, ['saloon' => 3000, 'executive' => 6000, 'mpv' => 7000, 'minibus' => 10000]],
         ['Aberdeen Airport to Aberdeen city', 'location:aberdeen-airport', 'zone:aberdeen-city', 7, 20, ['saloon' => 3000, 'executive' => 6000, 'mpv' => 7000, 'minibus' => 10000]],
+        ['Dundee Airport to St Andrews', 'location:dundee-airport', 'zone:st-andrews', 15, 25, ['saloon' => 5500, 'executive' => 9500, 'mpv' => 11000, 'minibus' => 15500]],
     ];
 
     public function run(): void
