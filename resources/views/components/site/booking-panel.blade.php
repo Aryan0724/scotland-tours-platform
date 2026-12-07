@@ -45,8 +45,8 @@
                 <div class="field go"><button class="btn lg" type="submit" aria-label="Choose your car and view live fixed fares"><span class="label">Choose your car</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
             </div>
             <div class="row2">
-                <div class="step"><span class="lbl">Passengers</span><span class="ctl"><button type="button" data-step="pax" data-d="-1" aria-label="Fewer passengers">−</button><output data-out="pax" aria-live="polite">2</output><button type="button" data-step="pax" data-d="1" aria-label="More passengers">+</button></span></div>
-                <div class="step"><span class="lbl">Luggage</span><span class="ctl"><button type="button" data-step="bags" data-d="-1" aria-label="Fewer bags">−</button><output data-out="bags" aria-live="polite">2</output><button type="button" data-step="bags" data-d="1" aria-label="More bags">+</button></span></div>
+                <div class="step"><span class="lbl">Passengers</span><span class="ctl"><button type="button" data-step="pax" data-d="-1" aria-label="Fewer passengers">−</button><output data-out="pax" aria-live="polite">1</output><button type="button" data-step="pax" data-d="1" aria-label="More passengers">+</button></span></div>
+                <div class="step"><span class="lbl">Luggage</span><span class="ctl"><button type="button" data-step="bags" data-d="-1" aria-label="Fewer bags">−</button><output data-out="bags" aria-live="polite">1</output><button type="button" data-step="bags" data-d="1" aria-label="More bags">+</button></span></div>
                 <label class="check"><input type="checkbox" name="return"> Add return journey</label>
                 <div class="estimate" aria-live="polite" hidden><span class="small muted">Est. from</span> <b data-estimate></b></div>
             </div>

@@ -35,7 +35,7 @@
             <div class="pagehead-quick-actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px">
                 @if (!empty($site['phone']))
                     <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}" class="btn btn-sovereign" style="padding:9px 18px;font-size:0.86rem;height:40px">
-                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                         <span>Dispatch: {{ $site['phone'] }}</span>
                     </a>
                 @endif
@@ -47,7 +47,7 @@
                 @endif
                 <a href="{{ route('site.enquiry') }}" class="btn ghost sm" style="border:1px solid rgba(212,175,55,0.4);color:#D4AF37;padding:9px 16px;height:40px;display:inline-flex;align-items:center;gap:6px">
                     <span>Request Bespoke Quote</span>
-                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
             </div>
         @endif

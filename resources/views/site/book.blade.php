@@ -32,8 +32,8 @@
                     <div class="field" id="b-hoursF" hidden><label for="b-hours">Hours</label><select id="b-hours"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option value="8">Full day (8 hours)</option></select></div>
                 </div>
                 <div class="row2" style="padding:0">
-                    <div class="step"><span class="lbl">Passengers</span><span class="ctl"><button type="button" data-n="pax" data-d="-1" aria-label="Fewer passengers">−</button><output id="b-pax">2</output><button type="button" data-n="pax" data-d="1" aria-label="More passengers">+</button></span></div>
-                    <div class="step"><span class="lbl">Large cases</span><span class="ctl"><button type="button" data-n="bags" data-d="-1" aria-label="Fewer cases">−</button><output id="b-bags">2</output><button type="button" data-n="bags" data-d="1" aria-label="More cases">+</button></span></div>
+                    <div class="step"><span class="lbl">Passengers</span><span class="ctl"><button type="button" data-n="pax" data-d="-1" aria-label="Fewer passengers">−</button><output id="b-pax">1</output><button type="button" data-n="pax" data-d="1" aria-label="More passengers">+</button></span></div>
+                    <div class="step"><span class="lbl">Large cases</span><span class="ctl"><button type="button" data-n="bags" data-d="-1" aria-label="Fewer cases">−</button><output id="b-bags">1</output><button type="button" data-n="bags" data-d="1" aria-label="More cases">+</button></span></div>
                     <label class="check" for="b-ret" id="b-retL"><input type="checkbox" id="b-ret"> Add a return journey</label>
                 </div>
                 <div class="grid2" id="b-retF" hidden>

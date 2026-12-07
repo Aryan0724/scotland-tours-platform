@@ -320,7 +320,7 @@
 
   // ---------------------------------------------------------------- quick booking panel (home and landing pages)
   $$('form[data-quick-book]').forEach(function (form) {
-    var state = { mode: form.dataset.mode || 'transfer', pax: 2, bags: 2 };
+    var state = { mode: form.dataset.mode || 'transfer', pax: 1, bags: 1 };
     var from = form.elements.from, to = form.elements.to, when = form.elements.when;
     var dl = $('datalist', form), est = $('[data-estimate]', form), err = $('[data-error]', form);
     when.value = tomorrowAt(10);
@@ -398,7 +398,7 @@
     var draft = hasExplicitPrefill ? {} : (store.get('st:draft') || {});
     var rawMode = draft.mode || prefill.mode || 'transfer';
     var normalizedMode = rawMode === 'tour' ? 'hourly' : (rawMode === 'p2p' ? 'transfer' : rawMode);
-    var S = { step: 0, mode: normalizedMode, pax: Number(draft.pax || prefill.pax || 2), bags: Number(draft.bags != null ? draft.bags : (prefill.bags != null ? prefill.bags : 2)),
+    var S = { step: 0, mode: normalizedMode, pax: Number(draft.pax || prefill.pax || 1), bags: Number(draft.bags != null ? draft.bags : (prefill.bags != null ? prefill.bags : 1)),
       quotes: [], vehicle: null, quote: null, extras: {}, promo: '', partner: flow.dataset.partner || draft.partner || null, booking: null, token: null };
     var maxPax = Number(flow.dataset.maxPax || 16);
     var el = { from: $('#b-from'), to: $('#b-to'), when: $('#b-when'), flight: $('#b-flight'), hours: $('#b-hours'), ret: $('#b-ret'), retWhen: $('#b-retWhen'), retFlight: $('#b-retFlight'),
