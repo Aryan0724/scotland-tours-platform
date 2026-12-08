@@ -16,6 +16,8 @@
         robots: $noindex ? 'noindex, nofollow' : null,
     );
     // Built here: Blade's @json can't parse a multi-line array literal.
+    $crestLogoUrl = !empty($site['logo_url']) ? $site['logo_url'] : \App\Support\Site\SiteData::imageUrl('images/logo.png');
+
     $stConfig = [
         'api' => url('/api/v1'),
         'stripeKey' => config('scotland.payments.gateway') === 'stripe' ? config('scotland.payments.stripe_key') : null,
@@ -158,8 +160,8 @@
 <header class="top">
     <div class="wrap">
         <a class="brand" href="{{ url('/') }}" aria-label="{{ $site['name'] }} home">
-            @if (!empty($site['logo_url']))
-                <img src="{{ $site['logo_url'] }}" alt="{{ $site['name'] }}" style="height:34px;width:auto;object-fit:contain">
+            @if ($crestLogoUrl)
+                <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] }}" style="height:34px;width:auto;object-fit:contain">
             @else
                 <span class="brand-crest-box">
                     <svg class="crest-svg" aria-hidden="true" width="26" height="26"><use href="#i-crest"/></svg>
@@ -367,8 +369,8 @@
     <div class="mobile-drawer-body">
         <div class="mobile-drawer-top">
             <div class="drawer-brand">
-                @if (!empty($site['logo_url']))
-                    <img src="{{ $site['logo_url'] }}" alt="{{ $site['name'] }}" style="height:26px;width:auto;object-fit:contain">
+                @if ($crestLogoUrl)
+                    <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] }}" style="height:26px;width:auto;object-fit:contain">
                 @else
                     <span class="brand-crest-box">
                         <svg class="crest-svg" aria-hidden="true" width="24" height="24"><use href="#i-crest"/></svg>
@@ -436,8 +438,8 @@
         <div class="cols">
             <div class="footer-brand-col">
                 <a class="brand" href="{{ url('/') }}">
-                    @if (!empty($site['logo_url']))
-                        <img src="{{ $site['logo_url'] }}" alt="{{ $site['name'] }}" style="height:36px;width:auto;object-fit:contain;margin-bottom:8px">
+                    @if ($crestLogoUrl)
+                        <img src="{{ $crestLogoUrl }}" alt="{{ $site['name'] }}" style="height:36px;width:auto;object-fit:contain;margin-bottom:8px">
                     @else
                         <span class="brand-crest-box">
                             <svg class="crest-svg" aria-hidden="true" width="28" height="28"><use href="#i-crest"/></svg>

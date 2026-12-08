@@ -1,4 +1,7 @@
 @props(['heading' => '', 'text' => null, 'button_label' => 'Request a tailored quote', 'button_url' => null, 'show_phone' => true])
+@php
+    $crestLogoUrl = !empty($site['logo_url']) ? $site['logo_url'] : \App\Support\Site\SiteData::imageUrl('images/logo.png');
+@endphp
 <section class="band conversion-hub-section" aria-label="Book or enquire">
     <div class="wrap">
         <div class="conversion-box">
@@ -20,7 +23,11 @@
                 </div>
             </div>
             <div class="conversion-crest-watermark" aria-hidden="true">
-                <svg width="220" height="220" viewBox="0 0 64 64"><use href="#i-crest"/></svg>
+                @if ($crestLogoUrl)
+                    <img src="{{ $crestLogoUrl }}" alt="" class="conversion-crest-img" loading="lazy" decoding="async">
+                @else
+                    <svg width="220" height="220" viewBox="0 0 64 64"><use href="#i-crest"/></svg>
+                @endif
             </div>
         </div>
     </div>

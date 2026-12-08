@@ -506,14 +506,18 @@
     function renderCars() {
       el.cars.innerHTML = S.quotes.map(function (q) {
         var v = q.vehicle_type, sel = S.vehicle === v.id;
+        var thumb = v.image_url
+          ? '<span class="thumb"><img src="' + esc(v.image_url) + '" alt="' + esc(v.name) + '" loading="lazy"></span>'
+          : '<span class="thumb"><canvas data-scene="' + sceneFor(v) + '" aria-hidden="true"></canvas></span>';
         return '<label class="choice"><input type="radio" name="car" value="' + v.id + '"' + (sel ? ' checked' : '') + '>' +
-          '<span class="thumb"><canvas data-scene="' + sceneFor(v) + '" aria-hidden="true"></canvas></span>' +
+          thumb +
           '<span><h3>' + esc(v.name) + '</h3>' + (v.example_models ? '<span class="sub">' + esc(v.example_models) + '</span>' : '') +
           '<span class="cap"><span><svg aria-hidden="true"><use href="#i-people"/></svg>' + v.passengers + ' passengers</span>' +
           '<span><svg aria-hidden="true"><use href="#i-bag"/></svg>' + v.luggage + ' large cases</span></span></span>' +
           '<span class="amt"><b>' + esc(q.total.formatted) + '</b><small>' + (q.tax.included ? 'incl. VAT' : '+ VAT') + '</small></span>' +
           '<span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span></label>';
       }).join('') || '<p class="notice warn">No car fits this group. <a href="/enquiry">Ask us for a quote</a>.</p>';
+      if (window.Scenes && window.Scenes.all) window.Scenes.all();
       $$('input[name=car]', el.cars).forEach(function (r) {
         r.addEventListener('change', function () {
           S.vehicle = Number(r.value);

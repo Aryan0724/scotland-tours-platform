@@ -2685,11 +2685,20 @@ footer .legal button.linklike:hover {
 
 .conversion-crest-watermark {
     position: absolute;
-    right: -40px;
-    bottom: -40px;
+    right: -28px;
+    bottom: -28px;
     color: rgba(212, 175, 55, 0.08);
     pointer-events: none;
     z-index: 1;
+}
+
+.conversion-crest-img {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1) sepia(0.85) saturate(2.2) hue-rotate(8deg);
+    opacity: 0.14;
 }
 
 @media (max-width: 640px) {
@@ -2804,6 +2813,7 @@ footer .legal button.linklike:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     transition: transform 0.6s var(--ease);
 }
 
@@ -7145,4 +7155,33 @@ body {
     --fg: #F5E096;
     --bd: #E6C768;
     box-shadow: none;
+}
+
+/* Facts Row Enhancements (adaptive columns + tour CTA cell) */
+@media (min-width: 700px) {
+    .facts-row {
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+}
+
+.facts-row .facts-row-action {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.facts-row dd.facts-row-cta {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+}
+
+.choice .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }

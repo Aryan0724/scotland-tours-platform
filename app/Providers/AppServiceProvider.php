@@ -95,6 +95,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
 use Spatie\Activitylog\Models\Activity;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Permission\Models\Role as SpatieRole;
 use Stripe\StripeClient;
 
@@ -281,11 +282,19 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(NotificationSent::class, [LogMailNotifications::class, 'sent']);
         Event::listen(NotificationFailed::class, [LogMailNotifications::class, 'failed']);
 
-        // Any change to a pricing record refreshes the cached rate catalogue.
-        foreach ([TransferRoute::class, RouteFare::class, VehicleRate::class, Surcharge::class, Extra::class, Location::class, Zone::class] as $model) {
+        // Any change to a pricing record or vehicle image refreshes the cached catalogue and website fleet images.
+        foreach ([TransferRoute::class, RouteFare::class, VehicleRate::class, VehicleType::class, Vehicle::class, Surcharge::class, Extra::class, Location::class, Zone::class] as $model) {
             $model::saved(static fn () => app(PricingCache::class)->bump());
             $model::deleted(static fn () => app(PricingCache::class)->bump());
         }
+
+        $bumpOnVehicleMedia = static function (Media $media): void {
+            if (in_array($media->model_type, ['vehicle', Vehicle::class], true)) {
+                app(PricingCache::class)->bump();
+            }
+        };
+        Media::saved($bumpOnVehicleMedia);
+        Media::deleted($bumpOnVehicleMedia);
 
         // Logins and failed login attempts go to the activity log (admin guide section 15).
         Event::listen(Login::class, static function (Login $event): void {

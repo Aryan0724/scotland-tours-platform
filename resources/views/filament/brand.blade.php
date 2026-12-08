@@ -15,6 +15,10 @@
     } catch (\Throwable) {
         // Settings may not be migrated yet.
     }
+
+    if ($logoUrl === null && is_file(public_path('images/logo.png'))) {
+        $logoUrl = asset('images/logo.png').'?v='.filemtime(public_path('images/logo.png'));
+    }
 @endphp
 
 <div class="st-brand-lockup">

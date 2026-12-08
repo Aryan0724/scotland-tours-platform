@@ -9,6 +9,7 @@ use App\Domain\Catalog\Models\TransferRoute;
 use App\Domain\Catalog\Models\VehicleType;
 use App\Domain\Content\Models\Page;
 use App\Domain\Content\Models\Review;
+use App\Domain\Fleet\Models\Vehicle;
 use App\Domain\Pricing\Engine\Money;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -116,7 +117,129 @@ final class SiteData
             return asset($path).$version;
         }
 
-        return asset('storage/'.ltrim($path, '/'));
+        $clean = ltrim($path, '/');
+        $storageFull = storage_path('app/public/'.$clean);
+        $version = is_file($storageFull) ? '?v='.filemtime($storageFull) : '';
+
+        return asset('storage/'.$clean).$version;
+    }
+
+    /** Resolved image URL for a bookable vehicle class (admin upload, fleet photo, or default). */
+    public static function vehicleTypeImageUrl(VehicleType $type): ?string
+    {
+        if (filled($type->image_path)) {
+            return self::imageUrl($type->image_path);
+        }
+
+        $admin = self::adminFleetImages();
+        $code = strtolower((string) $type->code);
+        if (isset($admin['types'][$code])) {
+            return $admin['types'][$code];
+        }
+
+        $fallback = match ($code) {
+            'saloon' => 'images/landing/fleet-eclass.jpg',
+            'executive' => 'images/landing/fleet-sclass.jpg',
+            'mpv', 'minibus' => 'images/landing/fleet-vclass.jpg',
+            'suv', 'range-rover' => 'images/landing/fleet-rangerover.jpg',
+            default => null,
+        };
+
+        return $fallback !== null ? self::imageUrl($fallback) : null;
+    }
+
+    /**
+     * Resolves a fleet card image, letting page-specific uploads win while propagating
+     * admin updates made in Vehicle types or Fleet vehicles to default fleet cards.
+     */
+    public static function fleetImageUrl(?string $configuredImage, ?string $title = null, ?string $tag = null): ?string
+    {
+        $configured = filled($configuredImage) ? $configuredImage : null;
+        if ($configured !== null && ! str_starts_with($configured, 'images/landing/fleet-')) {
+            return self::imageUrl($configured);
+        }
+
+        $admin = self::adminFleetImages();
+        $haystack = strtolower(trim(($title ?? '').' '.($tag ?? '')));
+        $code = self::matchFleetCardCode($configured, $haystack);
+
+        if ($code !== null && isset($admin['explicitTypes'][$code])) {
+            return $admin['explicitTypes'][$code];
+        }
+
+        foreach ($admin['vehicles'] as $vehicle) {
+            if ($vehicle['model'] !== '' && str_contains($haystack, $vehicle['model'])) {
+                return $vehicle['url'];
+            }
+        }
+
+        if ($code !== null && isset($admin['types'][$code])) {
+            return $admin['types'][$code];
+        }
+
+        return self::imageUrl($configured);
+    }
+
+    /** @return array{explicitTypes: array<string, string>, types: array<string, string>, vehicles: list<array{model: string, url: string}>} */
+    private static function adminFleetImages(): array
+    {
+        return Cache::remember(self::key('fleet-images'), 600, static function (): array {
+            $explicitTypes = [];
+            $types = [];
+            $vehicles = [];
+
+            foreach (VehicleType::query()->orderBy('sort_order')->get() as $vt) {
+                if (filled($vt->image_path)) {
+                    $url = self::imageUrl($vt->image_path);
+                    if ($url !== null) {
+                        $code = strtolower((string) $vt->code);
+                        $explicitTypes[$code] = $url;
+                        $types[$code] = $url;
+                    }
+                }
+            }
+
+            $fleet = Vehicle::query()->with(['media', 'vehicleType'])->orderBy('id')->get();
+            foreach ($fleet as $vehicle) {
+                $photoUrl = $vehicle->getFirstMediaUrl('photos');
+                if ($photoUrl === '') {
+                    continue;
+                }
+
+                $model = strtolower(trim((string) $vehicle->model));
+                if ($model !== '') {
+                    $vehicles[] = ['model' => $model, 'url' => $photoUrl];
+                }
+
+                $vtCode = $vehicle->vehicleType !== null ? strtolower((string) $vehicle->vehicleType->code) : null;
+                if ($vtCode !== null && ! isset($types[$vtCode])) {
+                    $types[$vtCode] = $photoUrl;
+                }
+            }
+
+            return ['explicitTypes' => $explicitTypes, 'types' => $types, 'vehicles' => $vehicles];
+        });
+    }
+
+    private static function matchFleetCardCode(?string $configured, string $haystack): ?string
+    {
+        if (str_contains($haystack, 's-class') || str_contains($haystack, 'first class') || $configured === 'images/landing/fleet-sclass.jpg') {
+            return 'executive';
+        }
+        if (str_contains($haystack, 'e-class') || $configured === 'images/landing/fleet-eclass.jpg') {
+            return 'saloon';
+        }
+        if (str_contains($haystack, 'v-class') || str_contains($haystack, 'mpv') || $configured === 'images/landing/fleet-vclass.jpg') {
+            return 'mpv';
+        }
+        if (str_contains($haystack, 'minibus') || str_contains($haystack, 'sprinter')) {
+            return 'minibus';
+        }
+        if (str_contains($haystack, 'range rover') || str_contains($haystack, 'suv') || $configured === 'images/landing/fleet-rangerover.jpg') {
+            return 'suv';
+        }
+
+        return null;
     }
 
     private static function key(string $suffix): string
