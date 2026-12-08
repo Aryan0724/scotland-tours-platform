@@ -14,46 +14,42 @@
             [
                 'name' => 'The Balmoral Edinburgh',
                 'location' => 'Princes Street · Edinburgh',
-                'url' => route('site.book', array_filter(['from' => $fromName, 'to' => 'The Balmoral'])),
+                'url' => route('site.book', ['from' => $fromName ?: 'Edinburgh Airport', 'to' => 'The Balmoral']),
             ],
             [
                 'name' => 'The Gleneagles Hotel',
                 'location' => 'Auchterarder · Perthshire',
-                'url' => ($fromName && $fromName !== 'Edinburgh Airport')
-                    ? route('site.book', ['from' => $fromName, 'to' => 'Gleneagles Hotel'])
-                    : url('/routes/edinburgh-airport-to-gleneagles'),
+                'url' => route('site.book', ['from' => $fromName ?: 'Edinburgh Airport', 'to' => 'Gleneagles Hotel']),
             ],
             [
                 'name' => 'Old Course Hotel',
                 'location' => 'St Andrews · Fife',
-                'url' => ($fromName && $fromName !== 'Edinburgh Airport')
-                    ? route('site.book', ['from' => $fromName, 'to' => 'Old Course Hotel'])
-                    : url('/routes/edinburgh-airport-to-st-andrews'),
+                'url' => route('site.book', ['from' => $fromName ?: 'Edinburgh Airport', 'to' => 'Old Course Hotel']),
             ],
             [
                 'name' => 'Cameron House',
                 'location' => 'Loch Lomond · Dunbartonshire',
-                'url' => route('site.enquiry', ['service' => 'transfer', 'subject' => ($fromName ? "{$fromName} to " : '').'Cameron House, Loch Lomond']).'#quote-form',
+                'url' => route('site.book', ['from' => $fromName ?: 'Glasgow Airport', 'to' => 'Cameron House, Loch Lomond']),
             ],
             [
                 'name' => 'The Fife Arms',
                 'location' => 'Braemar · Royal Deeside',
-                'url' => route('site.enquiry', ['service' => 'tour', 'subject' => ($fromName ? "{$fromName} to " : '').'The Fife Arms, Braemar']).'#quote-form',
+                'url' => route('site.book', ['from' => $fromName ?: 'Aberdeen Airport', 'to' => 'The Fife Arms, Braemar']),
             ],
             [
                 'name' => 'Inverlochy Castle',
                 'location' => 'Fort William · Highlands',
-                'url' => route('site.enquiry', ['service' => 'tour', 'subject' => ($fromName ? "{$fromName} to " : '').'Inverlochy Castle, Fort William']).'#quote-form',
+                'url' => route('site.book', ['from' => $fromName ?: 'Inverness Airport', 'to' => 'Inverlochy Castle, Fort William']),
             ],
             [
                 'name' => 'Waldorf Astoria Caledonian',
                 'location' => 'West End · Edinburgh',
-                'url' => route('site.enquiry', ['service' => 'transfer', 'subject' => ($fromName ? "{$fromName} to " : '').'Waldorf Astoria Caledonian, Edinburgh']).'#quote-form',
+                'url' => route('site.book', ['from' => $fromName ?: 'Edinburgh Airport', 'to' => 'Waldorf Astoria Caledonian, Edinburgh']),
             ],
             [
                 'name' => 'Prestonfield House',
                 'location' => 'Priestfield Road · Edinburgh',
-                'url' => route('site.enquiry', ['service' => 'transfer', 'subject' => ($fromName ? "{$fromName} to " : '').'Prestonfield House, Edinburgh']).'#quote-form',
+                'url' => route('site.book', ['from' => $fromName ?: 'Edinburgh Airport', 'to' => 'Prestonfield House, Edinburgh']),
             ],
         ];
     }

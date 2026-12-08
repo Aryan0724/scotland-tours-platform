@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Site;
 
+use App\Domain\Catalog\Models\Location;
 use App\Domain\Catalog\Models\TransferRoute;
 use App\Domain\Partner\Enums\PartnerStatus;
 use App\Domain\Partner\Models\Partner;
@@ -15,6 +16,15 @@ use Illuminate\View\View;
 /** Fixed website pages. The booking and manage pages run in the browser against the API. */
 final class SiteController extends Controller
 {
+    /** Coordinates for partner estates that are not separate rows in the `locations` table. */
+    private const PARTNER_ESTATES = [
+        'cameron house, loch lomond' => ['latitude' => 56.0056, 'longitude' => -4.6064],
+        'the fife arms, braemar' => ['latitude' => 57.0063, 'longitude' => -3.3982],
+        'inverlochy castle, fort william' => ['latitude' => 56.8350, 'longitude' => -5.0695],
+        'waldorf astoria caledonian, edinburgh' => ['latitude' => 55.9499, 'longitude' => -3.2072],
+        'prestonfield house, edinburgh' => ['latitude' => 55.9369, 'longitude' => -3.1636],
+    ];
+
     public function book(Request $request, BookingSettings $settings): View
     {
         $rawMode = $request->query('mode');
@@ -58,6 +68,26 @@ final class SiteController extends Controller
         if ($partner?->pickupLocation) {
             $prefill['from'] ??= $partner->pickupLocation->name;
             $prefill['from_location_id'] ??= $partner->pickup_location_id;
+        }
+
+        // Resolve named pickup/dropoff locations or partner estates so links always prefill cleanly.
+        if (isset($prefill['from']) && empty($prefill['from_location_id']) && ! isset($prefill['from_lat'])) {
+            $fromLoc = Location::query()->where('is_active', true)->whereRaw('LOWER(name) = ?', [mb_strtolower((string) $prefill['from'])])->first();
+            if ($fromLoc !== null) {
+                $prefill['from'] = $fromLoc->name;
+                $prefill['from_location_id'] = $fromLoc->id;
+            }
+        }
+        if (isset($prefill['to']) && empty($prefill['to_location_id']) && ! isset($prefill['to_lat'])) {
+            $toKey = mb_strtolower((string) $prefill['to']);
+            $toLoc = Location::query()->where('is_active', true)->whereRaw('LOWER(name) = ?', [$toKey])->first();
+            if ($toLoc !== null) {
+                $prefill['to'] = $toLoc->name;
+                $prefill['to_location_id'] = $toLoc->id;
+            } elseif (isset(self::PARTNER_ESTATES[$toKey])) {
+                $prefill['to_lat'] = self::PARTNER_ESTATES[$toKey]['latitude'];
+                $prefill['to_lng'] = self::PARTNER_ESTATES[$toKey]['longitude'];
+            }
         }
 
         return view('site.book', [
