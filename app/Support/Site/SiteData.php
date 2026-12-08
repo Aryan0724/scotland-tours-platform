@@ -155,7 +155,7 @@ final class SiteData
     public static function fleetImageUrl(?string $configuredImage, ?string $title = null, ?string $tag = null): ?string
     {
         $configured = filled($configuredImage) ? $configuredImage : null;
-        if ($configured !== null && ! str_starts_with($configured, 'images/landing/fleet-')) {
+        if ($configured !== null && ! str_starts_with($configured, 'images/')) {
             return self::imageUrl($configured);
         }
 
@@ -177,7 +177,15 @@ final class SiteData
             return $admin['types'][$code];
         }
 
-        return self::imageUrl($configured);
+        $defaultFleet = match ($code) {
+            'saloon' => 'images/landing/fleet-eclass.jpg',
+            'executive' => 'images/landing/fleet-sclass.jpg',
+            'mpv', 'minibus' => 'images/landing/fleet-vclass.jpg',
+            'suv' => 'images/landing/fleet-rangerover.jpg',
+            default => null,
+        };
+
+        return self::imageUrl($defaultFleet ?? $configured);
     }
 
     /** @return array{explicitTypes: array<string, string>, types: array<string, string>, vehicles: list<array{model: string, url: string}>} */

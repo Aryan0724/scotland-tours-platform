@@ -25,8 +25,8 @@ final class ContentSeeder extends Seeder
     {
         // Seed or update content pages cleanly
 
-        $route = fn(string $slug): ?int => TransferRoute::query()->where('slug', $slug)->value('id');
-        $location = fn(string $slug): ?int => Location::query()->where('slug', $slug)->value('id');
+        $route = fn (string $slug): ?int => TransferRoute::query()->where('slug', $slug)->value('id');
+        $location = fn (string $slug): ?int => Location::query()->where('slug', $slug)->value('id');
 
         // =========================================================================
         // 1. SECTIONS (Index pages listing their children + 10-12 rich blocks each)
@@ -152,7 +152,7 @@ final class ContentSeeder extends Seeder
                         ['route_id' => $route('edinburgh-airport-to-glasgow-city-centre'), 'text' => 'Terminal pick-up to George Square, the SEC and the Hydro.'],
                         ['route_id' => $route('edinburgh-airport-to-st-andrews'), 'text' => 'Golfers\' transfer with room for clubs.'],
                         ['route_id' => $route('edinburgh-airport-to-gleneagles'), 'text' => 'A quiet drive into Perthshire for golf and spa weekends.'],
-                    ], fn($i) => $i['route_id'] !== null)),
+                    ], fn ($i) => $i['route_id'] !== null)),
                     'note' => 'Times are typical and depend on traffic. Prices shown are the lowest fare; every car is priced when you book.',
                 ]),
                 $this->map(
@@ -846,7 +846,7 @@ final class ContentSeeder extends Seeder
                     'intro' => 'Provide your flight numbers, golf bag count, and tee-off times. We reply with guaranteed vehicle arrangements.',
                     'service' => 'transfer',
                 ]),
-                $this->cta('Heading to St Andrews for Golf?', 'Reserve your fixed-fare chauffeur transfer now with guaranteed vehicle space for all your clubs.', 'Book this route now', '/book?route=' . $route('edinburgh-airport-to-st-andrews')),
+                $this->cta('Heading to St Andrews for Golf?', 'Reserve your fixed-fare chauffeur transfer now with guaranteed vehicle space for all your clubs.', 'Book this route now', '/book?route='.$route('edinburgh-airport-to-st-andrews')),
             ]
         );
 
@@ -918,7 +918,7 @@ final class ContentSeeder extends Seeder
                     'intro' => 'Provide your travel dates, flight number, and luggage details. We reply with guaranteed vehicle availability and a fixed quotation.',
                     'service' => 'transfer',
                 ]),
-                $this->cta('Travelling to Gleneagles Soon?', 'Book your fixed-fare chauffeur transfer now with guaranteed vehicle space and flight tracking.', 'Book this route now', '/book?route=' . $route('edinburgh-airport-to-gleneagles')),
+                $this->cta('Travelling to Gleneagles Soon?', 'Book your fixed-fare chauffeur transfer now with guaranteed vehicle space and flight tracking.', 'Book this route now', '/book?route='.$route('edinburgh-airport-to-gleneagles')),
             ]
         );
 
@@ -975,7 +975,7 @@ final class ContentSeeder extends Seeder
                     $this->block('tour_facts', [
                         'duration' => $spec['duration'],
                         'area' => $spec['area'],
-                        'price_label' => $spec['price'] . ' (Vehicle & chauffeur)',
+                        'price_label' => $spec['price'].' (Vehicle & chauffeur)',
                         'highlights' => ['Dedicated executive vehicle & chauffeur', 'Flexible itinerary & pacing', 'Door-to-door hotel collection', 'Admissions & tastings booked separately'],
                     ]),
                     $this->block('image_text', [
@@ -985,7 +985,7 @@ final class ContentSeeder extends Seeder
                         'image' => $spec['image'],
                         'scene' => $spec['scene'],
                         'image_side' => 'right',
-                        'body' => '<p>' . $spec['summary'] . '</p><p>Skip rigid tour buses and enjoy total freedom. Your dedicated Scottish driver will suggest picturesque stops, hidden heritage sites, and authentic local dining while navigating scenic mountain passes.</p>',
+                        'body' => '<p>'.$spec['summary'].'</p><p>Skip rigid tour buses and enjoy total freedom. Your dedicated Scottish driver will suggest picturesque stops, hidden heritage sites, and authentic local dining while navigating scenic mountain passes.</p>',
                     ]),
                     $this->block('steps', [
                         'heading' => 'How Your Private Tour Unfolds',
@@ -1734,7 +1734,7 @@ final class ContentSeeder extends Seeder
 <p>For road safety under UK transport rules, luggage must be safely stowed in the boot and not obstruct driver visibility or passenger seating.</p>
 
 <h3>7. Passenger Conduct &amp; Governing Law</h3>
-<p>Smoking, vaping, and open alcohol are prohibited inside all licensed vehicles under Scottish private hire law. Passengers are responsible for any damage or specialist valeting required due to passenger soiling. While we build generous routing buffers, we cannot accept liability for flights or appointments missed due to severe weather, road closures, or external traffic incidents outside our control. These terms are governed by the laws of Scotland.</p>'
+<p>Smoking, vaping, and open alcohol are prohibited inside all licensed vehicles under Scottish private hire law. Passengers are responsible for any damage or specialist valeting required due to passenger soiling. While we build generous routing buffers, we cannot accept liability for flights or appointments missed due to severe weather, road closures, or external traffic incidents outside our control. These terms are governed by the laws of Scotland.</p>',
                 ]),
                 $this->credentials('Contract & Licensing Standards', 'Regulatory Compliance', [
                     ['icon' => 'shield', 'label' => 'Council Private Hire Licensed', 'desc' => 'Vehicles and drivers operate under Scottish local authority private hire licensing conditions.'],
@@ -1780,7 +1780,7 @@ final class ContentSeeder extends Seeder
 <p><strong>We never sell or rent personal data.</strong> Details are shared strictly where required to complete your journey: with your assigned licensed chauffeur (name, phone, and itinerary only), Stripe for encrypted payment and refund processing, and configured email/SMS notification providers.</p>
 
 <h3>5. Retention &amp; Your Statutory Rights</h3>
-<p>Statutory booking and invoice records are retained for up to six years to satisfy HMRC and private hire licensing rules, after which personal data is deleted or anonymised. Under UK GDPR you have the right to request a copy of your data, ask us to correct inaccuracies, or request erasure where statutory retention no longer applies.</p>'
+<p>Statutory booking and invoice records are retained for up to six years to satisfy HMRC and private hire licensing rules, after which personal data is deleted or anonymised. Under UK GDPR you have the right to request a copy of your data, ask us to correct inaccuracies, or request erasure where statutory retention no longer applies.</p>',
                 ]),
                 $this->credentials('Data Protection & GDPR', 'Information Commissioner Standards', [
                     ['icon' => 'shield', 'label' => 'UK GDPR & DPA 2018', 'desc' => 'All passenger records are handled under UK data protection law with strict purpose limitation.'],
@@ -1819,7 +1819,7 @@ final class ContentSeeder extends Seeder
 <p>Only when you choose <strong>Accept</strong> on our cookie banner do we load optional analytics scripts to understand general route demand and site performance. No card details or personal itineraries are shared with analytics tools.</p>
 
 <h3>3. Managing Your Preferences</h3>
-<p>You can update or withdraw optional consent at any time using the <strong>Cookie settings</strong> control in the website footer, or clear site cookies through your browser settings.</p>'
+<p>You can update or withdraw optional consent at any time using the <strong>Cookie settings</strong> control in the website footer, or clear site cookies through your browser settings.</p>',
                 ]),
                 $this->credentials('Privacy Transparency', 'Consent Framework', [
                     ['icon' => 'lock', 'label' => 'Essential Security First', 'desc' => 'Core session and CSRF cookies protect every sign-in, quote lookup, and checkout request.'],
@@ -1902,7 +1902,7 @@ final class ContentSeeder extends Seeder
                         ['route_id' => $route('edinburgh-airport-to-glasgow-city-centre'), 'text' => 'Smooth M8 motorway transfers straight to George Square, Finnieston, the SEC and city hotels.'],
                         ['route_id' => $route('edinburgh-airport-to-st-andrews'), 'text' => 'Across the Forth and into Fife with space for golf travel covers, caddies and weekend luggage.'],
                         ['route_id' => $route('edinburgh-airport-to-gleneagles'), 'text' => 'A relaxed drive north into Strathearn for spa retreats, championship golf and country breaks.'],
-                    ], fn($i) => $i['route_id'] !== null)),
+                    ], fn ($i) => $i['route_id'] !== null)),
                     'note' => 'Journey times depend on live traffic. Fares shown are starting saloon prices; exact per-vehicle prices are calculated when you book.',
                 ]),
 
@@ -1960,7 +1960,7 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Curated Day & Multi-Day Tours',
                     'intro' => 'Travel in a private car with a local driver who knows the quiet viewpoints, hidden lochs and best lunch stops.',
                     'source' => 'pages',
-                    'page_ids' => array_map(fn(Page $p) => (string) $p->id, $tourPages),
+                    'page_ids' => array_map(fn (Page $p) => (string) $p->id, $tourPages),
                 ]),
 
                 // 13. Highland Expeditions Spotlight
@@ -2275,7 +2275,7 @@ final class ContentSeeder extends Seeder
         return $this->block('faq', [
             'heading' => $heading,
             'eyebrow' => 'Frequently Asked Questions',
-            'items' => array_map(fn(array $i): array => ['question' => $i[0], 'answer' => $i[1]], $items),
+            'items' => array_map(fn (array $i): array => ['question' => $i[0], 'answer' => $i[1]], $items),
         ]);
     }
 
@@ -2459,6 +2459,6 @@ final class ContentSeeder extends Seeder
             ['Contact & Concierge', '/contact'],
             ['Request a quote', 'site.enquiry'],
         ]);
-        $make('Legal', 'footer_legal', array_map(fn(Page $p): array => [$p->title, $p], array_values($legal)));
+        $make('Legal', 'footer_legal', array_map(fn (Page $p): array => [$p->title, $p], array_values($legal)));
     }
 }
