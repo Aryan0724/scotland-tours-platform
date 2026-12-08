@@ -261,10 +261,10 @@ final class ContentSeeder extends Seeder
                     [
                         ['title' => 'Autumn Gold Across Rannoch Moor', 'caption' => 'Dramatic sweeps of Highland heather', 'image_url' => 'images/editorial/highlands-autumn.png', 'link_url' => '/tours'],
                         ['title' => 'Glen Coe Sovereign Chauffeur', 'caption' => 'Whisper-quiet luxury through the mountains', 'image_url' => 'images/editorial/glencoe-tour.png', 'link_url' => '/tours'],
-                        ['title' => 'Speyside Single Malt Circuit', 'caption' => 'Safe private distillery tastings', 'image_url' => 'images/editorial/heritage-hq.png', 'link_url' => '/tours'],
+                        ['title' => 'Speyside Single Malt Circuit', 'caption' => 'Safe private distillery tastings', 'image_url' => 'images/landing/tour-speyside.jpg', 'link_url' => '/tours'],
                         ['title' => 'Private Jet Apron Transfer', 'caption' => 'Direct FBO airside link to Highland estates', 'image_url' => 'images/editorial/edinburgh-fbo.png', 'link_url' => '/airports'],
                         ['title' => 'Baronial Scottish Castle Arrival', 'caption' => 'Historic estate collections and wedding tours', 'image_url' => 'images/editorial/baronial-wedding.png', 'link_url' => '/services/weddings-and-events'],
-                        ['title' => 'Edinburgh New Town Headquarters', 'caption' => 'Stationed in Charlotte Square, Edinburgh', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'link_url' => '/about'],
+                        ['title' => 'Edinburgh New Town Headquarters', 'caption' => 'Stationed in Charlotte Square, Edinburgh', 'image_url' => 'images/editorial/heritage-hq.png', 'link_url' => '/about'],
                     ]
                 ),
                 $this->map(
@@ -508,7 +508,7 @@ final class ContentSeeder extends Seeder
                     'eyebrow' => 'Glasgow Arrivals',
                     'badge' => 'GLA Inside Meet',
                     'scene' => 'hero',
-                    'image' => 'images/editorial/chauffeur-pickup.png',
+                    'image' => 'images/editorial/glasgow-terminal.png',
                     'image_side' => 'right',
                     'body' => '<p>Your driver waits inside the international or domestic arrivals hall holding a personalized digital nameboard. They will assist with your luggage and guide you to your awaiting executive vehicle.</p><p>Glasgow Airport commercial flights and Landmark FBO private charters are tracked live around the clock.</p>',
                 ]),
@@ -1580,7 +1580,7 @@ final class ContentSeeder extends Seeder
                         ['title' => 'Castle Wedding Fleet Dressing', 'caption' => 'Silver ribbon dressing for Scottish baronial celebrations', 'image_url' => 'images/editorial/baronial-wedding.png', 'link_url' => '/services/weddings-and-events'],
                         ['title' => 'Charlotte Square Headquarters', 'caption' => 'Edinburgh New Town operations active 24/7', 'image_url' => 'images/editorial/heritage-hq.png', 'link_url' => '/about'],
                         ['title' => 'Highland Autumn Majesty', 'caption' => 'Dramatic heather sweeps across Rannoch Moor', 'image_url' => 'images/editorial/highlands-autumn.png', 'link_url' => '/tours'],
-                        ['title' => 'First Class Terminal Arrival', 'caption' => 'Discreet chauffeur meet & greet at Edinburgh arrivals', 'image_url' => 'images/editorial/chauffeur-pickup.png', 'link_url' => '/airports'],
+                        ['title' => 'First Class Terminal Arrival', 'caption' => 'Discreet chauffeur meet & greet at Edinburgh arrivals', 'image_url' => 'images/landing/gallery-aviation.jpg', 'link_url' => '/airports'],
                     ]
                 ),
                 $this->partners(

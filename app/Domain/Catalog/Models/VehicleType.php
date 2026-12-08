@@ -6,6 +6,7 @@ namespace App\Domain\Catalog\Models;
 
 use App\Domain\Fleet\Models\Vehicle;
 use App\Support\Audit\LogsChanges;
+use App\Support\Site\SiteData;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -21,6 +22,7 @@ class VehicleType extends Model
         'name',
         'example_models',
         'description',
+        'image_path',
         'passengers',
         'luggage',
         'sort_order',
@@ -54,5 +56,10 @@ class VehicleType extends Model
     public function routeFares(): HasMany
     {
         return $this->hasMany(RouteFare::class);
+    }
+
+    public function imageUrl(): ?string
+    {
+        return SiteData::vehicleTypeImageUrl($this);
     }
 }

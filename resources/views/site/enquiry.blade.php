@@ -74,7 +74,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr));gap:20px;margin-top:36px">
             <div style="background:#F9FAF8;border:1px solid #ECEEEA;border-radius:12px;overflow:hidden">
                 <div style="height:170px;overflow:hidden;position:relative">
-                    <x-site.frame image="images/landing/fleet-eclass.jpg" scene="car1" alt="Mercedes-Benz E-Class" eager style="width:100%;height:100%;object-fit:cover" />
+                    <x-site.frame :image="\App\Support\Site\SiteData::fleetImageUrl('images/landing/fleet-eclass.jpg', 'Mercedes-Benz E-Class', 'Executive Saloon')" scene="car1" alt="Mercedes-Benz E-Class" eager style="width:100%;height:100%;object-fit:cover" />
                     <span style="position:absolute;top:10px;right:10px;background:#16212A;color:#FFFFFF;font-size:0.62rem;font-weight:700;padding:3px 7px;border-radius:4px;text-transform:uppercase">Executive Saloon</span>
                 </div>
                 <div style="padding:16px">
@@ -86,7 +86,7 @@
 
             <div style="background:#F9FAF8;border:1px solid #ECEEEA;border-radius:12px;overflow:hidden">
                 <div style="height:170px;overflow:hidden;position:relative">
-                    <x-site.frame image="images/landing/fleet-sclass.jpg" scene="car1" alt="Mercedes-Benz S-Class" eager style="width:100%;height:100%;object-fit:cover" />
+                    <x-site.frame :image="\App\Support\Site\SiteData::fleetImageUrl('images/landing/fleet-sclass.jpg', 'Mercedes-Benz S-Class LWB', 'First Class Saloon')" scene="car1" alt="Mercedes-Benz S-Class" eager style="width:100%;height:100%;object-fit:cover" />
                     <span style="position:absolute;top:10px;right:10px;background:#8A6D24;color:#FFFFFF;font-size:0.62rem;font-weight:700;padding:3px 7px;border-radius:4px;text-transform:uppercase">First Class Saloon</span>
                 </div>
                 <div style="padding:16px">
@@ -98,7 +98,7 @@
 
             <div style="background:#F9FAF8;border:1px solid #ECEEEA;border-radius:12px;overflow:hidden">
                 <div style="height:170px;overflow:hidden;position:relative">
-                    <x-site.frame image="images/landing/fleet-vclass.jpg" scene="car2" alt="Mercedes-Benz V-Class" eager style="width:100%;height:100%;object-fit:cover" />
+                    <x-site.frame :image="\App\Support\Site\SiteData::fleetImageUrl('images/landing/fleet-vclass.jpg', 'Mercedes-Benz V-Class', 'Executive MPV')" scene="car2" alt="Mercedes-Benz V-Class" eager style="width:100%;height:100%;object-fit:cover" />
                     <span style="position:absolute;top:10px;right:10px;background:#1E4A3B;color:#FFFFFF;font-size:0.62rem;font-weight:700;padding:3px 7px;border-radius:4px;text-transform:uppercase">Executive MPV</span>
                 </div>
                 <div style="padding:16px">
@@ -110,7 +110,7 @@
 
             <div style="background:#F9FAF8;border:1px solid #ECEEEA;border-radius:12px;overflow:hidden">
                 <div style="height:170px;overflow:hidden;position:relative">
-                    <x-site.frame image="images/landing/fleet-rangerover.jpg" scene="car2" alt="Range Rover Autobiography" eager style="width:100%;height:100%;object-fit:cover" />
+                    <x-site.frame :image="\App\Support\Site\SiteData::fleetImageUrl('images/landing/fleet-rangerover.jpg', 'Range Rover Autobiography', 'Highland Estate SUV')" scene="car2" alt="Range Rover Autobiography" eager style="width:100%;height:100%;object-fit:cover" />
                     <span style="position:absolute;top:10px;right:10px;background:#16212A;color:#FFFFFF;font-size:0.62rem;font-weight:700;padding:3px 7px;border-radius:4px;text-transform:uppercase">Highland Estate SUV</span>
                 </div>
                 <div style="padding:16px">

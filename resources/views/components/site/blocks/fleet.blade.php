@@ -9,9 +9,12 @@
 
         <div class="fleet-grid">
             @foreach ($items as $item)
+                @php
+                    $fleetImage = \App\Support\Site\SiteData::fleetImageUrl($item['image'] ?? null, $item['title'] ?? null, $item['tag'] ?? null);
+                @endphp
                 <article class="fleet-card">
                     <div class="fleet-img-wrap">
-                        <x-site.frame :image="$item['image'] ?? null" :scene="$item['scene'] ?? 'car1'" :caption="$item['caption'] ?? null" :alt="$item['title'] ?? ''" class="fleet-frame" />
+                        <x-site.frame :image="$fleetImage" :scene="$item['scene'] ?? 'car1'" :caption="$item['caption'] ?? null" :alt="$item['title'] ?? ''" class="fleet-frame" />
                         @if (filled($item['tag'] ?? null))
                             <span class="fleet-category-badge">{{ $item['tag'] }}</span>
                         @endif

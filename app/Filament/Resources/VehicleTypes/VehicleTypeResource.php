@@ -10,6 +10,7 @@ use App\Filament\Support\Fields;
 use App\Filament\Support\NavigationGroup;
 use BackedEnum;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -18,6 +19,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -47,6 +49,15 @@ class VehicleTypeResource extends Resource
                 TextInput::make('sort_order')->label('Order on booking page')->numeric()->default(0),
                 Toggle::make('is_bookable')->label('Shown on the booking page')->default(true),
                 Textarea::make('description')->rows(2)->columnSpanFull(),
+                FileUpload::make('image_path')
+                    ->label('Vehicle photo')
+                    ->image()
+                    ->disk('public')
+                    ->directory('vehicle-types')
+                    ->imageEditor()
+                    ->maxSize(4096)
+                    ->helperText('Shown on the booking page and fleet sections across the website.')
+                    ->columnSpanFull(),
             ]),
             Section::make('Rates')
                 ->description('Used when a journey has no fixed route fare. New bookings use new rates; existing bookings keep their price.')
@@ -70,6 +81,12 @@ class VehicleTypeResource extends Resource
             ->reorderable('sort_order')
             ->defaultSort('sort_order')
             ->columns([
+                ImageColumn::make('image_path')
+                    ->label('')
+                    ->disk('public')
+                    ->imageWidth(56)
+                    ->imageHeight(38)
+                    ->defaultImageUrl(fn (VehicleType $record): ?string => $record->imageUrl()),
                 TextColumn::make('name')->weight('semibold')->description(fn (VehicleType $r): ?string => $r->example_models),
                 TextColumn::make('passengers')->label('Seats'),
                 TextColumn::make('luggage')->label('Cases'),

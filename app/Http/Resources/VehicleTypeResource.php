@@ -22,6 +22,7 @@ final class VehicleTypeResource extends JsonResource
             'description' => $this->description,
             'passengers' => $this->passengers,
             'luggage' => $this->luggage,
+            'image_url' => $this->imageUrl(),
         ];
     }
 }
